@@ -1,0 +1,15 @@
+[Unit]
+Description=Tiny Chess Trainer (win-only control)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/tiny-chess-ai
+Environment=PYTHONUNBUFFERED=1
+Environment=TINYCHESS_DATA_DIR=%h/tiny-chess-ai/data
+ExecStart=%h/tiny-chess-ai/.venv/bin/python -m tinychess.cli train --config configs/win_only.json --run-id tinychess-winonly --parallel-games 32 --games-per-iter 128
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

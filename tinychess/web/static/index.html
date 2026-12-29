@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0d10">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <title>Tiny Chess · Forschungslabor</title>
+  <link rel="stylesheet" href="/static/styles.css?v=42">
+</head>
+<body>
+  <header class="app-header" id="app-header"></header>
+  <main class="app-main" id="app-view" aria-live="off">
+    <div class="view">
+      <div class="skeleton skel-big"></div>
+      <div class="skeleton skel-line" style="width:42%"></div>
+      <div class="skeleton skel-big" style="height:120px"></div>
+    </div>
+  </main>
+  <nav class="bottom-nav" id="bottom-nav" aria-label="Hauptnavigation"></nav>
+  <div id="modal-root"></div>
+  <div class="info-popover" id="info-pop" role="tooltip" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="chart-tooltip" id="chart-tooltip"></div>
+  <noscript>Für das Live-Dashboard wird JavaScript benötigt.</noscript>
+  <script src="/static/app.js?v=42" defer></script>
+</body>
+</html>

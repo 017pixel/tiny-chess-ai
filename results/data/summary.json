@@ -1,0 +1,76 @@
+{
+  "human_feedback": {
+    "games_analyzed_8x8": 3,
+    "games_stored_4x4_unanalysed": 9,
+    "positions_total": 72,
+    "positions_trained": 58,
+    "positions_holdout": 14,
+    "updates": [
+      {
+        "id": 1,
+        "game_id": 10,
+        "positions": 18,
+        "train_positions": 14,
+        "holdout_positions": 4,
+        "steps": 5,
+        "loss_before": 3.67656244146158,
+        "loss_after": 1.2235311879893012,
+        "holdout_loss_before": 4.2631378173828125,
+        "holdout_loss_after": 4.860110615575036,
+        "holdout_top1_before": 0.0,
+        "holdout_top1_after": 0.0,
+        "train_top1_before": 0.026784646799387374,
+        "train_top1_after": 0.8392921242069595,
+        "weight_sum": 11.913105413105413
+      },
+      {
+        "id": 2,
+        "game_id": 11,
+        "positions": 16,
+        "train_positions": 13,
+        "holdout_positions": 3,
+        "steps": 5,
+        "loss_before": 4.323103242490551,
+        "loss_after": 1.4112264880755034,
+        "holdout_loss_before": 4.344962745247377,
+        "holdout_loss_after": 4.786461908011368,
+        "holdout_top1_before": 0.0,
+        "holdout_top1_after": 0.3912543022341877,
+        "train_top1_before": 0.0,
+        "train_top1_after": 0.8641417825225265,
+        "weight_sum": 12.944125863843553
+      },
+      {
+        "id": 3,
+        "game_id": 12,
+        "positions": 38,
+        "train_positions": 31,
+        "holdout_positions": 7,
+        "steps": 7,
+        "loss_before": 3.9765969039516267,
+        "loss_after": 0.6432969089166751,
+        "holdout_loss_before": 3.9308755316267736,
+        "holdout_loss_after": 3.4275641178304808,
+        "holdout_top1_before": 0.1742261469264371,
+        "holdout_top1_after": 0.2903769115440618,
+        "train_top1_before": 0.004961976106272803,
+        "train_top1_after": 0.905722429135293,
+        "weight_sum": 29.387864150455254
+      }
+    ]
+  },
+  "benchmarks": {
+    "baseline_aggressive_it0110": {
+      "composite": 0.2175,
+      "composite_lb": 0.102
+    },
+    "strategic_it0110": {
+      "composite": 0.18,
+      "composite_lb": 0.09295372807113801
+    },
+    "strategic_it2500": {
+      "composite": 0.2675,
+      "composite_lb": 0.14508704823826452
+    }
+  }
+}

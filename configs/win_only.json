@@ -1,0 +1,20 @@
+{
+  "run_name": "tinychess-winonly",
+  "reward_profile": "win_only",
+  "seed": 45,
+  "device": "cuda",
+  "data_dir": "data",
+  "parallel_games": 64,
+  "games_per_iter": 256,
+  "self_play_prob": 0.25,
+  "baseline_prob": 0.15,
+  "learning_rate": 0.0003,
+  "entropy_decay_games": 50000,
+  "shaping_decay_games": 50000,
+  "eval_every_iters": 8,
+  "eval_games_random": 200,
+  "eval_games_greedy": 200,
+  "eval_games_minimax2": 100,
+  "eval_games_minimax4": 40,
+  "eval_minimax_interval": 24
+}

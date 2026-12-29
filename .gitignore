@@ -1,0 +1,22 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+/data/
+*.sqlite3-wal
+*.sqlite3-shm
+.DS_Store
+
+# Local training state and release artifacts
+*.pt
+*.pth
+*.sqlite3
+*.db
+*.log
+*.zip
+*.tar.gz
+.env
+.env.*
+*.egg-info/
+build/
+dist/

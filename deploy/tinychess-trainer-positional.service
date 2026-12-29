@@ -1,0 +1,15 @@
+[Unit]
+Description=Tiny Chess Trainer (positional reward shaping)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/tiny-chess-ai
+Environment=PYTHONUNBUFFERED=1
+Environment=TINYCHESS_DATA_DIR=%h/tiny-chess-ai/data
+ExecStart=%h/tiny-chess-ai/.venv/bin/python -m tinychess.cli train --config configs/positional.json --run-id tinychess-positional --parallel-games 32 --games-per-iter 128
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

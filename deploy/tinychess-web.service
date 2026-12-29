@@ -1,0 +1,15 @@
+[Unit]
+Description=Tiny Chess Web Dashboard
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/tiny-chess-ai
+Environment=PYTHONUNBUFFERED=1
+Environment=TINYCHESS_DATA_DIR=%h/tiny-chess-ai/data
+ExecStart=%h/tiny-chess-ai/.venv/bin/python -m tinychess.cli serve --host 127.0.0.1 --port 8765
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target
