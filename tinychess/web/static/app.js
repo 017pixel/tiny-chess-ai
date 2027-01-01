@@ -171,7 +171,7 @@ const REWARD_LABELS = {
   mobility: 'Beweglichkeit',
   development: 'Entwicklung',
   pawn_structure: 'Bauernstruktur',
-  hanging: 'Figurensicherheit (en prise)',
+  hanging: 'Figurensicherheit (legale Drohungen/SEE)',
   tactics: 'Taktik (Gabel/Fesselung/Tempocheck)',
   capture: 'Material (Figur geschlagen)',
   promotion: 'Umwandlung',
@@ -208,16 +208,16 @@ const INFO = {
   shaping_alpha: 'α (Alpha) bestimmt, wie stark die kleinen Zwischenboni im Vergleich zum Sieg zählen. Es sinkt im Training, damit am Ende der Sieg entscheidet.',
   entropie: 'Misst, wie viel die KI noch ausprobiert. Hoch = viele verschiedene Züge werden getestet. Niedrig = die KI ist sich bei ihren Zügen sehr sicher.',
   beste_version: 'Die gespeicherte Version mit der stabil besten Gesamtnote (konservative Untergrenze statt einer einzelnen Prüfung). Neuere Versionen können schlechter sein, diese bleibt erhalten. Prozent = Siegquote (Remis zählt halb), S/R/N = Siege, Remis, Niederlagen gegen den genannten Testgegner.',
-  gesamtnode: 'Gewichteter Durchschnitt der Siegquoten gegen die vier Testgegner: Zufall 10 %, Materialgier 30 %, Minimax T2 30 %, Minimax T4 30 %. 100 % wäre perfekt.',
-  testgegner: 'Feste Testgegner, die sich nie verändern. So bleibt der Vergleich über die Zeit fair. Zufall spielt zufällige Züge. Materialgier nimmt Figuren, ohne vorauszuplanen. Minimax rechnet eine feste Zahl Züge voraus und bewertet Material.',
-  evals_lesen: 'Prozent = Siegquote (ein Remis zählt halb). S = Siege, R = Remis, N = Niederlagen in den Testpartien. Jede Version spielt gleich viele Partien als Weiß und als Schwarz.',
+  gesamtnode: 'Gewichteter Durchschnitt der Siegquoten gegen die vier Testgegner. Schach 8x8: Zufall 15 %, Materialgier 25 %, Minimax T2 30 %, Minimax T3 30 %. 4x4: Zufall 10 %, Materialgier 30 %, Minimax T2 30 %, Minimax T4 30 %. 100 % wäre perfekt.',
+  testgegner: 'Feste Testgegner, die sich nie verändern: Zufall spielt zufällige Züge, Materialgier nimmt Figuren ohne Vorausplanung, Minimax rechnet eine feste Zahl Züge voraus. 8x8 spielt aus 32 festen Eröffnungsstellungen mit Farbtausch und festen Seeds. Die Anker haben unterschiedliche Stärke: Zufall < Materialgier < Minimax T2 < T3.',
+  evals_lesen: 'Prozent = Siegquote (ein Remis zählt halb, 0,5 für jede Seite). S = Siege, R = Remis, N = Niederlagen. 8x8 spielt gepaarte Eröffnungen mit Farbtausch; das 95-%-Intervall berücksichtigt die Paarung. Ply-Cap-Partien (200 Halbzüge) zählen als Remis und werden separat ausgewiesen.',
   checkpoints: 'Ein Checkpoint ist ein gespeicherter Zwischenstand der KI: alle Gewichte des neuronalen Netzes nach einer bestimmten Anzahl Partien. Man kann ihn später prüfen, weiterspielen lassen oder mit anderen Versionen vergleichen.',
   startstellung: 'Startaufstellung von Tiny Chess: Auf der Grundreihe stehen Springer, Turm, Dame und König (von links nach rechts), davor vier Bauern. Schwarz steht gespiegelt.',
   startstellung_chess: 'Startaufstellung von Standard-Schach: Alle Figuren stehen auf ihren üblichen Feldern. Weiß beginnt, gespielt wird auf 8 mal 8 Feldern mit allen Regeln inklusive Rochade, en passant und Umwandlung.',
   solver: 'Ein starkes Computerprogramm (Alpha-Beta-Suche) hat die Startstellung durchgerechnet. So wissen wir, welches Ergebnis bei perfektem Spiel herauskommt und welcher Zug optimal ist.',
-  reward_all: 'Die Belohnung (Reward) sagt der KI, wie gut ein Zug war. Sie besteht aus dem Ergebnis der Partie (Sieg +1, Niederlage −1, Remis 0) und begrenzten Zwischenboni. Welche Boni zählen, steht im Reward-Profil: das strategische 8x8-Profil bewertet die Änderung einer taktischen Stellung (relatives Material, Figurenstellung, Königssicherheit, Beweglichkeit, Entwicklung, Bauernstruktur, Figurensicherheit en prise und verifizierte Muster wie Gabeln, Fesselungen und Tempochecks). α regelt, wie stark die Boni zählen und sinkt im Training, damit später der Sieg entscheidet.',
+  reward_all: 'Die Belohnung (Reward) besteht aus dem Ergebnis (Sieg +1, Niederlage −1, Remis 0) und begrenzten Zwischenboni. Das Potenzial-Profil bewertet eine begrenzte Stellungsfunktion (Material, Stellung, Königssicherheit, Beweglichkeit, Entwicklung, Bauernstruktur, SEE-geprüfte Figurensicherheit) und bildet die Differenz vor dem Training; die Rohwerte und der tatsächlich verwendete, begrenzte Reward stehen getrennt in der Partieanzeige. α regelt den Bonusanteil und sinkt im Training. Das ältere strategische Profil bleibt als Vergleich erhalten.',
   reward_game: 'Belohnung, die die KI für diese Partie bekommen hat (Sicht Weiß). Positiv ist gut für Weiß, negativ schlecht. Setzt sich aus Ergebnis und Zwischenboni zusammen; α ist der aktuelle Bonus-Faktor.',
-  duel: 'In einem Duell spielen zwei gespeicherte Versionen direkt gegeneinander: 100 Partien, je 50-mal Weiß und 50-mal Schwarz. Die KI wählt dabei etwas variabler als im Test, damit echte Partien entstehen. So siehst du, welche Version gerade stärker ist.',
+  duel: 'In einem Duell spielen zwei gespeicherte Versionen direkt gegeneinander: 100 Partien aus denselben festen Eröffnungen mit Farbtausch, festen Seeds und bester Zugwahl (argmax). So siehst du reproduzierbar, welche Version gerade stärker ist.',
   compare_table: 'Siegquote gegen feste Testgegner. Höher ist besser: 100 % = gewinnt immer, 50 % = ausgeglichen, 0 % = verliert immer. „Vorsprung B“ ist der Unterschied: positiv heißt Version B ist besser.',
   compare_progress: 'Die Gesamtnote im Laufe des Trainings. Die gestrichelten Linien A und B zeigen, wo die beiden ausgewählten Versionen auf der Kurve liegen.',
   play_style: 'Stark: Die KI spielt immer den wahrscheinlichsten Zug (bester Zug laut Modell). Variabler: Sie wählt Züge nach Wahrscheinlichkeit und streut selten einen Zufallszug ein, damit mehr Abwechslung entsteht.',
@@ -227,7 +227,7 @@ const INFO = {
   live_page: 'Aktiver Trainingslauf mit Reward-Profil und Startaufstellung. Ein Lauf wird oben gewechselt; gespeicherte Versionen bleiben erhalten.',
   live_speed: 'Abspieltempo der Beispielpartie: 1× bis 5×, Standard 2×. Nach Partieende startet die nächste nach 2 Sekunden automatisch.',
   human_feedback: 'Abgeschlossene Partien Mensch gegen eine gespeicherte KI-Version. Schach-8x8-Partien werden vollständig gespeichert und mit Stockfish begrenzt analysiert (Tiefe 8, 0,08 s pro Stellung). Verifizierte bessere Züge fließen in ein getrenntes, begrenztes Stütz-Update ein: höchstens 64 Stellungen, 6 Schritte, Lernrate 0,0008, höheres Gewicht für Fehler und wiederkehrende Taktikmuster, Holdout jede 5. Stellung. Dieses Update wird nicht in PPO-Rollouts gemischt. Ein Spiel wirkt messbar, aber begrenzt; der Holdout-Wert zeigt, ob die Verbesserung auf ungesehenen Stellungen trägt. 4x4-Partien werden gespeichert, aber ohne aktiven 4x4-Lauf nicht analysiert.',
-  human_update: 'Vorher/Nachher-Vergleich des Vorhersagefehlers (NLL). Trainingsfehler sinkt, wenn die Policy die verifizierten Züge besser vorhersagt. Der Holdout-Fehler misst ungesehene Stellungen derselben Partie; verschlechtert er sich deutlich, wird das Update zurückgerollt. Niedriger ist besser.',
+  human_update: 'Vorher/Nachher-Vergleich des Vorhersagefehlers (NLL). Trainingsfehler sinkt, wenn die Policy die verifizierten Züge besser vorhersagt. Der Holdout-Fehler misst ungesehene Stellungen derselben Partie, zusätzlich ein stärkerer Holdout aus anderen Partien; verschlechtert sich einer deutlich, wird das Update zurückgerollt. Niedriger ist besser.',
   human_play: 'Die Partie wird vollständig mit Version, Farbe, Zügen, Stellungen und Ergebnis gespeichert. Bei Schach 8x8 analysiert der aktive Trainer sie zwischen zwei Runden mit Stockfish und nutzt die besseren Züge für ein kleines, begrenztes Feedback-Update. Die Partie selbst zählt nicht als PPO-Lernpartie.',
   models_modal: 'Starte, pausiere oder stoppe einen Trainingslauf. Gespeicherte Versionen bleiben immer erhalten und lassen sich im Spielmodus nutzen, auch wenn das Training steht. Es läuft höchstens ein 8x8-Modell gleichzeitig; die 4x4-Läufe sind gestoppt und können hier gestartet werden.',
   replay_title: 'Nach welcher gespeicherten Version sollen die Partien gefiltert werden? Neueste zuerst; ältere Versionen findest du über die Suche oder Schnellfilter.',
@@ -235,7 +235,7 @@ const INFO = {
   play_setup: 'Version, Farbe und Spielweise wählen. Standard ist die neueste gespeicherte Version; über die Versionssuche erreichst du alle älteren und den besten Checkpoint. Stark spielt immer den wahrscheinlichsten Zug, Variabler streut selten andere Züge ein.',
   compare_page: 'Zwei gespeicherte Versionen direkt vergleichen: Siegquoten gegen dieselben festen Testgegner, direkte Duelle und die Gesamtnote über die Trainingszeit.',
   compare_table_help: 'Siegquote gegen feste Testgegner. 100 % heißt jede Partie gewonnen, 50 % ausgeglichen, 0 % jede Partie verloren; Remis zählt halb. Jede Version spielt gleich viele Partien als Weiß und als Schwarz. Vorsprung B ist die Differenz B minus A.',
-  duel_help: 'Ein Duell spielt 100 Partien direkt zwischen Version A und B, je 50-mal Weiß und Schwarz, leicht variabler als im Test. Das Ergebnis erscheint automatisch zwischen zwei Trainingsrunden.',
+  duel_help: 'Ein Duell spielt 100 Partien direkt zwischen Version A und B aus denselben festen Eröffnungen, je 50-mal Weiß und Schwarz, mit fester Zugwahl (argmax) und festen Seeds. Das Ergebnis erscheint automatisch zwischen zwei Trainingsrunden.',
   progress_help: 'Die Kurve zeigt die Gesamtnote (gewichteter Durchschnitt der Testgegner) über die Trainingszeit. Gestrichelte Linien A und B markieren die ausgewählten Versionen.',
   solver_help: 'Ein starkes Computerprogramm (Alpha-Beta-Suche) hat die Startstellung durchgerechnet. So wissen wir, welches Ergebnis bei perfektem Spiel herauskommt und welcher Zug optimal ist. Die Box zeigt Ergebnis, Mattlänge, besten Zug und Rechenaufwand; die Hauptvariante steht unter Details.',
   history_help: 'Jede Version ist ein gespeicherter Zwischenstand der KI nach einer bestimmten Partienzahl. Die Balken zeigen die Siegquote genau dieser Version gegen die Testgegner. Der Bestwert bleibt erhalten, auch wenn spätere Versionen schlechter sind. Die Liste lädt seitenweise nach.',
@@ -1026,7 +1026,7 @@ function trainingControlsHTML(run, live) {
 
 function chartExplain(metric) {
   if (metric === 'score') return 'So gut ist die trainierte KI gegen feste Testgegner. Jede Linie ist ein Testgegner, nicht die KI selbst. Höher ist besser: 100 % heißt, sie gewinnt jede Partie; 50 % heißt ausgeglichen (Remis zählt halb).';
-  if (metric === 'elo') return 'Elo zeigt den Stärkevorsprung gegenüber einem Testgegner. 0 = gleich stark, +200 = deutlich stärker, −200 = schwächer. Jede Linie ist ein Testgegner, nicht die KI selbst.';
+  if (metric === 'elo') return 'Elo ist hier nur der relative Vorsprung gegenüber dem jeweiligen Testgegner (0 = gleich, +200 = deutlich stärker, −200 = schwächer). Die Anker sind unterschiedlich stark: Zufall < Materialgier < Minimax T2 < Minimax T3. Deshalb liegt die Zufalls-Linie meist höher als die Materialgier-Linie, obwohl Materialgier klar stärker als Zufall spielt. Kein absoluter Menschen- oder FIDE-Elo-Wert; jede Linie ist ein eigener Testgegner, nicht die KI selbst.';
   return 'Durchschnittliche Belohnung pro Lernpartie aus Sicht von Weiß. Positiv heißt gut für Weiß. Der Wert besteht aus Sieg/Niederlage plus den Zwischenboni (siehe unten).';
 }
 
@@ -1124,7 +1124,7 @@ function renderLive() {
   const activity = activityInfo(live, cfg);
   const metric = state.chartMetric;
   const lb = state.liveBoard;
-  const chartTabs = [['score', 'Siegquote'], ['elo', 'Elo'], ['reward', 'Reward']];
+  const chartTabs = [['score', 'Siegquote'], ['elo', 'Elo relativ'], ['reward', 'Reward']];
 
   let banner = '';
   if (live.status === 'offline') {
@@ -1310,8 +1310,13 @@ function renderLiveEvals() {
     const e = byOpp[id];
     const pct = Math.max(0, Math.min(100, (e.score || 0) * 100));
     const lbl = anchorLabel(id);
-    return `<div class="eval-row">
-      <div class="eval-label">${esc(lbl)}<span>${e.wins} S · ${e.draws} R · ${e.losses} N</span></div>
+    const extra = [];
+    if (e.ply_cap_rate != null) extra.push(`${fmtPct(e.ply_cap_rate, 0)} Ply-Cap`);
+    if (e.openings) extra.push(`${fmtInt(e.openings)} Eröffnungen`);
+    const meta = `${e.wins} S · ${e.draws} R · ${e.losses} N${extra.length ? ' · ' + extra.join(' · ') : ''}`;
+    const tip = `Relatives Elo gegen ${esc(lbl)}: ${fmtSigned(e.elo, 0)} (95-%-Intervall ${fmtSigned(e.elo_ci_low, 0)} bis ${fmtSigned(e.elo_ci_high, 0)}). Kein absoluter Elo-Wert.`;
+    return `<div class="eval-row" title="${tip}">
+      <div class="eval-label">${esc(lbl)}<span>${meta}</span></div>
       <div class="eval-bar" role="img" aria-label="${fmtPct(e.score, 0)} gegen ${esc(lbl)}"><span style="width:${pct.toFixed(1)}%"></span></div>
       <div class="eval-pct num">${fmtPct(e.score, 0)}</div>
     </div>`;
@@ -2357,7 +2362,7 @@ function duelAreaHTML() {
         <div><div class="label">Siege Version B</div><div class="value num" style="color:var(--negative)">${r.losses}</div></div>
       </div>
       <div class="duel-scorebar" role="img" aria-label="Duell: Version A ${r.wins} Siege, ${r.draws} Remis, Version B ${r.losses} Siege"><span class="a" style="width:${w.toFixed(2)}%"></span><span class="d" style="width:${d.toFixed(2)}%"></span><span class="b" style="width:${l.toFixed(2)}%"></span></div>
-      <div class="duel-hint">Sicht von Version A · Gesamtpunktzahl A: ${fmtPct(r.score, 1)} · Elo ${fmtSigned(r.elo, 0)} · Ø ${fmtNum(r.avg_plies, 1)} Züge.<br>A als Weiß: ${bw.wins} Siege, ${bw.draws} Remis, ${bw.losses} Niederlagen · A als Schwarz: ${bb.wins} Siege, ${bb.draws} Remis, ${bb.losses} Niederlagen.</div>`;
+      <div class="duel-hint">Sicht von Version A · Gesamtpunktzahl A: ${fmtPct(r.score, 1)} · relatives Elo ${fmtSigned(r.elo, 0)} · Ø ${fmtNum(r.avg_plies, 1)} Züge.<br>A als Weiß: ${bw.wins} Siege, ${bw.draws} Remis, ${bw.losses} Niederlagen · A als Schwarz: ${bb.wins} Siege, ${bb.draws} Remis, ${bb.losses} Niederlagen.</div>`;
   } else if (running) {
     body = `<div class="duel-hint">${duel.status === 'pending' ? 'Das Duell ist vorgemerkt und startet zwischen zwei Trainingsrunden.' : 'Das Duell läuft gerade …'} Das Ergebnis erscheint automatisch.</div>`;
   } else {

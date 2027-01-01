@@ -347,13 +347,15 @@ def cmd_benchmark_chess(args) -> int:
         games_stockfish=args.games_stockfish, stockfish_depth=args.stockfish_depth,
         tactical_depth=args.tactical_depth, max_plies=args.max_plies, seed=args.seed,
         output_dir=args.output_dir or (_data_dir(args) / "benchmarks"),
+        include_holdout=not args.no_holdout,
     )
     print(json.dumps({
         "path": result.get("path"), "checkpoint_id": result["checkpoint_id"],
         "composite": result["composite"], "composite_lb": result["composite_lb"],
-        "anchors": [{k: r[k] for k in ("opponent", "games", "wins", "draws", "losses", "score")} for r in result["anchors"]],
+        "anchors": [{k: r.get(k) for k in ("opponent", "games", "wins", "draws", "losses", "score", "ci_low", "ci_high")} for r in result["anchors"]],
         "tactical": result["tactical"]["summary"],
         "tactical_categories": result["tactical"]["categories"],
+        "tactical_holdout": (result.get("tactical_holdout") or {}).get("summary"),
         "duration_s": result["duration_s"],
     }, indent=2, ensure_ascii=False))
     return 0
@@ -458,6 +460,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--max-plies", type=int, default=200)
     p.add_argument("--seed", type=int, default=1234)
     p.add_argument("--output-dir", default=None)
+    p.add_argument("--no-holdout", action="store_true", help="skip the independent 64-position final holdout")
     p.add_argument("--device", default="cuda")
     p.set_defaults(func=cmd_benchmark_chess)
 

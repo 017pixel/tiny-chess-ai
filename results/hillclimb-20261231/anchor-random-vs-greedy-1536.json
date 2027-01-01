@@ -1,0 +1,26 @@
+{
+  "a": "random",
+  "b": "greedy",
+  "games": 1536,
+  "wins": 1,
+  "draws": 1094,
+  "losses": 441,
+  "score": 0.3567708333333333,
+  "elo": -102.3905544413036,
+  "wilson": [
+    0.33319808972291265,
+    0.3810582337846481
+  ],
+  "pair_n": 768,
+  "pair_se": 0.0056785698900768174,
+  "avg_plies": 150.81901041666666,
+  "seconds": 2.7614221572875977,
+  "terms": {
+    "ply_cap": 766,
+    "checkmate": 442,
+    "insufficient": 115,
+    "threefold": 156,
+    "stalemate": 57
+  },
+  "by_color_a_white": 0.345703125
+}

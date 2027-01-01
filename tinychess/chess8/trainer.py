@@ -19,10 +19,15 @@ from ..storage import Database
 from .evaluate import (
     ANCHOR_ORDER, composite_lower_bound, composite_score, evaluate_suite, run_duel,
 )
+from .curriculum import ENDGAME_FENS, MATE_IN_ONE_FENS, TACTIC_FENS
 from .human_feedback import analyze_pending_games, run_feedback_update
 from .network import ChessNet, load_checkpoint, save_checkpoint
 from .rewards import component_names
+from .rollout_pool import RolloutPool
 from .selfplay import Collector, NetPolicy
+from .tactical_curriculum import (
+    AdaptiveCurriculum, evaluate_dev_puzzles, load_curriculum, regular_control_mix,
+)
 
 log = logging.getLogger("tinychess.chess8")
 
@@ -74,19 +79,71 @@ class ChessTrainer:
         self.best_score: float = -1.0
         self.best_stable_score: float = -1.0
         self.has_best: bool = False
+        self.last_eval_scores: dict[str, float] = {}
+        self.curriculum_stage: int = 0
         self.last_backup_check = 0.0
         self.fresh = fresh
+        self.tactical_curriculum: Optional[AdaptiveCurriculum] = None
+        self.last_tactical_dev_check: Optional[dict] = None
+        if bool(getattr(cfg, "tactical_curriculum_enabled", False)):
+            if not getattr(cfg, "tactical_curriculum_data", None):
+                raise ValueError("tactical_curriculum_enabled requires tactical_curriculum_data")
+            self.tactical_curriculum = load_curriculum(
+                cfg.tactical_curriculum_data,
+                getattr(cfg, "tactical_curriculum_dev_data", None),
+                fraction=float(getattr(cfg, "tactical_curriculum_fraction", 0.30)),
+            )
 
         self.model = ChessNet(channels=cfg.channels, blocks=cfg.blocks).to(self.device)
         self.model.eval()
         self.optimizer = torch.optim.AdamW(self.model.parameters(), lr=cfg.learning_rate, weight_decay=1e-4)
         self.collector = Collector(cfg, self.profile, self.model, self.device, seed=cfg.seed)
+        self.rollout_pool: Optional[RolloutPool] = None
 
     # ---------------- setup / resume ----------------
+    def _rng_payload(self) -> dict:
+        payload = {
+            "python": self.collector.rng.getstate(),
+            "numpy": np.random.get_state(),
+            "torch": torch.get_rng_state(),
+        }
+        if torch.cuda.is_available():
+            try:
+                payload["cuda"] = torch.cuda.get_rng_state_all()
+            except Exception:
+                pass
+        return payload
+
+    def _restore_rng(self, payload: Optional[dict], fallback_seed: int) -> None:
+        if payload:
+            try:
+                self.collector.rng.setstate(payload["python"])
+                np.random.set_state(payload["numpy"])
+                torch_state = payload["torch"]
+                # torch.load(map_location="cuda") moves saved CPU RNG byte
+                # tensors onto the GPU; the RNG setters require CPU tensors.
+                if torch.is_tensor(torch_state) and torch_state.device.type != "cpu":
+                    torch_state = torch_state.detach().cpu()
+                torch.set_rng_state(torch_state)
+                if "cuda" in payload and torch.cuda.is_available():
+                    cuda_states = []
+                    for state in payload["cuda"]:
+                        if torch.is_tensor(state) and state.device.type != "cpu":
+                            state = state.detach().cpu()
+                        cuda_states.append(state)
+                    torch.cuda.set_rng_state_all(cuda_states)
+                return
+            except Exception as exc:  # pragma: no cover
+                log.warning("could not restore RNG state: %s", exc)
+        torch.manual_seed(fallback_seed)
+        np.random.seed(fallback_seed & 0xFFFFFFFF)
+        self.collector.rng.seed(fallback_seed)
+
     def setup(self) -> None:
         existing = self.db.get_run(self.run_id)
         latest = self.db.latest_checkpoint(self.run_id) if existing else None
         if existing is None or self.fresh:
+            self._restore_rng(None, int(self.cfg.seed))
             init_extra = None
             init_path = getattr(self.cfg, "init_checkpoint", None)
             if init_path:
@@ -133,19 +190,40 @@ class ChessTrainer:
                 self.iteration = int(latest["iteration"])
                 self.games_total = int(latest["games_played"])
                 self.best_score = float(latest.get("metrics", {}).get("eval_composite", self.best_score))
+                restored_rng = None
                 if self.paths["resume"].exists():
                     try:
                         rs = torch.load(str(self.paths["resume"]), map_location=self.device, weights_only=False)
                         if int(rs.get("iteration", -1)) == self.iteration:
                             self.optimizer.load_state_dict(rs["optimizer"])
+                            restored_rng = rs.get("rng")
                     except Exception as exc:  # pragma: no cover
                         log.warning("could not restore optimizer state: %s", exc)
                 # Optimizer.load_state_dict restores the old param_groups (including lr);
                 # always enforce the current config so config tweaks take effect on resume.
                 for group in self.optimizer.param_groups:
                     group["lr"] = self.cfg.learning_rate
+                self._restore_rng(restored_rng, int(self.cfg.seed) + self.iteration)
                 self._rebuild_pool()
+                # Keep the curriculum and adaptive opponent mix continuous
+                # across a stop/resume instead of silently falling back to
+                # stage 0 and empty eval scores.
+                if bool(getattr(self.cfg, "curriculum_enabled", False)):
+                    last_metric = self.db.latest_metric(self.run_id)
+                    if last_metric:
+                        extra = last_metric.get("extra") or {}
+                        self.curriculum_stage = int(extra.get("curriculum_stage") or 0)
+                    self.last_eval_scores = {
+                        e["opponent"]: float(e["score"])
+                        for e in self.db.get_latest_evals(self.run_id)
+                    }
+                if self.tactical_curriculum is not None:
+                    last_metric = self.db.latest_metric(self.run_id)
+                    if last_metric:
+                        state = (last_metric.get("extra") or {}).get("tactical_curriculum")
+                        self.tactical_curriculum.load_state(state)
             else:
+                self._restore_rng(None, int(self.cfg.seed))
                 self._save_initial_checkpoint()
         last_backup = self.db.get_meta("last_backup_at")
         self.last_backup_check = float(last_backup) if last_backup else 0.0
@@ -254,6 +332,7 @@ class ChessTrainer:
             "games_total": self.games_total,
             "optimizer": self.optimizer.state_dict(),
             "checkpoint_id": cp_id,
+            "rng": self._rng_payload(),
         }, str(self.paths["resume"]) + ".tmp")
         os.replace(str(self.paths["resume"]) + ".tmp", str(self.paths["resume"]))
         return cp_id
@@ -272,6 +351,29 @@ class ChessTrainer:
             {"opponent": e["opponent"], "score": round(e["score"], 4), "games": e["games"]}
             for e in evals
         ]
+        for e in evals:
+            self.last_eval_scores[e["opponent"]] = float(e["score"])
+        if self.tactical_curriculum is not None and self.tactical_curriculum.dev_puzzles:
+            dev_every = max(1, int(getattr(self.cfg, "tactical_curriculum_dev_every_iters", 25)))
+            if self.iteration % dev_every == 0:
+                dev = evaluate_dev_puzzles(
+                    self.model, self.device, self.tactical_curriculum.dev_puzzles,
+                    int(getattr(self.cfg, "tactical_curriculum_dev_size", 64)),
+                )
+                if dev["total"] > 0:
+                    scheduler_entry = self.tactical_curriculum.record_dev_check(
+                        dev["solved"], dev["total"],
+                    )
+                    self.last_tactical_dev_check = {
+                        "solved": dev["solved"], "total": dev["total"],
+                        "solve_rate": dev["solve_rate"], "scheduler": scheduler_entry,
+                    }
+                    log.info(
+                        "tactical dev check stage=%s solved=%d/%d rate=%.3f advanced=%s reinforced=%s",
+                        self.tactical_curriculum.current_stage, dev["solved"], dev["total"],
+                        dev["solve_rate"], scheduler_entry["advanced"], scheduler_entry["reinforced"],
+                    )
+        self._update_curriculum_stage()
         full = all(any(e["opponent"] == a for e in evals) for a in ANCHOR_ORDER)
         updates: dict = {"eval_summary": summary_list}
         if full:
@@ -293,6 +395,82 @@ class ChessTrainer:
         self.db.update_checkpoint_metrics(cp_id, updates)
         self.phase = "idle"
         return evals
+
+    def _update_curriculum_stage(self) -> None:
+        """Advance the opponent/start curriculum only on fixed-benchmark evidence."""
+        if self.tactical_curriculum is not None:
+            return
+        if not bool(getattr(self.cfg, "curriculum_enabled", False)):
+            return
+        ev = self.last_eval_scores
+        # Stage is sticky for a training session (monotone) and requires the
+        # unchanged fixed anchors to show a minimum competence level.
+        game_stage = 0 if self.games_total < 15000 else (1 if self.games_total < 80000 else 2)
+        achieved = 0
+        if ev.get("random", 0.0) >= 0.65 and ev.get("greedy", 0.0) >= 0.45:
+            achieved = 1
+        if (achieved >= 1 and ev.get("random", 0.0) >= 0.75
+                and ev.get("greedy", 0.0) >= 0.55 and ev.get("minimax_d2", 0.0) >= 0.15):
+            achieved = 2
+        if self.curriculum_stage < 1 and achieved >= 1 and self.games_total >= 3000:
+            self.curriculum_stage = 1
+        if self.curriculum_stage < 2 and achieved >= 2 and self.games_total >= 25000:
+            self.curriculum_stage = 2
+        # Never jump ahead of the game-budget stage.
+        self.curriculum_stage = min(self.curriculum_stage, game_stage)
+        log.info("curriculum stage=%d eval_scores=%s", self.curriculum_stage, {
+            k: round(v, 3) for k, v in ev.items()
+        })
+
+    def _curriculum_mix(self) -> Optional[dict]:
+        if self.tactical_curriculum is not None:
+            return self.tactical_curriculum.mix(
+                baseline_prob=self.cfg.baseline_prob,
+                self_play_prob=self.cfg.self_play_prob,
+            )
+        if bool(getattr(self.cfg, "regular_opening_pairs_enabled", False)):
+            return regular_control_mix(
+                baseline_prob=self.cfg.baseline_prob,
+                self_play_prob=self.cfg.self_play_prob,
+            )
+        if not bool(getattr(self.cfg, "curriculum_enabled", False)):
+            return None
+        stage = self.curriculum_stage
+        if stage == 0:
+            baseline_prob, self_play_prob = 0.45, 0.35
+            weights = {"random": 0.70, "greedy": 0.30, "minimax_d2": 0.0}
+            start_prob = 0.30
+        elif stage == 1:
+            baseline_prob, self_play_prob = 0.35, 0.30
+            weights = {"random": 0.35, "greedy": 0.60, "minimax_d2": 0.05}
+            start_prob = 0.15
+        else:
+            baseline_prob, self_play_prob = 0.25, 0.30
+            weights = {"random": 0.15, "greedy": 0.70, "minimax_d2": 0.15}
+            start_prob = 0.05
+        ev = self.last_eval_scores
+        # Adaptive opponent emphasis from fixed benchmark weaknesses (never
+        # changes the evaluation anchors or their game counts).
+        if ev:
+            if ev.get("greedy", 0.0) < 0.50:
+                weights["greedy"] += 0.15
+                weights["random"] = max(0.05, weights["random"] - 0.10)
+            elif ev.get("greedy", 0.0) >= 0.62 and ev.get("minimax_d2", 0.0) >= 0.20:
+                weights["minimax_d2"] += 0.05
+            if ev.get("random", 0.0) >= 0.80:
+                weights["random"] = max(0.05, weights["random"] - 0.05)
+                weights["greedy"] += 0.05
+        weights["minimax_d2"] = min(weights.get("minimax_d2", 0.0), 0.20)
+        total = sum(weights.values()) or 1.0
+        weights = {k: v / total for k, v in weights.items()}
+        return {
+            "stage": stage,
+            "baseline_prob": baseline_prob,
+            "self_play_prob": self_play_prob,
+            "baseline_weights": weights,
+            "start_fen_prob": start_prob,
+            "start_fens": list(ENDGAME_FENS + MATE_IN_ONE_FENS + TACTIC_FENS),
+        }
 
     def _process_human_feedback(self) -> None:
         """Analyse pending human games and apply bounded supervised updates."""
@@ -407,6 +585,16 @@ class ChessTrainer:
         cfg = self.cfg
         self.setup()
         torch.set_num_threads(2)
+        if int(getattr(cfg, "rollout_workers", 0) or 0) > 1:
+            worker_device = str(getattr(cfg, "rollout_device", "auto") or "auto")
+            if worker_device == "auto":
+                worker_device = "cuda" if str(cfg.device).startswith("cuda") and torch.cuda.is_available() else "cpu"
+            self.rollout_pool = RolloutPool(
+                cfg, self.profile, self.model,
+                workers=int(cfg.rollout_workers), max_pool=int(cfg.pool_size),
+                worker_device=worker_device,
+            )
+            log.info("rollout pool started with %d workers device=%s", int(cfg.rollout_workers), worker_device)
         while not self.stop_requested:
             if cfg.max_iterations and self.iteration >= cfg.max_iterations:
                 log.info("max_iterations reached")
@@ -425,20 +613,38 @@ class ChessTrainer:
 
             next_iteration = self.iteration + 1
             games_before = self.games_total
+            self.last_tactical_dev_check = None
             t0 = time.time()
             self.phase = "collect"
             self._live("running", {"games_before": games_before})
             log.info("iteration %d: collecting %d games (total %d)", next_iteration, cfg.games_per_iter, games_before)
 
-            batch, games, aborted = self.collector.collect(
-                target_games=cfg.games_per_iter,
-                iteration=next_iteration,
-                games_played_before=games_before,
-                checkpoint_id=self.current_checkpoint_id,
-                run_id=self.run_id,
-                heartbeat_fn=self._heartbeat,
-                stop_fn=lambda: self.stop_requested,
-            )
+            mix = self._curriculum_mix()
+            if self.rollout_pool is not None:
+                self.rollout_pool.sync_learner(self.model)
+                pool_entries = self.rollout_pool.sync_pool(
+                    [(label, policy.model) for label, policy in self.collector.pool]
+                )
+                batch, games, aborted = self.rollout_pool.collect(
+                    iteration=next_iteration,
+                    games_before=games_before,
+                    target_games=cfg.games_per_iter,
+                    checkpoint_id=self.current_checkpoint_id,
+                    run_id=self.run_id,
+                    pool_entries=pool_entries,
+                    mix=mix,
+                )
+            else:
+                self.collector.mix = mix
+                batch, games, aborted = self.collector.collect(
+                    target_games=cfg.games_per_iter,
+                    iteration=next_iteration,
+                    games_played_before=games_before,
+                    checkpoint_id=self.current_checkpoint_id,
+                    run_id=self.run_id,
+                    heartbeat_fn=self._heartbeat,
+                    stop_fn=lambda: self.stop_requested,
+                )
             if aborted:
                 log.info("collection aborted by stop request")
                 break
@@ -451,7 +657,15 @@ class ChessTrainer:
             self.phase = "update"
             self._live("running", {"games_total": self.games_total})
             ent_coef = entropy_coef_at(self.games_total, cfg)
-            ppo_stats = ppo_update(self.model, self.optimizer, batch, cfg, self.device, ent_coef)
+            ppo_stats = ppo_update(
+                self.model, self.optimizer, batch, cfg, self.device, ent_coef,
+                advantages=batch.get("advantages"),
+            )
+            if self.device.type == "cuda":
+                # Multiple candidate trainers share one 16 GB T4. Release the
+                # large temporary PPO tensors instead of pinning them in each
+                # process' caching allocator between updates.
+                torch.cuda.empty_cache()
             t_total = max(time.time() - t0, 1e-6)
             alpha_used = self.profile.alpha_at(self.games_total, cfg.shaping_decay_games)
 
@@ -459,16 +673,25 @@ class ChessTrainer:
             draws = sum(1 for g in games if g["result"] == "1/2-1/2")
             black_wins = n_games - white_wins - draws
             avg_plies = float(np.mean([g["plies"] for g in games])) if games else 0.0
+            total_plies = sum(int(g["plies"]) for g in games)
+            term_counts: dict[str, int] = {}
+            for g in games:
+                term_counts[g["termination"]] = term_counts.get(g["termination"], 0) + 1
             reward_names = component_names(self.profile)
             comp_sums = {name: 0.0 for name in (*reward_names, "outcome")}
+            raw_sums = {name: 0.0 for name in (*reward_names, "outcome")}
             for g in games:
                 bd = g.get("reward_breakdown") or {}
                 comp = bd.get("net", {})
+                raw = bd.get("raw_net", {})
                 for name in comp_sums:
                     comp_sums[name] += float(comp.get(name, 0.0))
+                    raw_sums[name] += float(raw.get(name, 0.0))
             denom = max(n_games, 1)
             comp_means = {name: comp_sums[name] / denom for name in comp_sums}
+            raw_means = {name: raw_sums[name] / denom for name in raw_sums}
             reward_mean = float(np.mean([g["reward_white"] for g in games])) if games else 0.0
+            reward_raw_mean = float(np.mean([sum((g.get("reward_breakdown") or {}).get("raw_net", {}).values()) for g in games])) if games else 0.0
 
             iter_metrics = {
                 "iteration": self.iteration,
@@ -501,9 +724,43 @@ class ChessTrainer:
                     "epochs_run": ppo_stats["epochs_run"], "collect_s": t_collect,
                     "update_s": t_total - t_collect, "alpha_used": alpha_used,
                     "ppo_batch_actions": int(len(batch["actions"])),
+                    # Quiet PPO diagnostics: raw log ratios, gradient norm and
+                    # return/advantage moments are recorded without extra
+                    # forward passes or hyperparameter changes.
+                    "grad_norm": ppo_stats.get("grad_norm", 0.0),
+                    "return_mean": ppo_stats.get("return_mean", 0.0),
+                    "return_std": ppo_stats.get("return_std", 0.0),
+                    "advantage_mean": ppo_stats.get("advantage_mean", 0.0),
+                    "advantage_std": ppo_stats.get("advantage_std", 0.0),
+                    "log_ratio_mean": ppo_stats.get("log_ratio_mean", 0.0),
+                    "log_ratio_max_abs": ppo_stats.get("log_ratio_max_abs", 0.0),
                     "update_games": n_games,
+                    "plies_total": total_plies,
+                    "plies_per_sec": total_plies / t_total if t_total else 0.0,
+                    "samples_per_sec": int(len(batch["actions"])) / t_total if t_total else 0.0,
+                    "terminations": term_counts,
+                    "curriculum_stage": self.curriculum_stage,
+                    "curriculum_mix": ({
+                        k: mix.get(k) for k in (
+                            "stage", "stage_key", "tactical_curriculum",
+                            "baseline_prob", "self_play_prob", "baseline_weights",
+                            "start_fen_prob", "regular_start_prob",
+                        )
+                    } if mix else None),
+                    "tactical_curriculum": (
+                        self.tactical_curriculum.state_dict()
+                        if self.tactical_curriculum is not None else None
+                    ),
+                    "tactical_dev_check": self.last_tactical_dev_check,
+                    "ply_cap_rate": term_counts.get("ply_cap", 0) / max(n_games, 1),
+                    "checkmate_rate": term_counts.get("checkmate", 0) / max(n_games, 1),
+                    "insufficient_rate": term_counts.get("insufficient", 0) / max(n_games, 1),
+                    "reward_raw_mean": round(reward_raw_mean, 6),
                     "reward_components": {
                         name: round(value, 6) for name, value in comp_means.items() if name != "outcome"
+                    },
+                    "reward_raw_components": {
+                        name: round(value, 6) for name, value in raw_means.items() if name != "outcome"
                     },
                     "reward_outcome_mean": round(comp_means["outcome"], 6),
                 },
@@ -561,14 +818,19 @@ class ChessTrainer:
             self._maybe_backup()
             log.info(
                 "iteration %d done: games=%d (%.1f games/s, %.1f plies) W/D/B=%.2f/%.2f/%.2f reward=%.3f "
-                "pi=%.4f v=%.4f H=%.3f kl=%.4f eval=%s",
+                "pi=%.4f v=%.4f H=%.3f kl=%.4f clip=%.3f gn=%.3f ret=%.3f samp/s=%.0f eval=%s",
                 self.iteration, self.games_total, n_games / t_total, avg_plies,
                 white_wins / max(n_games, 1), draws / max(n_games, 1), black_wins / max(n_games, 1),
                 reward_mean, ppo_stats["policy_loss"], ppo_stats["value_loss"], ppo_stats["entropy"],
-                ppo_stats["approx_kl"],
+                ppo_stats["approx_kl"], ppo_stats["clip_frac"], ppo_stats.get("grad_norm", 0.0),
+                ppo_stats.get("return_mean", 0.0),
+                int(len(batch["actions"])) / t_total if t_total else 0.0,
                 {e["opponent"]: round(e["score"], 3) for e in eval_summaries},
             )
 
+        if self.rollout_pool is not None:
+            self.rollout_pool.close()
+            self.rollout_pool = None
         self.db.update_run(self.run_id, status="stopped")
         self._live("stopped")
         log.info("training stopped at iteration %d, games %d", self.iteration, self.games_total)

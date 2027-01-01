@@ -132,13 +132,23 @@ def _metric_public(m: dict) -> dict:
 
 
 def _eval_public(e: dict) -> dict:
+    detail = e.get("detail") or {}
     return {
         "checkpoint_id": e.get("checkpoint_id"), "iteration": e.get("iteration"),
         "opponent": e.get("opponent"), "label": ANCHOR_LABELS.get(e.get("opponent"), e.get("opponent")),
         "games": e.get("games"), "wins": e.get("wins"), "draws": e.get("draws"),
         "losses": e.get("losses"), "score": e.get("score"), "elo": e.get("elo"),
         "ci_low": e.get("ci_low"), "ci_high": e.get("ci_high"), "avg_plies": e.get("avg_plies"),
-        "by_color": (e.get("detail") or {}).get("by_color"),
+        "by_color": detail.get("by_color"),
+        "ply_cap_rate": detail.get("ply_cap_rate"),
+        "checkmate_rate": detail.get("checkmate_rate"),
+        "terminations": detail.get("terminations"),
+        "paired_ci_low": detail.get("paired_ci_low"),
+        "paired_ci_high": detail.get("paired_ci_high"),
+        "elo_ci_low": detail.get("elo_low"),
+        "elo_ci_high": detail.get("elo_high"),
+        "openings": detail.get("opening_count"),
+        "elo_note": "relativ zu diesem Anker, kein absoluter Elo-Wert",
         "created_at": e.get("created_at"),
     }
 
@@ -586,7 +596,8 @@ def create_app(data_dir: str | Path | None = None, db: Optional[Database] = None
     def _api_game_chess(g: dict, moves: list[str], game_type: str) -> dict:
         import chess as pychess
         from ..chess8.rules import board_to_strings as board8_strings, move_notation as move8_notation
-        board = pychess.Board()
+        start_fen = (g.get("reward_breakdown") or {}).get("start_fen")
+        board = pychess.Board(start_fen) if start_fen else pychess.Board()
         legal_count = board.legal_moves.count()
         states = [{
             "ply": 0, "board": board8_strings(board),
@@ -630,6 +641,7 @@ def create_app(data_dir: str | Path | None = None, db: Optional[Database] = None
                 "termination": g["termination"], "plies": g["plies"], "created_at": g["created_at"],
                 "reward_white": g["reward_white"], "reward_black": g["reward_black"],
                 "reward_breakdown": g["reward_breakdown"], "game_type": game_type,
+                "start_fen": start_fen,
             },
             "moves": move_list,
             "states": states,

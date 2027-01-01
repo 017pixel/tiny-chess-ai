@@ -1,0 +1,560 @@
+{
+  "runs": [
+    {
+      "id": "pilot-potential",
+      "name": "Pilot Potential",
+      "status": "stopped",
+      "reward_profile": "chess_potential",
+      "created_at": 1798720585.6363666,
+      "notes": "8x8 chess · reward profile: Potenzial-Shaping · Warmstart von chess-strategic-it13120-g419840.pt"
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "pilot-potential-init",
+      "iteration": 0,
+      "games_played": 0,
+      "kind": "initial",
+      "is_best": 0,
+      "metrics_json": "{\"reward_profile\": \"chess_potential\", \"config\": {\"run_name\": \"Pilot Potential\", \"game_type\": \"chess\", \"reward_profile\": \"chess_potential\", \"seed\": 101, \"device\": \"cuda\", \"data_dir\": \"/home/bbecker/tini_chess_ai/data_pilot\", \"parallel_games\": 32, \"games_per_iter\": 256, \"rollout_workers\": 8, \"rollout_device\": \"auto\", \"max_iterations\": 60, \"max_plies\": 200, \"pool_size\": 4, \"self_play_prob\": 0.3, \"baseline_prob\": 0.35, \"curriculum_enabled\": true, \"learning_rate\": 0.0002, \"ppo_epochs\": 2, \"minibatch_size\": 1024, \"clip_eps\": 0.2, \"value_coef\": 0.5, \"max_grad_norm\": 0.5, \"target_kl\": 0.03, \"gamma\": 1.0, \"gae_lambda\": 0.95, \"bootstrap_truncation\": true, \"entropy_start\": 0.03, \"entropy_end\": 0.008, \"entropy_decay_games\": 150000, \"shaping_decay_games\": 100000, \"eval_every_iters\": 20, \"eval_games_random\": 60, \"eval_games_greedy\": 60, \"eval_games_minimax2\": 20, \"eval_games_minimax4\": 4, \"eval_minimax_interval\": 40, \"human_feedback_enabled\": false, \"human_feedback_depth\": 8, \"human_feedback_time_limit\": 0.08, \"human_feedback_holdout_every\": 5, \"human_feedback_lr\": 0.0008, \"human_feedback_steps\": 6, \"human_feedback_weight\": 1.0, \"human_feedback_max_positions\": 64, \"eval_best_margin\": 0.005, \"eval_best_min_games\": 40, \"checkpoint_every_iters\": 10, \"milestone_games\": [1000, 2500, 5000, 10000, 25000, 50000, 100000, 250000, 500000], \"backup_every_hours\": 24.0, \"channels\": 64, \"blocks\": 4, \"init_checkpoint\": \"data/backups/hillclimb-20261231/chess-strategic-it13120-g419840.pt\", \"reward_overrides\": {}}, \"init_from\": \"/home/bbecker/tini_chess_ai/data/backups/hillclimb-20261231/chess-strategic-it13120-g419840.pt\", \"init_source_run\": \"chess-strategic\", \"init_source_iteration\": 13120, \"init_source_games\": 419840}"
+    },
+    {
+      "id": "pilot-potential-it0001-g000256",
+      "iteration": 1,
+      "games_played": 256,
+      "kind": "periodic",
+      "is_best": 0,
+      "metrics_json": "{\"reward_profile\": \"chess_potential\", \"iteration\": 1, \"ts\": 1798720597.5535212, \"games_total\": 256, \"games_in_iter\": 256, \"games_per_sec\": 21.924403387264952, \"duration_s\": 11.676486492156982, \"learning_rate\": 0.0002, \"policy_loss\": -0.022321096290834248, \"value_loss\": 0.015399331506341696, \"entropy\": 1.2174220156669617, \"approx_kl\": 0.006804553669771849, \"clip_frac\": 0.0674683278053999, \"shaping_alpha\": 0.1995392, \"reward_mean\": -0.0246488509645923, \"reward_outcome\": -0.0546875, \"reward_capture\": 0.0, \"reward_promotion\": 0.0, \"reward_check\": 0.0, \"reward_center\": 0.0, \"reward_advance\": 0.0, \"reward_repeat\": 0.0, \"white_win_rate\": 0.0546875, \"draw_rate\": 0.8359375, \"black_win_rate\": 0.109375, \"avg_plies\": 125.20703125, \"extra\": {\"entropy_coef\": 0.029962453333333333, \"samples\": 25501, \"epochs_run\": 2, \"collect_s\": 7.475083351135254, \"update_s\": 4.2014031410217285, \"alpha_used\": 0.1995392, \"ppo_batch_actions\": 25501, \"update_games\": 256, \"plies_total\": 32053, \"plies_per_sec\": 2745.0894600468887, \"samples_per_sec\": 2183.961760854076, \"terminations\": {\"insufficient\": 92, \"checkmate\": 42, \"stalemate\": 16, \"ply_cap\": 89, \"threefold\": 16, \"fifty_move\": 1}, \"curriculum_stage\": 0, \"curriculum_mix\": {\"stage\": 0, \"baseline_prob\": 0.45, \"self_play_prob\": 0.35, \"baseline_weights\": {\"random\": 0.7, \"greedy\": 0.3, \"minimax_d2\": 0.0}, \"start_fen_prob\": 0.3}, \"ply_cap_rate\": 0.34765625, \"checkmate_rate\": 0.1640625, \"insufficient_rate\": 0.359375, \"reward_raw_mean\": 0.256669, \"reward_components\": {\"material\": 0.024883, \"placement\": 0.000205, \"king_safety\": 0.000504, \"mobility\": -9.2e-05, \"development\": -0.00106, \"pawn_structure\": 0.000938, \"hanging\": 0.00466}, \"reward_raw_components\": {\"material\": 0.303223, \"placement\": 0.006388, \"king_safety\": 0.000999, \"mobility\": 0.001808, \"development\": -0.0, \"pawn_structure\": 0.004915, \"hanging\": -0.005977}, \"reward_outcome_mean\": -0.054688}, \"milestones\": [], \"eval_summary\": [{\"opponent\": \"random\", \"score\": 0.625, \"games\": 60}, {\"opponent\": \"greedy\", \"score\": 0.475, \"games\": 60}, {\"opponent\": \"minimax_d2\", \"score\": 0.05, \"games\": 20}, {\"opponent\": \"minimax_d3\", \"score\": 0.0, \"games\": 4}], \"eval_composite\": 0.2275, \"eval_composite_lb\": 0.163272}"
+    },
+    {
+      "id": "pilot-potential-it0004-g001024",
+      "iteration": 4,
+      "games_played": 1024,
+      "kind": "milestone",
+      "is_best": 1,
+      "metrics_json": "{\"reward_profile\": \"chess_potential\", \"iteration\": 4, \"ts\": 1798720645.0802145, \"games_total\": 1024, \"games_in_iter\": 256, \"games_per_sec\": 27.83614639339827, \"duration_s\": 9.196675300598145, \"learning_rate\": 0.0002, \"policy_loss\": -0.019760655931895597, \"value_loss\": 0.015068943053483963, \"entropy\": 1.1925899147987367, \"approx_kl\": 0.0058848436066952555, \"clip_frac\": 0.05318480795249343, \"shaping_alpha\": 0.19815680000000002, \"reward_mean\": -0.05304582639325381, \"reward_outcome\": -0.05859375, \"reward_capture\": 0.0, \"reward_promotion\": 0.0, \"reward_check\": 0.0, \"reward_center\": 0.0, \"reward_advance\": 0.0, \"reward_repeat\": 0.0, \"white_win_rate\": 0.0625, \"draw_rate\": 0.81640625, \"black_win_rate\": 0.12109375, \"avg_plies\": 112.56640625, \"extra\": {\"entropy_coef\": 0.029849813333333333, \"samples\": 20023, \"epochs_run\": 2, \"collect_s\": 6.396464586257935, \"update_s\": 2.80021071434021, \"alpha_used\": 0.19815680000000002, \"ppo_batch_actions\": 20023, \"update_games\": 256, \"plies_total\": 28817, \"plies_per_sec\": 3133.414963353742, \"samples_per_sec\": 2177.1998407617716, \"terminations\": {\"insufficient\": 104, \"checkmate\": 47, \"threefold\": 8, \"fifty_move\": 2, \"stalemate\": 13, \"ply_cap\": 82}, \"curriculum_stage\": 0, \"curriculum_mix\": {\"stage\": 0, \"baseline_prob\": 0.45, \"self_play_prob\": 0.35, \"baseline_weights\": {\"random\": 0.5714285714285715, \"greedy\": 0.4285714285714286, \"minimax_d2\": 0.0}, \"start_fen_prob\": 0.3}, \"ply_cap_rate\": 0.3203125, \"checkmate_rate\": 0.18359375, \"insufficient_rate\": 0.40625, \"reward_raw_mean\": -0.018098, \"reward_components\": {\"material\": 0.001735, \"placement\": 0.000423, \"king_safety\": 0.000783, \"mobility\": -0.000148, \"development\": -0.000547, \"pawn_structure\": 0.001416, \"hanging\": 0.001886}, \"reward_raw_components\": {\"material\": 0.067773, \"placement\": 0.003654, \"king_safety\": 0.001017, \"mobility\": 0.000786, \"development\": -0.0, \"pawn_structure\": 0.000547, \"hanging\": -0.033281}, \"reward_outcome_mean\": -0.058594}, \"milestones\": [1000], \"eval_summary\": [{\"opponent\": \"random\", \"score\": 0.6583, \"games\": 60}, {\"opponent\": \"greedy\", \"score\": 0.4917, \"games\": 60}, {\"opponent\": \"minimax_d2\", \"score\": 0.05, \"games\": 20}, {\"opponent\": \"minimax_d3\", \"score\": 0.0, \"games\": 4}], \"eval_composite\": 0.236667, \"eval_composite_lb\": 0.172195}"
+    },
+    {
+      "id": "pilot-potential-it0010-g002560",
+      "iteration": 10,
+      "games_played": 2560,
+      "kind": "milestone",
+      "is_best": 0,
+      "metrics_json": "{\"reward_profile\": \"chess_potential\", \"iteration\": 10, \"ts\": 1798720724.8122723, \"games_total\": 2560, \"games_in_iter\": 256, \"games_per_sec\": 27.585337390705998, \"duration_s\": 9.280292510986328, \"learning_rate\": 0.0002, \"policy_loss\": -0.020280128763988613, \"value_loss\": 0.013257856760174037, \"entropy\": 1.2368571400642394, \"approx_kl\": 0.0062098757897274485, \"clip_frac\": 0.04952232181094587, \"shaping_alpha\": 0.195392, \"reward_mean\": -0.027323045754895574, \"reward_outcome\": -0.05859375, \"reward_capture\": 0.0, \"reward_promotion\": 0.0, \"reward_check\": 0.0, \"reward_center\": 0.0, \"reward_advance\": 0.0, \"reward_repeat\": 0.0, \"white_win_rate\": 0.046875, \"draw_rate\": 0.84765625, \"black_win_rate\": 0.10546875, \"avg_plies\": 117.26953125, \"extra\": {\"entropy_coef\": 0.02962453333333333, \"samples\": 20354, \"epochs_run\": 2, \"collect_s\": 6.370208740234375, \"update_s\": 2.910083770751953, \"alpha_used\": 0.195392, \"ppo_batch_actions\": 20354, \"update_games\": 256, \"plies_total\": 30021, \"plies_per_sec\": 3234.9195851811905, \"samples_per_sec\": 2193.249833009492, \"terminations\": {\"insufficient\": 121, \"checkmate\": 39, \"threefold\": 7, \"fifty_move\": 2, \"ply_cap\": 71, \"stalemate\": 16}, \"curriculum_stage\": 0, \"curriculum_mix\": {\"stage\": 0, \"baseline_prob\": 0.45, \"self_play_prob\": 0.35, \"baseline_weights\": {\"random\": 0.5714285714285715, \"greedy\": 0.4285714285714286, \"minimax_d2\": 0.0}, \"start_fen_prob\": 0.3}, \"ply_cap_rate\": 0.27734375, \"checkmate_rate\": 0.15234375, \"insufficient_rate\": 0.47265625, \"reward_raw_mean\": 0.260851, \"reward_components\": {\"material\": 0.019032, \"placement\": 0.000917, \"king_safety\": 0.000365, \"mobility\": -0.000157, \"development\": -0.000766, \"pawn_structure\": 0.001901, \"hanging\": 0.009978}, \"reward_raw_components\": {\"material\": 0.302148, \"placement\": 0.007868, \"king_safety\": 0.000659, \"mobility\": 0.001981, \"development\": -7e-05, \"pawn_structure\": 0.002522, \"hanging\": 0.004336}, \"reward_outcome_mean\": -0.058594}, \"milestones\": [2500], \"eval_summary\": [{\"opponent\": \"random\", \"score\": 0.6417, \"games\": 60}, {\"opponent\": \"greedy\", \"score\": 0.45, \"games\": 60}, {\"opponent\": \"minimax_d2\", \"score\": 0.025, \"games\": 20}, {\"opponent\": \"minimax_d3\", \"score\": 0.0, \"games\": 4}], \"eval_composite\": 0.21625, \"eval_composite_lb\": 0.160015}"
+    },
+    {
+      "id": "pilot-potential-it0020-g005120",
+      "iteration": 20,
+      "games_played": 5120,
+      "kind": "milestone",
+      "is_best": 0,
+      "metrics_json": "{\"reward_profile\": \"chess_potential\", \"iteration\": 20, \"ts\": 1798720845.7734084, \"games_total\": 5120, \"games_in_iter\": 256, \"games_per_sec\": 28.32795748370579, \"duration_s\": 9.03700876235962, \"learning_rate\": 0.0002, \"policy_loss\": -0.019428506986774403, \"value_loss\": 0.0138988196849823, \"entropy\": 1.2741315960884094, \"approx_kl\": 0.006140088674561369, \"clip_frac\": 0.042904225954165064, \"shaping_alpha\": 0.190784, \"reward_mean\": -0.057502811059252194, \"reward_outcome\": -0.078125, \"reward_capture\": 0.0, \"reward_promotion\": 0.0, \"reward_check\": 0.0, \"reward_center\": 0.0, \"reward_advance\": 0.0, \"reward_repeat\": 0.0, \"white_win_rate\": 0.046875, \"draw_rate\": 0.828125, \"black_win_rate\": 0.125, \"avg_plies\": 111.93359375, \"extra\": {\"entropy_coef\": 0.029249066666666667, \"samples\": 20929, \"epochs_run\": 2, \"collect_s\": 5.966853141784668, \"update_s\": 3.070155620574951, \"alpha_used\": 0.190784, \"ppo_batch_actions\": 20929, \"update_games\": 256, \"plies_total\": 28655, \"plies_per_sec\": 3170.8500847483965, \"samples_per_sec\": 2315.9211803768694, \"terminations\": {\"checkmate\": 44, \"insufficient\": 116, \"threefold\": 7, \"stalemate\": 15, \"ply_cap\": 70, \"fifty_move\": 4}, \"curriculum_stage\": 0, \"curriculum_mix\": {\"stage\": 0, \"baseline_prob\": 0.45, \"self_play_prob\": 0.35, \"baseline_weights\": {\"random\": 0.5714285714285715, \"greedy\": 0.4285714285714286, \"minimax_d2\": 0.0}, \"start_fen_prob\": 0.3}, \"ply_cap_rate\": 0.2734375, \"checkmate_rate\": 0.171875, \"insufficient_rate\": 0.453125, \"reward_raw_mean\": 0.109819, \"reward_components\": {\"material\": 0.009119, \"placement\": -8.7e-05, \"king_safety\": 0.000513, \"mobility\": -0.000146, \"development\": -0.00067, \"pawn_structure\": 0.000856, \"hanging\": 0.011038}, \"reward_raw_components\": {\"material\": 0.192383, \"placement\": 0.005636, \"king_safety\": 0.001521, \"mobility\": 0.001378, \"development\": -0.0, \"pawn_structure\": 0.002905, \"hanging\": -0.015879}, \"reward_outcome_mean\": -0.078125}, \"milestones\": [5000], \"eval_summary\": [{\"opponent\": \"random\", \"score\": 0.6667, \"games\": 60}, {\"opponent\": \"greedy\", \"score\": 0.45, \"games\": 60}, {\"opponent\": \"minimax_d2\", \"score\": 0.05, \"games\": 20}, {\"opponent\": \"minimax_d3\", \"score\": 0.0, \"games\": 4}], \"eval_composite\": 0.2275, \"eval_composite_lb\": 0.163819}"
+    },
+    {
+      "id": "pilot-potential-it0030-g007680",
+      "iteration": 30,
+      "games_played": 7680,
+      "kind": "periodic",
+      "is_best": 0,
+      "metrics_json": "{\"reward_profile\": \"chess_potential\", \"iteration\": 30, \"ts\": 1798720962.858866, \"games_total\": 7680, \"games_in_iter\": 256, \"games_per_sec\": 28.06328469821252, \"duration_s\": 9.122239351272583, \"learning_rate\": 0.0002, \"policy_loss\": -0.019719063182405773, \"value_loss\": 0.011746214436633247, \"entropy\": 1.3511927752267747, \"approx_kl\": 0.007177028432173367, \"clip_frac\": 0.04700339035618873, \"shaping_alpha\": 0.186176, \"reward_mean\": -0.037587391752036084, \"reward_outcome\": -0.05859375, \"reward_capture\": 0.0, \"reward_promotion\": 0.0, \"reward_check\": 0.0, \"reward_center\": 0.0, \"reward_advance\": 0.0, \"reward_repeat\": 0.0, \"white_win_rate\": 0.0859375, \"draw_rate\": 0.76953125, \"black_win_rate\": 0.14453125, \"avg_plies\": 116.55859375, \"extra\": {\"entropy_coef\": 0.0288736, \"samples\": 21053, \"epochs_run\": 2, \"collect_s\": 6.023735761642456, \"update_s\": 3.098503589630127, \"alpha_used\": 0.186176, \"ppo_batch_actions\": 21053, \"update_games\": 256, \"plies_total\": 29839, \"plies_per_sec\": 3271.0170004295446, \"samples_per_sec\": 2307.8762998104226, \"terminations\": {\"insufficient\": 89, \"checkmate\": 59, \"stalemate\": 11, \"ply_cap\": 90, \"threefold\": 5, \"fifty_move\": 2}, \"curriculum_stage\": 0, \"curriculum_mix\": {\"stage\": 0, \"baseline_prob\": 0.45, \"self_play_prob\": 0.35, \"baseline_weights\": {\"random\": 0.5714285714285715, \"greedy\": 0.4285714285714286, \"minimax_d2\": 0.0}, \"start_fen_prob\": 0.3}, \"ply_cap_rate\": 0.3515625, \"checkmate_rate\": 0.23046875, \"insufficient_rate\": 0.34765625, \"reward_raw_mean\": 0.173631, \"reward_components\": {\"material\": 0.02841, \"placement\": 0.000363, \"king_safety\": 0.00034, \"mobility\": -8.5e-05, \"development\": -0.001341, \"pawn_structure\": 0.002077, \"hanging\": -0.008757}, \"reward_raw_components\": {\"material\": 0.215723, \"placement\": 0.006754, \"king_safety\": 0.000586, \"mobility\": 0.001477, \"development\": -0.0, \"pawn_structure\": 0.005811, \"hanging\": 0.001875}, \"reward_outcome_mean\": -0.058594}, \"milestones\": []}"
+    },
+    {
+      "id": "pilot-potential-it0040-g010240",
+      "iteration": 40,
+      "games_played": 10240,
+      "kind": "milestone",
+      "is_best": 0,
+      "metrics_json": "{\"reward_profile\": \"chess_potential\", \"iteration\": 40, \"ts\": 1798721062.340046, \"games_total\": 10240, \"games_in_iter\": 256, \"games_per_sec\": 26.323904486365414, \"duration_s\": 9.725001096725464, \"learning_rate\": 0.0002, \"policy_loss\": -0.021278753909947618, \"value_loss\": 0.011837189307525045, \"entropy\": 1.3364777593385606, \"approx_kl\": 0.0057908853654648085, \"clip_frac\": 0.04139039891638926, \"shaping_alpha\": 0.181568, \"reward_mean\": -0.05223662854560336, \"reward_outcome\": -0.078125, \"reward_capture\": 0.0, \"reward_promotion\": 0.0, \"reward_check\": 0.0, \"reward_center\": 0.0, \"reward_advance\": 0.0, \"reward_repeat\": 0.0, \"white_win_rate\": 0.0703125, \"draw_rate\": 0.78125, \"black_win_rate\": 0.1484375, \"avg_plies\": 111.7890625, \"extra\": {\"entropy_coef\": 0.02849813333333333, \"samples\": 20759, \"epochs_run\": 2, \"collect_s\": 6.647636413574219, \"update_s\": 3.077364683151245, \"alpha_used\": 0.181568, \"ppo_batch_actions\": 20759, \"update_games\": 256, \"plies_total\": 28618, \"plies_per_sec\": 2942.7246038703333, \"samples_per_sec\": 2134.6013016892953, \"terminations\": {\"checkmate\": 56, \"insufficient\": 103, \"fifty_move\": 1, \"stalemate\": 16, \"ply_cap\": 74, \"threefold\": 6}, \"curriculum_stage\": 0, \"curriculum_mix\": {\"stage\": 0, \"baseline_prob\": 0.45, \"self_play_prob\": 0.35, \"baseline_weights\": {\"random\": 0.5714285714285715, \"greedy\": 0.4285714285714286, \"minimax_d2\": 0.0}, \"start_fen_prob\": 0.3}, \"ply_cap_rate\": 0.2890625, \"checkmate_rate\": 0.21875, \"insufficient_rate\": 0.40234375, \"reward_raw_mean\": 0.177947, \"reward_components\": {\"material\": 0.052814, \"placement\": 0.000656, \"king_safety\": 0.000497, \"mobility\": 4.4e-05, \"development\": -0.000948, \"pawn_structure\": 0.001962, \"hanging\": -0.029137}, \"reward_raw_components\": {\"material\": 0.26377, \"placement\": 0.003093, \"king_safety\": 0.001219, \"mobility\": 0.002067, \"development\": -0.0, \"pawn_structure\": 0.002974, \"hanging\": -0.017051}, \"reward_outcome_mean\": -0.078125}, \"milestones\": [10000], \"eval_summary\": [{\"opponent\": \"random\", \"score\": 0.6667, \"games\": 60}, {\"opponent\": \"greedy\", \"score\": 0.4417, \"games\": 60}, {\"opponent\": \"minimax_d2\", \"score\": 0.0, \"games\": 20}, {\"opponent\": \"minimax_d3\", \"score\": 0.0, \"games\": 4}], \"eval_composite\": 0.210417, \"eval_composite_lb\": 0.161913}"
+    },
+    {
+      "id": "pilot-potential-it0050-g012800",
+      "iteration": 50,
+      "games_played": 12800,
+      "kind": "periodic",
+      "is_best": 0,
+      "metrics_json": "{\"reward_profile\": \"chess_potential\", \"iteration\": 50, \"ts\": 1798721180.8011165, \"games_total\": 12800, \"games_in_iter\": 256, \"games_per_sec\": 26.945121297382777, \"duration_s\": 9.500792264938354, \"learning_rate\": 0.0002, \"policy_loss\": -0.01821348842765604, \"value_loss\": 0.01034609968995764, \"entropy\": 1.4150030329113914, \"approx_kl\": 0.006075537658911604, \"clip_frac\": 0.04088527833422025, \"shaping_alpha\": 0.17696, \"reward_mean\": -0.07755696075931395, \"reward_outcome\": -0.0859375, \"reward_capture\": 0.0, \"reward_promotion\": 0.0, \"reward_check\": 0.0, \"reward_center\": 0.0, \"reward_advance\": 0.0, \"reward_repeat\": 0.0, \"white_win_rate\": 0.0546875, \"draw_rate\": 0.8046875, \"black_win_rate\": 0.140625, \"avg_plies\": 121.484375, \"extra\": {\"entropy_coef\": 0.028122666666666667, \"samples\": 21353, \"epochs_run\": 2, \"collect_s\": 6.364594459533691, \"update_s\": 3.136197805404663, \"alpha_used\": 0.17696, \"ppo_batch_actions\": 21353, \"update_games\": 256, \"plies_total\": 31100, \"plies_per_sec\": 3273.411220111736, \"samples_per_sec\": 2247.4967775899, \"terminations\": {\"checkmate\": 50, \"insufficient\": 102, \"stalemate\": 19, \"ply_cap\": 79, \"threefold\": 1, \"fifty_move\": 5}, \"curriculum_stage\": 0, \"curriculum_mix\": {\"stage\": 0, \"baseline_prob\": 0.45, \"self_play_prob\": 0.35, \"baseline_weights\": {\"random\": 0.5714285714285715, \"greedy\": 0.4285714285714286, \"minimax_d2\": 0.0}, \"start_fen_prob\": 0.3}, \"ply_cap_rate\": 0.30859375, \"checkmate_rate\": 0.1953125, \"insufficient_rate\": 0.3984375, \"reward_raw_mean\": 0.069314, \"reward_components\": {\"material\": 0.012349, \"placement\": 8.5e-05, \"king_safety\": 0.000192, \"mobility\": -0.000137, \"development\": -0.000995, \"pawn_structure\": 0.000718, \"hanging\": -0.003831}, \"reward_raw_components\": {\"material\": 0.145117, \"placement\": 0.008569, \"king_safety\": 0.001573, \"mobility\": 0.000894, \"development\": 4.7e-05, \"pawn_structure\": 0.007431, \"hanging\": -0.008379}, \"reward_outcome_mean\": -0.085938}, \"milestones\": []}"
+    },
+    {
+      "id": "pilot-potential-it0060-g015360",
+      "iteration": 60,
+      "games_played": 15360,
+      "kind": "periodic",
+      "is_best": 0,
+      "metrics_json": "{\"reward_profile\": \"chess_potential\", \"iteration\": 60, \"ts\": 1798721282.3524933, \"games_total\": 15360, \"games_in_iter\": 256, \"games_per_sec\": 22.495911505867983, \"duration_s\": 11.37984561920166, \"learning_rate\": 0.0002, \"policy_loss\": -0.02103770444889299, \"value_loss\": 0.011091995222324675, \"entropy\": 1.3867147971283307, \"approx_kl\": 0.006288341488007115, \"clip_frac\": 0.04417613639750264, \"shaping_alpha\": 0.172352, \"reward_mean\": -0.030336617786378375, \"reward_outcome\": -0.0390625, \"reward_capture\": 0.0, \"reward_promotion\": 0.0, \"reward_check\": 0.0, \"reward_center\": 0.0, \"reward_advance\": 0.0, \"reward_repeat\": 0.0, \"white_win_rate\": 0.078125, \"draw_rate\": 0.8046875, \"black_win_rate\": 0.1171875, \"avg_plies\": 122.90234375, \"extra\": {\"entropy_coef\": 0.0277472, \"samples\": 21794, \"epochs_run\": 2, \"collect_s\": 8.160514116287231, \"update_s\": 3.2193315029144287, \"alpha_used\": 0.172352, \"ppo_batch_actions\": 21794, \"update_games\": 256, \"plies_total\": 31463, \"plies_per_sec\": 2764.800248863767, \"samples_per_sec\": 1915.1402162456518, \"terminations\": {\"checkmate\": 50, \"insufficient\": 99, \"stalemate\": 17, \"fifty_move\": 2, \"ply_cap\": 85, \"threefold\": 3}, \"curriculum_stage\": 0, \"curriculum_mix\": {\"stage\": 0, \"baseline_prob\": 0.45, \"self_play_prob\": 0.35, \"baseline_weights\": {\"random\": 0.5714285714285715, \"greedy\": 0.4285714285714286, \"minimax_d2\": 0.0}, \"start_fen_prob\": 0.3}, \"ply_cap_rate\": 0.33203125, \"checkmate_rate\": 0.1953125, \"insufficient_rate\": 0.38671875, \"reward_raw_mean\": 0.071529, \"reward_components\": {\"material\": -0.001022, \"placement\": 5.2e-05, \"king_safety\": -5.5e-05, \"mobility\": -0.000134, \"development\": -0.000762, \"pawn_structure\": 0.001054, \"hanging\": 0.009593}, \"reward_raw_components\": {\"material\": 0.102539, \"placement\": 0.003411, \"king_safety\": 0.001022, \"mobility\": 0.000653, \"development\": -7e-05, \"pawn_structure\": 0.003329, \"hanging\": -0.000293}, \"reward_outcome_mean\": -0.039062}, \"milestones\": [], \"eval_summary\": [{\"opponent\": \"random\", \"score\": 0.7167, \"games\": 60}, {\"opponent\": \"greedy\", \"score\": 0.5, \"games\": 60}, {\"opponent\": \"minimax_d2\", \"score\": 0.025, \"games\": 20}]}"
+    }
+  ],
+  "evals": [
+    {
+      "iteration": 1,
+      "opponent": "greedy",
+      "games": 60,
+      "wins": 0,
+      "draws": 57,
+      "losses": 3,
+      "score": 0.475,
+      "ci_low": 0.353997,
+      "ci_high": 0.599012
+    },
+    {
+      "iteration": 1,
+      "opponent": "minimax_d2",
+      "games": 20,
+      "wins": 0,
+      "draws": 2,
+      "losses": 18,
+      "score": 0.05,
+      "ci_low": 0.0,
+      "ci_high": 0.236136
+    },
+    {
+      "iteration": 1,
+      "opponent": "minimax_d3",
+      "games": 4,
+      "wins": 0,
+      "draws": 0,
+      "losses": 4,
+      "score": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.4899
+    },
+    {
+      "iteration": 1,
+      "opponent": "random",
+      "games": 60,
+      "wins": 16,
+      "draws": 43,
+      "losses": 1,
+      "score": 0.625,
+      "ci_low": 0.498483,
+      "ci_high": 0.736473
+    },
+    {
+      "iteration": 4,
+      "opponent": "greedy",
+      "games": 60,
+      "wins": 1,
+      "draws": 57,
+      "losses": 2,
+      "score": 0.491667,
+      "ci_low": 0.369532,
+      "ci_high": 0.614804
+    },
+    {
+      "iteration": 4,
+      "opponent": "minimax_d2",
+      "games": 20,
+      "wins": 0,
+      "draws": 2,
+      "losses": 18,
+      "score": 0.05,
+      "ci_low": 0.0,
+      "ci_high": 0.236136
+    },
+    {
+      "iteration": 4,
+      "opponent": "minimax_d3",
+      "games": 4,
+      "wins": 0,
+      "draws": 0,
+      "losses": 4,
+      "score": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.4899
+    },
+    {
+      "iteration": 4,
+      "opponent": "random",
+      "games": 60,
+      "wins": 19,
+      "draws": 41,
+      "losses": 0,
+      "score": 0.658333,
+      "ci_low": 0.532076,
+      "ci_high": 0.765535
+    },
+    {
+      "iteration": 10,
+      "opponent": "greedy",
+      "games": 60,
+      "wins": 0,
+      "draws": 54,
+      "losses": 6,
+      "score": 0.45,
+      "ci_low": 0.330935,
+      "ci_high": 0.575083
+    },
+    {
+      "iteration": 10,
+      "opponent": "minimax_d2",
+      "games": 20,
+      "wins": 0,
+      "draws": 1,
+      "losses": 19,
+      "score": 0.025,
+      "ci_low": 0.0,
+      "ci_high": 0.200458
+    },
+    {
+      "iteration": 10,
+      "opponent": "minimax_d3",
+      "games": 4,
+      "wins": 0,
+      "draws": 0,
+      "losses": 4,
+      "score": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.4899
+    },
+    {
+      "iteration": 10,
+      "opponent": "random",
+      "games": 60,
+      "wins": 18,
+      "draws": 41,
+      "losses": 1,
+      "score": 0.641667,
+      "ci_low": 0.515208,
+      "ci_high": 0.751076
+    },
+    {
+      "iteration": 20,
+      "opponent": "greedy",
+      "games": 60,
+      "wins": 0,
+      "draws": 54,
+      "losses": 6,
+      "score": 0.45,
+      "ci_low": 0.330935,
+      "ci_high": 0.575083
+    },
+    {
+      "iteration": 20,
+      "opponent": "minimax_d2",
+      "games": 20,
+      "wins": 0,
+      "draws": 2,
+      "losses": 18,
+      "score": 0.05,
+      "ci_low": 0.0,
+      "ci_high": 0.236136
+    },
+    {
+      "iteration": 20,
+      "opponent": "minimax_d3",
+      "games": 4,
+      "wins": 0,
+      "draws": 0,
+      "losses": 4,
+      "score": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.4899
+    },
+    {
+      "iteration": 20,
+      "opponent": "random",
+      "games": 60,
+      "wins": 20,
+      "draws": 40,
+      "losses": 0,
+      "score": 0.666667,
+      "ci_low": 0.540566,
+      "ci_high": 0.772709
+    },
+    {
+      "iteration": 40,
+      "opponent": "greedy",
+      "games": 60,
+      "wins": 1,
+      "draws": 51,
+      "losses": 8,
+      "score": 0.441667,
+      "ci_low": 0.323312,
+      "ci_high": 0.567042
+    },
+    {
+      "iteration": 40,
+      "opponent": "minimax_d2",
+      "games": 20,
+      "wins": 0,
+      "draws": 0,
+      "losses": 20,
+      "score": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.16113
+    },
+    {
+      "iteration": 40,
+      "opponent": "minimax_d3",
+      "games": 4,
+      "wins": 0,
+      "draws": 0,
+      "losses": 4,
+      "score": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.4899
+    },
+    {
+      "iteration": 40,
+      "opponent": "random",
+      "games": 60,
+      "wins": 20,
+      "draws": 40,
+      "losses": 0,
+      "score": 0.666667,
+      "ci_low": 0.540566,
+      "ci_high": 0.772709
+    },
+    {
+      "iteration": 60,
+      "opponent": "greedy",
+      "games": 60,
+      "wins": 2,
+      "draws": 56,
+      "losses": 2,
+      "score": 0.5,
+      "ci_low": 0.377348,
+      "ci_high": 0.622652
+    },
+    {
+      "iteration": 60,
+      "opponent": "minimax_d2",
+      "games": 20,
+      "wins": 0,
+      "draws": 1,
+      "losses": 19,
+      "score": 0.025,
+      "ci_low": 0.0,
+      "ci_high": 0.200458
+    },
+    {
+      "iteration": 60,
+      "opponent": "random",
+      "games": 60,
+      "wins": 26,
+      "draws": 34,
+      "losses": 0,
+      "score": 0.716667,
+      "ci_low": 0.592325,
+      "ci_high": 0.814933
+    }
+  ],
+  "metrics_sample": [
+    {
+      "iteration": 1,
+      "games_total": 256,
+      "games_per_sec": 21.924403387264952,
+      "policy_loss": -0.022321096290834248,
+      "value_loss": 0.015399331506341696,
+      "entropy": 1.2174220156669617,
+      "approx_kl": 0.006804553669771849,
+      "clip_frac": 0.0674683278053999,
+      "shaping_alpha": 0.1995392,
+      "reward_mean": -0.0246488509645923,
+      "avg_plies": 125.20703125,
+      "reward_components": {
+        "material": 0.024883,
+        "placement": 0.000205,
+        "king_safety": 0.000504,
+        "mobility": -9.2e-05,
+        "development": -0.00106,
+        "pawn_structure": 0.000938,
+        "hanging": 0.00466
+      },
+      "terminations": {
+        "insufficient": 92,
+        "checkmate": 42,
+        "stalemate": 16,
+        "ply_cap": 89,
+        "threefold": 16,
+        "fifty_move": 1
+      },
+      "curriculum_stage": 0
+    },
+    {
+      "iteration": 10,
+      "games_total": 2560,
+      "games_per_sec": 27.585337390705998,
+      "policy_loss": -0.020280128763988613,
+      "value_loss": 0.013257856760174037,
+      "entropy": 1.2368571400642394,
+      "approx_kl": 0.0062098757897274485,
+      "clip_frac": 0.04952232181094587,
+      "shaping_alpha": 0.195392,
+      "reward_mean": -0.027323045754895574,
+      "avg_plies": 117.26953125,
+      "reward_components": {
+        "material": 0.019032,
+        "placement": 0.000917,
+        "king_safety": 0.000365,
+        "mobility": -0.000157,
+        "development": -0.000766,
+        "pawn_structure": 0.001901,
+        "hanging": 0.009978
+      },
+      "terminations": {
+        "insufficient": 121,
+        "checkmate": 39,
+        "threefold": 7,
+        "fifty_move": 2,
+        "ply_cap": 71,
+        "stalemate": 16
+      },
+      "curriculum_stage": 0
+    },
+    {
+      "iteration": 20,
+      "games_total": 5120,
+      "games_per_sec": 28.32795748370579,
+      "policy_loss": -0.019428506986774403,
+      "value_loss": 0.0138988196849823,
+      "entropy": 1.2741315960884094,
+      "approx_kl": 0.006140088674561369,
+      "clip_frac": 0.042904225954165064,
+      "shaping_alpha": 0.190784,
+      "reward_mean": -0.057502811059252194,
+      "avg_plies": 111.93359375,
+      "reward_components": {
+        "material": 0.009119,
+        "placement": -8.7e-05,
+        "king_safety": 0.000513,
+        "mobility": -0.000146,
+        "development": -0.00067,
+        "pawn_structure": 0.000856,
+        "hanging": 0.011038
+      },
+      "terminations": {
+        "checkmate": 44,
+        "insufficient": 116,
+        "threefold": 7,
+        "stalemate": 15,
+        "ply_cap": 70,
+        "fifty_move": 4
+      },
+      "curriculum_stage": 0
+    },
+    {
+      "iteration": 30,
+      "games_total": 7680,
+      "games_per_sec": 28.06328469821252,
+      "policy_loss": -0.019719063182405773,
+      "value_loss": 0.011746214436633247,
+      "entropy": 1.3511927752267747,
+      "approx_kl": 0.007177028432173367,
+      "clip_frac": 0.04700339035618873,
+      "shaping_alpha": 0.186176,
+      "reward_mean": -0.037587391752036084,
+      "avg_plies": 116.55859375,
+      "reward_components": {
+        "material": 0.02841,
+        "placement": 0.000363,
+        "king_safety": 0.00034,
+        "mobility": -8.5e-05,
+        "development": -0.001341,
+        "pawn_structure": 0.002077,
+        "hanging": -0.008757
+      },
+      "terminations": {
+        "insufficient": 89,
+        "checkmate": 59,
+        "stalemate": 11,
+        "ply_cap": 90,
+        "threefold": 5,
+        "fifty_move": 2
+      },
+      "curriculum_stage": 0
+    },
+    {
+      "iteration": 40,
+      "games_total": 10240,
+      "games_per_sec": 26.323904486365414,
+      "policy_loss": -0.021278753909947618,
+      "value_loss": 0.011837189307525045,
+      "entropy": 1.3364777593385606,
+      "approx_kl": 0.0057908853654648085,
+      "clip_frac": 0.04139039891638926,
+      "shaping_alpha": 0.181568,
+      "reward_mean": -0.05223662854560336,
+      "avg_plies": 111.7890625,
+      "reward_components": {
+        "material": 0.052814,
+        "placement": 0.000656,
+        "king_safety": 0.000497,
+        "mobility": 4.4e-05,
+        "development": -0.000948,
+        "pawn_structure": 0.001962,
+        "hanging": -0.029137
+      },
+      "terminations": {
+        "checkmate": 56,
+        "insufficient": 103,
+        "fifty_move": 1,
+        "stalemate": 16,
+        "ply_cap": 74,
+        "threefold": 6
+      },
+      "curriculum_stage": 0
+    },
+    {
+      "iteration": 50,
+      "games_total": 12800,
+      "games_per_sec": 26.945121297382777,
+      "policy_loss": -0.01821348842765604,
+      "value_loss": 0.01034609968995764,
+      "entropy": 1.4150030329113914,
+      "approx_kl": 0.006075537658911604,
+      "clip_frac": 0.04088527833422025,
+      "shaping_alpha": 0.17696,
+      "reward_mean": -0.07755696075931395,
+      "avg_plies": 121.484375,
+      "reward_components": {
+        "material": 0.012349,
+        "placement": 8.5e-05,
+        "king_safety": 0.000192,
+        "mobility": -0.000137,
+        "development": -0.000995,
+        "pawn_structure": 0.000718,
+        "hanging": -0.003831
+      },
+      "terminations": {
+        "checkmate": 50,
+        "insufficient": 102,
+        "stalemate": 19,
+        "ply_cap": 79,
+        "threefold": 1,
+        "fifty_move": 5
+      },
+      "curriculum_stage": 0
+    },
+    {
+      "iteration": 60,
+      "games_total": 15360,
+      "games_per_sec": 22.495911505867983,
+      "policy_loss": -0.02103770444889299,
+      "value_loss": 0.011091995222324675,
+      "entropy": 1.3867147971283307,
+      "approx_kl": 0.006288341488007115,
+      "clip_frac": 0.04417613639750264,
+      "shaping_alpha": 0.172352,
+      "reward_mean": -0.030336617786378375,
+      "avg_plies": 122.90234375,
+      "reward_components": {
+        "material": -0.001022,
+        "placement": 5.2e-05,
+        "king_safety": -5.5e-05,
+        "mobility": -0.000134,
+        "development": -0.000762,
+        "pawn_structure": 0.001054,
+        "hanging": 0.009593
+      },
+      "terminations": {
+        "checkmate": 50,
+        "insufficient": 99,
+        "stalemate": 17,
+        "fifty_move": 2,
+        "ply_cap": 85,
+        "threefold": 3
+      },
+      "curriculum_stage": 0
+    }
+  ]
+}

@@ -13,6 +13,7 @@ RUN_SERVICES: dict[str, str] = {
     "tinychess-winonly": "tinychess-trainer-winonly.service",
     "chess-aggressive": "tinychess-trainer-chess.service",
     "chess-strategic": "tinychess-trainer-chess-strategic.service",
+    "chess-potential-s101": "tinychess-trainer-chess-potential.service",
 }
 
 

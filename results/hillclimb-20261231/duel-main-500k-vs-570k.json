@@ -1,0 +1,78 @@
+{
+  "label": "main-500k-vs-570k",
+  "checkpoint": "/home/bbecker/tini_chess_ai/data/candidates/potential-s101/runs/chess-potential-s101/checkpoints/chess-potential-s101-it1954-g500224.pt",
+  "checkpoint_extra": {
+    "run_id": "chess-potential-s101",
+    "iteration": 1954,
+    "games_played": 500224,
+    "kind": "milestone",
+    "reward_profile": "chess_potential",
+    "game_type": "chess"
+  },
+  "device": "cuda",
+  "seed": 20261231,
+  "openings": 32,
+  "max_plies": 200,
+  "settings": {
+    "random": 0,
+    "greedy": 0,
+    "minimax_d2": 0,
+    "minimax_d3": 0
+  },
+  "anchors": [],
+  "composite": null,
+  "composite_lb": null,
+  "anchor_weights": {
+    "random": 0.15,
+    "greedy": 0.25,
+    "minimax_d2": 0.3,
+    "minimax_d3": 0.3
+  },
+  "duration_s": 0.0,
+  "duel": {
+    "games": 400,
+    "wins": 31,
+    "draws": 308,
+    "losses": 61,
+    "score": 0.4625,
+    "elo": -26.106692605036564,
+    "ci_low": 0.4142263811170028,
+    "ci_high": 0.5114870669279734,
+    "wilson_low": 0.4142263811170028,
+    "wilson_high": 0.5114870669279734,
+    "paired_ci_low": 0.4425,
+    "paired_ci_high": 0.48125,
+    "paired_clusters": 200,
+    "elo_ci_low": -60.196821637330345,
+    "elo_ci_high": 7.983436427257212,
+    "avg_plies": 146.43,
+    "by_color": {
+      "white": {
+        "wins": 19,
+        "draws": 169,
+        "losses": 12,
+        "score": 0.5175
+      },
+      "black": {
+        "wins": 12,
+        "draws": 139,
+        "losses": 49,
+        "score": 0.4075
+      }
+    },
+    "terminations": {
+      "checkmate": 92,
+      "threefold": 112,
+      "stalemate": 30,
+      "insufficient": 43,
+      "ply_cap": 123
+    },
+    "ply_cap_rate": 0.3075,
+    "checkmate_rate": 0.23,
+    "draw_rate": 0.77,
+    "decisive_rate": 0.23,
+    "label_a": "main-500k-vs-570k",
+    "label_b": "chess-potential-s101-it2230-g570880",
+    "seed": 20261231
+  }
+}

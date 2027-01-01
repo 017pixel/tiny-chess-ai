@@ -13,6 +13,8 @@ Two families of profiles are supported:
 
 from __future__ import annotations
 
+import math
+
 import chess
 
 from ..rewards import COMPONENT_NAMES, RewardProfile, negamax_returns, weighted_step_reward
@@ -20,6 +22,12 @@ from .encoding import repetition_flag
 from .rules import PIECE_VALUES
 
 CENTER_SQUARES = frozenset((27, 28, 35, 36))  # d4, e4, d5, e5
+POTENTIAL_KEYS = (
+    "material", "placement", "king_safety", "mobility",
+    "development", "pawn_structure", "hanging",
+)
+POTENTIAL_MAX = 2.5  # |Phi| is bounded before any potential difference
+POTENTIAL_SCALE = 4.0  # pawn units -> normalized potential units
 
 # Relative piece values used by the strategic evaluation (pawn = 1.0).
 CHESS8_VALUES = {
@@ -57,12 +65,16 @@ for _sq in chess.SQUARES:
 
 
 def is_strategic_profile(profile: RewardProfile) -> bool:
-    if profile.name.startswith("chess_strategic"):
-        return True
-    return any(profile.weights.get(k, 0.0) != 0.0 for k in STRATEGIC_COMPONENTS)
+    return profile.name.startswith("chess_strategic")
+
+
+def is_potential_profile(profile: RewardProfile) -> bool:
+    return profile.name.startswith("chess_potential")
 
 
 def component_names(profile: RewardProfile) -> tuple[str, ...]:
+    if is_potential_profile(profile):
+        return tuple(k for k in POTENTIAL_KEYS if k in profile.weights)
     if not is_strategic_profile(profile):
         return tuple(COMPONENT_NAMES)
     return tuple(k for k in KEY_ORDER if k in profile.weights)
@@ -178,31 +190,81 @@ def _pawn_structure(board: chess.Board, color: bool) -> float:
     return value
 
 
-def _loose_material(board: chess.Board, side: bool) -> float:
-    """Material of ``side`` currently exposed to a favourable enemy capture."""
+def _legal_attackers_to(board: chess.Board, target: int, side: bool, limit: int = 8) -> list[tuple[float, chess.Move]]:
+    """Legal captures on ``target`` for ``side``, cheapest attacker first.
+
+    ``board.turn`` must equal ``side``.  Testing every candidate with
+    ``Board.is_legal`` filters pinned pieces, illegal king captures and
+    captures that leave the own king in check, so pseudo attacks no longer
+    count as threats.
+    """
+    out: list[tuple[float, chess.Move]] = []
+    if board.turn != side:
+        return out
+    for from_sq in board.attackers(side, target):
+        piece = board.piece_at(from_sq)
+        if piece is None:
+            continue
+        promo = None
+        if piece.piece_type == chess.PAWN and chess.square_rank(target) in (0, 7):
+            promo = chess.QUEEN
+        move = chess.Move(from_sq, target, promotion=promo)
+        if board.is_legal(move):
+            out.append((CHESS8_VALUES[piece.piece_type], move))
+            if len(out) >= limit:
+                break
+    out.sort(key=lambda item: item[0])
+    return out
+
+
+def _capture_gain(board: chess.Board, target: int, side: bool, depth: int = 0, max_depth: int = 6) -> float:
+    """SEE-style net material gain for the side to move capturing on ``target``.
+
+    The capture is optional, so the result is never negative.  Legal-move
+    filtering makes the exchange exact for pins and king safety up to the
+    bounded recapture depth.
+    """
+    victim = board.piece_at(target)
+    if victim is None or victim.color == side:
+        return 0.0
+    attackers = _legal_attackers_to(board, target, side)
+    if not attackers:
+        return 0.0
+    _, move = attackers[0]
+    captured = CHESS8_VALUES[victim.piece_type]
+    board.push(move)
+    reply = _capture_gain(board, target, not side, depth + 1, max_depth) if depth < max_depth else 0.0
+    board.pop()
+    return max(0.0, captured - reply)
+
+
+def _exposure_value(board: chess.Board, side: bool) -> float:
     enemy = not side
+    if not board.occupied_co[side]:
+        return 0.0
+    work = board.copy(stack=False)
+    work.turn = enemy
     total = 0.0
-    for sq, piece in board.piece_map().items():
-        if piece.color != side or piece.piece_type == chess.KING:
+    for sq in chess.scan_reversed(board.occupied_co[side] & ~board.kings):
+        piece = board.piece_at(sq)
+        if piece is None or piece.piece_type == chess.KING:
             continue
-        attackers = board.attackers(enemy, sq)
-        if not attackers:
+        if not board.attackers(enemy, sq):
             continue
-        victim = CHESS8_VALUES[piece.piece_type]
-        min_attacker = min(
-            CHESS8_VALUES[board.piece_at(a).piece_type]
-            for a in attackers
-            if board.piece_at(a) is not None
-        )
-        defenders = board.attackers(side, sq)
-        if not defenders:
-            loss = victim
-        elif min_attacker < victim:
-            loss = victim - min_attacker
-        else:
-            loss = 0.0
-        total += loss
+        gain = _capture_gain(work, sq, enemy)
+        if gain > 0.0:
+            total += gain
     return total
+
+
+def _loose_material(board: chess.Board, side: bool) -> float:
+    """Material of ``side`` exposed to a *legal* favourable enemy capture.
+
+    Unlike the earlier geometric version this uses legal captures and a
+    bounded SEE exchange, so a pinned bishop or an enemy king cannot create a
+    phantom hanging piece.
+    """
+    return _exposure_value(board, side)
 
 
 def position_parts(board: chess.Board, legal_count: int | None = None) -> dict[str, float]:
@@ -398,17 +460,96 @@ def reward_from_features(
     features: dict[str, float],
     alpha: float,
 ) -> tuple[float, dict[str, float], dict[str, float]]:
-    """Return (scaled shaping reward, alpha-scaled components, raw weighted parts)."""
+    """Return (scaled shaping reward, applied components, raw weighted parts).
+
+    For strategic profiles the total raw reward is clipped.  The returned
+    ``scaled`` components are attributed proportionally to the clipped total,
+    so they sum exactly to the reward that actually enters training and the
+    dashboard no longer shows unclipped components.
+    """
     weighted: dict[str, float] = {}
     for name in component_names(profile):
         w = profile.weights.get(name, 0.0)
         if w != 0.0:
             weighted[name] = w * features.get(name, 0.0)
     raw = sum(weighted.values())
+    applied = raw
     if is_strategic_profile(profile):
-        raw = max(-MAX_STRATEGIC_RAW, min(MAX_STRATEGIC_RAW, raw))
-    scaled = {name: alpha * value for name, value in weighted.items()}
-    return alpha * raw, scaled, weighted
+        applied = max(-MAX_STRATEGIC_RAW, min(MAX_STRATEGIC_RAW, raw))
+    if abs(raw) > 1e-12:
+        factor = applied / raw
+    else:
+        factor = 1.0
+    scaled = {name: alpha * value * factor for name, value in weighted.items()}
+    return alpha * applied, scaled, weighted
+
+
+def potential_white(
+    profile: RewardProfile,
+    parts: dict[str, float],
+) -> tuple[float, dict[str, float], float]:
+    """Bounded White-perspective potential and normalized raw term values.
+
+    The potential is clamped via ``POTENTIAL_MAX * tanh(raw / POTENTIAL_MAX)``
+    *before* any difference is taken.  Returned terms sum to the pre-clamp
+    normalized raw potential.
+    """
+    terms: dict[str, float] = {}
+    for name in component_names(profile):
+        w = profile.weights.get(name, 0.0)
+        if w != 0.0:
+            terms[name] = w * float(parts.get(name, 0.0)) / POTENTIAL_SCALE
+    raw = sum(terms.values())
+    phi = POTENTIAL_MAX * math.tanh(raw / POTENTIAL_MAX)
+    return phi, terms, raw
+
+
+def potential_step_reward(
+    profile: RewardProfile,
+    before_parts: dict[str, float],
+    after_parts: dict[str, float],
+    mover_is_white: bool,
+    terminal_reason: str | None,
+    bootstrap_truncation: bool,
+    gamma: float,
+    alpha: float,
+) -> tuple[float, dict[str, float], dict[str, float]]:
+    """Potential-based shaping for one move from the mover's perspective.
+
+    For a true terminal transition the potential of the finished game is zero
+    (standard absorption).  A ply-cap truncation is treated as a normal
+    non-terminal transition when ``bootstrap_truncation`` is enabled, matching
+    value bootstrapping in the PPO return calculation.  The telescoping
+    identity is verified in the tests.
+    """
+    before_phi, before_terms, before_raw = potential_white(profile, before_parts)
+    after_phi, after_terms, after_raw = potential_white(profile, after_parts)
+    sign = 1.0 if mover_is_white else -1.0
+    truncation = terminal_reason == "ply_cap"
+    terminal_zero = terminal_reason is not None and not (truncation and bootstrap_truncation)
+    p_before = sign * before_phi
+    if terminal_zero:
+        p_after_for_mover = 0.0
+        raw_terms = {k: -sign * v for k, v in before_terms.items()}
+        raw_delta = -sign * before_raw
+    else:
+        p_after_for_mover = sign * after_phi
+        raw_terms = {k: sign * (gamma * after_terms.get(k, 0.0) - before_terms.get(k, 0.0)) for k in before_terms}
+        raw_delta = sign * (gamma * after_raw - before_raw)
+    shaping = gamma * p_after_for_mover - p_before
+    if abs(raw_delta) > 1e-12:
+        factor = shaping / raw_delta
+    else:
+        factor = 0.0
+    scaled = {k: alpha * v * factor for k, v in raw_terms.items()}
+    reward = alpha * shaping
+    # If the raw terms cancel but the bounded potential does not, keep the
+    # accounting exact on the first component.
+    residue = reward - sum(scaled.values())
+    if abs(residue) > 1e-12 and scaled:
+        first = next(iter(scaled))
+        scaled[first] += residue
+    return reward, scaled, raw_terms
 
 
 def step_reward(
@@ -432,8 +573,10 @@ def static_eval(board: chess.Board) -> float:
 
 __all__ = [
     "CENTER_SQUARES", "CHESS8_VALUES", "STRATEGIC_COMPONENTS", "KEY_ORDER",
-    "EVAL_SCALE", "MAX_STRATEGIC_RAW", "is_strategic_profile", "component_names",
-    "position_parts", "static_eval", "move_motifs", "strategic_features", "move_features",
-    "reward_from_features", "step_reward", "weighted_step_reward",
-    "negamax_returns", "repetition_flag",
+    "POTENTIAL_KEYS", "POTENTIAL_MAX", "POTENTIAL_SCALE",
+    "EVAL_SCALE", "MAX_STRATEGIC_RAW", "is_strategic_profile", "is_potential_profile",
+    "component_names", "position_parts", "static_eval", "move_motifs",
+    "strategic_features", "move_features", "reward_from_features",
+    "potential_white", "potential_step_reward",
+    "step_reward", "weighted_step_reward", "negamax_returns", "repetition_flag",
 ]

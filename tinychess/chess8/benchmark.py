@@ -26,7 +26,10 @@ import torch
 from ..config import TrainConfig
 from ..storage import Database
 from .encoding import encode_board, index_to_action, legal_mask
-from .evaluate import ANCHOR_ORDER, composite_lower_bound, composite_score, evaluate_vs_opponent
+from .evaluate import (
+    ANCHOR_ORDER, EVALUATION_OPENINGS, composite_lower_bound, composite_score,
+    evaluate_vs_opponent,
+)
 from .network import ChessNet
 from .reference import ReferenceEngine
 from .rules import terminal_for
@@ -134,8 +137,8 @@ def _policy_move(model: ChessNet, device: torch.device, board: chess.Board) -> c
         logits, _ = model(x)
     action = int(logits.masked_fill(~mask, -1e9).argmax(dim=-1).item())
     move = index_to_action(action)
-    if move not in moves:
-        move = moves[0]
+    if not bool(mask[0, action]) or move not in moves:
+        raise RuntimeError(f"model chose illegal action {action} for position {board.fen()}")
     return move
 
 
@@ -158,7 +161,7 @@ def _play_stockfish_game(
         else:
             move = engine.best_move(board)
         if move not in board.legal_moves:
-            move = next(iter(board.legal_moves))
+            raise RuntimeError(f"illegal move {move} in Position {board.fen()}")
         board.push(move)
         plies += 1
         term = terminal_for(board, max_plies)
@@ -231,11 +234,13 @@ def evaluate_tactics(
     device: torch.device,
     depth: int = 8,
     time_limit: float = 0.0,
+    suite: Optional[list[dict]] = None,
 ) -> dict:
     engine = ReferenceEngine(depth=depth, time_limit=time_limit, threads=1, hash_mb=32)
     results = []
+    items = suite if suite is not None else TACTICAL_SUITE
     try:
-        for item in TACTICAL_SUITE:
+        for item in items:
             board = chess.Board(item["fen"])
             legal = list(board.legal_moves)
             before = engine.analyse(board)
@@ -266,8 +271,12 @@ def evaluate_tactics(
             model.eval()
             with torch.inference_mode():
                 logits, _ = model(x)
-            top_actions = logits.masked_fill(~mask, -1e9).topk(min(3, logits.shape[-1]), dim=-1).indices[0].tolist()
-            top3 = [index_to_action(int(a)).uci() for a in top_actions]
+            legal_actions = torch.nonzero(mask[0], as_tuple=False).flatten()
+            k = min(3, int(legal_actions.numel()))
+            legal_logits = logits[0, legal_actions]
+            top_local = legal_logits.topk(k).indices.tolist()
+            top_actions = [int(legal_actions[i]) for i in top_local]
+            top3 = [index_to_action(a).uci() for a in top_actions]
             trap_moves = set(item.get("trap_moves", []))
             expected_any = set(item.get("expected_best_any", []))
             avoid = set(item.get("avoid_moves", []))
@@ -281,7 +290,7 @@ def evaluate_tactics(
                 "id": item["id"],
                 "category": item["category"],
                 "fen": item["fen"],
-                "note": item["note"],
+                "note": item.get("note", ""),
                 "best_move": best_uci,
                 "chosen_move": chosen_uci,
                 "top3": top3,
@@ -296,6 +305,11 @@ def evaluate_tactics(
                 "top3_match": best_uci in top3,
                 "trap_blunder": bool(trap_blunder),
                 "pattern_ok": bool(pattern_ok),
+                "puzzle_id": item.get("puzzle_id"),
+                "rating": item.get("rating"),
+                "solution_first_move": item.get("solution_first_move"),
+                "solution_match": (chosen_uci == item.get("solution_first_move")) if item.get("solution_first_move") else None,
+                "themes": item.get("themes"),
             })
     finally:
         engine.close()
@@ -313,6 +327,10 @@ def evaluate_tactics(
             "mistake_rate": sum(1 for r in rows if r["quality"] in ("mistake", "blunder")) / n,
             "trap_blunders": sum(1 for r in rows if r["trap_blunder"]),
             "pattern_ok_rate": sum(1 for r in rows if r["pattern_ok"]) / n,
+            "solution_rate": (
+                sum(1 for r in rows if r.get("solution_match")) / sum(1 for r in rows if r.get("solution_match") is not None)
+                if any(r.get("solution_match") is not None for r in rows) else None
+            ),
         }
 
     categories = {}
@@ -344,6 +362,7 @@ def run_benchmark(
     max_plies: int = 200,
     seed: int = 1234,
     output_dir: Optional[str | Path] = None,
+    include_holdout: bool = True,
 ) -> dict:
     started = time.time()
     counts = {
@@ -360,6 +379,7 @@ def run_benchmark(
             continue
         summary = evaluate_vs_opponent(
             model, opponent, n, seed + idx * 1000, device, max_plies=max_plies,
+            openings=EVALUATION_OPENINGS,
         )
         if summary is None:
             continue
@@ -373,9 +393,19 @@ def run_benchmark(
             "win_rate": summary["wins"] / max(summary["games"], 1),
             "ci_low": summary["ci_low"],
             "ci_high": summary["ci_high"],
+            "wilson_low": summary["wilson_low"],
+            "wilson_high": summary["wilson_high"],
+            "paired_ci_low": summary["paired_ci_low"],
+            "paired_ci_high": summary["paired_ci_high"],
             "elo": summary["elo"],
+            "elo_ci_low": summary["elo_ci_low"],
+            "elo_ci_high": summary["elo_ci_high"],
+            "elo_note": "relative to this anchor only; not absolute human Elo",
             "avg_plies": summary["avg_plies"],
             "by_color": summary["by_color"],
+            "terminations": summary["terminations"],
+            "ply_cap_rate": summary["ply_cap_rate"],
+            "checkmate_rate": summary["checkmate_rate"],
         }
         games.append(row)
         eval_rows.append({
@@ -394,6 +424,12 @@ def run_benchmark(
             )
         })
     tactical = evaluate_tactics(model, device, depth=tactical_depth)
+    holdout = None
+    if include_holdout:
+        from .tactics_holdout import TACTICAL_HOLDOUT, HOLDOUT_SOURCE
+        holdout = evaluate_tactics(model, device, depth=tactical_depth, suite=TACTICAL_HOLDOUT)
+        holdout["source"] = HOLDOUT_SOURCE
+        holdout["note"] = "final holdout only; never used for training or selection"
     result = {
         "label": label,
         "run_id": run_id,
@@ -405,11 +441,15 @@ def run_benchmark(
             "games_minimax2": games_minimax2, "games_minimax4": games_minimax4,
             "games_stockfish": games_stockfish, "stockfish_depth": stockfish_depth,
             "tactical_depth": tactical_depth, "max_plies": max_plies, "seed": seed,
+            "openings": len(EVALUATION_OPENINGS),
+            "openings_pairing": "same opening, colours swapped",
+            "include_holdout": bool(include_holdout),
         },
         "anchors": games,
         "composite": composite_score(eval_rows),
         "composite_lb": composite_lower_bound(eval_rows),
         "tactical": tactical,
+        "tactical_holdout": holdout,
     }
     if output_dir is not None:
         out = Path(output_dir)

@@ -1,0 +1,24 @@
+{
+  "a": "minimax_d2",
+  "b": "minimax_d3",
+  "games": 32,
+  "wins": 0,
+  "draws": 3,
+  "losses": 29,
+  "score": 0.046875,
+  "elo": -523.2834321164419,
+  "wilson": [
+    0.010899571057948573,
+    0.1799847644627871
+  ],
+  "pair_n": 16,
+  "pair_se": 0.02519455546343297,
+  "avg_plies": 62.84375,
+  "seconds": 16.792481660842896,
+  "terms": {
+    "checkmate": 29,
+    "ply_cap": 2,
+    "threefold": 1
+  },
+  "by_color_a_white": 0.03125
+}

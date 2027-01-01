@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tinychess-ai"
-version = "0.1.0"
+version = "0.2.0"
 description = "4x4 and 8x8 chess with PPO self-play and a live dashboard"
 requires-python = ">=3.12"
 dependencies = [

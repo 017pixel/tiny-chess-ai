@@ -20,8 +20,8 @@ from .encoding import (
 )
 from .network import ChessNet
 from .rewards import (
-    component_names, is_strategic_profile, move_features, position_parts,
-    reward_from_features, strategic_features,
+    component_names, is_potential_profile, is_strategic_profile, move_features,
+    position_parts, potential_step_reward, reward_from_features, strategic_features,
 )
 from .rules import (
     BLACK, WHITE, Terminal, captured_piece_type, terminal_for,
@@ -45,9 +45,12 @@ class NetPolicy:
         sample: bool = True,
         argmax: bool = False,
         temperature: Optional[float] = None,
+        generator: Optional[torch.Generator] = None,
     ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
         x = torch.from_numpy(states).to(self.device)
         mask_t = torch.from_numpy(masks).to(self.device)
+        if not bool(mask_t.any(dim=-1).all().item()):
+            raise RuntimeError("state without any legal action passed to policy")
         logits, values = self.model(x)
         masked = logits.masked_fill(~mask_t, -1e9)
         temp = self.temperature if temperature is None else temperature
@@ -55,7 +58,7 @@ class NetPolicy:
             actions = masked.argmax(dim=-1)
         elif sample:
             probs = F.softmax(masked / max(temp, 1e-6), dim=-1)
-            actions = torch.multinomial(probs, 1).squeeze(-1)
+            actions = torch.multinomial(probs, 1, generator=generator).squeeze(-1)
         else:
             actions = masked.argmax(dim=-1)
         log_probs = F.log_softmax(masked, dim=-1).gather(1, actions[:, None]).squeeze(1)
@@ -95,12 +98,18 @@ class ChessEnv:
     moves_uci: list[str] = field(default_factory=list)
     samples: list[dict] = field(default_factory=list)
     components: list[dict] = field(default_factory=lambda: [dict(), dict()])
+    raw_components: list[dict] = field(default_factory=lambda: [dict(), dict()])
     outcome: list[float] = field(default_factory=lambda: [0.0, 0.0])
     parts: Optional[dict[str, float]] = None
     done: bool = False
     result: Optional[str] = None
     termination: Optional[str] = None
     record: Optional[dict] = None
+    rng: Optional[random.Random] = None
+    store_trajectory: bool = False
+    traj_states: list[np.ndarray] = field(default_factory=list)
+
+    start_fen: Optional[str] = None
 
     def __post_init__(self) -> None:
         self.legal = list(self.board.legal_moves)
@@ -122,9 +131,14 @@ def apply_move_to_env(
     run_id: str,
     iteration: int,
     checkpoint_id: Optional[str],
+    bootstrap_truncation: bool = False,
 ) -> bool:
     """Apply a move; returns True when the game finished and a record exists."""
     board = env.board
+    if move not in env.legal and not board.is_legal(move):
+        raise RuntimeError(f"illegal move {move.uci()} in game {env.game_id}")
+    if env.store_trajectory:
+        env.traj_states.append(encode_board(board))
     mover = WHITE if board.turn == chess.WHITE else BLACK
     board_before = board.copy(stack=False) if profile is not None else None
     captured_type = captured_piece_type(board, move) if profile is not None else 0
@@ -137,8 +151,20 @@ def apply_move_to_env(
     gives_check = board.is_check()
 
     if profile is not None:
-        strategic = is_strategic_profile(profile)
-        if strategic:
+        if is_potential_profile(profile):
+            before_parts = env.parts if env.parts is not None else position_parts(board_before)
+            after_parts = position_parts(board, len(moves_next))
+            env.parts = after_parts
+            reward, scaled_components, raw_components = potential_step_reward(
+                profile, before_parts, after_parts, mover == WHITE,
+                terminal.reason if terminal is not None else None,
+                bootstrap_truncation, gamma, env.alpha,
+            )
+            for name, value in scaled_components.items():
+                env.components[mover][name] = env.components[mover].get(name, 0.0) + value
+            for name, value in raw_components.items():
+                env.raw_components[mover][name] = env.raw_components[mover].get(name, 0.0) + value
+        elif is_strategic_profile(profile):
             before_parts = env.parts if env.parts is not None else position_parts(board_before)
             after_parts = position_parts(board, len(moves_next))
             feats = strategic_features(
@@ -146,15 +172,18 @@ def apply_move_to_env(
                 moves_after=len(moves_next), parts_before=before_parts, parts_after=after_parts,
             )
             env.parts = after_parts
-            reward, scaled_components, _ = reward_from_features(profile, feats, env.alpha)
+            reward, scaled_components, raw_components = reward_from_features(profile, feats, env.alpha)
             for name, value in scaled_components.items():
                 env.components[mover][name] = env.components[mover].get(name, 0.0) + value
+            for name, value in raw_components.items():
+                env.raw_components[mover][name] = env.raw_components[mover].get(name, 0.0) + value
         else:
             feats = move_features(board_before, move, board, captured_type, gives_check, repeated)
             weighted = {name: profile.weights.get(name, 0.0) * feats.get(name, 0.0) for name in feats}
             reward = env.alpha * sum(weighted.values())
             for name, value in weighted.items():
                 env.components[mover][name] = env.components[mover].get(name, 0.0) + env.alpha * value
+                env.raw_components[mover][name] = env.raw_components[mover].get(name, 0.0) + value
         if terminal is not None and terminal.winner == mover:
             out = profile.outcome_weight
             reward += out
@@ -168,6 +197,8 @@ def apply_move_to_env(
         env.result = terminal.result
         env.termination = terminal.reason
         if profile is not None:
+            # Legacy exact Monte-Carlo returns.  The collector overwrites these
+            # with bootstrapped MC/GAE targets when trajectory mode is active.
             returns = negamax_returns(env.step_rewards, gamma)
             for sample in env.samples:
                 sample["return"] = float(returns[sample["ply"]])
@@ -179,15 +210,24 @@ def apply_move_to_env(
                     for name in names
                 },
             }
+            raw_net = {
+                "outcome": env.outcome[WHITE] - env.outcome[BLACK],
+                **{
+                    name: env.raw_components[WHITE].get(name, 0.0) - env.raw_components[BLACK].get(name, 0.0)
+                    for name in names
+                },
+            }
             g0 = float(sum(net.values()))
             rw = g0
             rb = -g0
             breakdown = {
                 "alpha": env.alpha,
                 "net": net,
+                "raw_net": raw_net,
                 "white_collected": {"outcome": env.outcome[WHITE], **env.components[WHITE]},
                 "black_collected": {"outcome": env.outcome[BLACK], **env.components[BLACK]},
                 "value_white": g0,
+                "start_fen": env.start_fen,
             }
         else:
             rw = rb = 0.0
@@ -196,6 +236,8 @@ def apply_move_to_env(
             "run_id": run_id,
             "iteration": iteration,
             "checkpoint_id": checkpoint_id,
+            "game_index": env.game_id,
+            "start_fen": env.start_fen,
             "white_agent": env.white.label,
             "black_agent": env.black.label,
             "white_kind": env.white.kind,
@@ -214,6 +256,56 @@ def apply_move_to_env(
     env.legal = moves_next
     env.mask = legal_mask(moves_next)
     return False
+
+
+def finalize_trajectory_returns(
+    env: ChessEnv,
+    learner_policy: NetPolicy,
+    gamma: float,
+    gae_lambda: float,
+    bootstrap_truncation: bool,
+) -> None:
+    """Compute bootstrapped Monte-Carlo or alternating GAE targets.
+
+    Values are side-to-move perspective, so the negamax recurrence carries a
+    minus sign: G_t = r_t - gamma * G_{t+1} and
+    A_t = delta_t - gamma * lambda * A_{t+1} with
+    delta_t = r_t - gamma * V(s_{t+1}) - V(s_t).  Only artificial ply-cap
+    truncations bootstrap; real terminal states use value zero.
+    """
+    if not env.samples or not env.traj_states:
+        return
+    n = len(env.step_rewards)
+    states = np.stack(env.traj_states[:n]).astype(np.float32)
+    values = learner_policy.value_batch(states)
+    truncated = env.termination == "ply_cap"
+    boot = 0.0
+    if truncated and bootstrap_truncation:
+        boot = float(learner_policy.value_batch(encode_board(env.board)[None])[0])
+
+    if gae_lambda and gae_lambda > 0.0:
+        advantages = [0.0] * n
+        next_adv = 0.0
+        next_value = float(boot)
+        for t in range(n - 1, -1, -1):
+            delta = float(env.step_rewards[t]) - gamma * next_value - float(values[t])
+            adv = delta - gamma * float(gae_lambda) * next_adv
+            advantages[t] = adv
+            next_adv = adv
+            next_value = float(values[t])
+        for sample in env.samples:
+            idx = int(sample["ply"])
+            adv = advantages[idx]
+            sample["advantage"] = float(adv)
+            sample["return"] = float(adv + float(values[idx]))
+    else:
+        mc = [0.0] * n
+        next_return = float(boot)
+        for t in range(n - 1, -1, -1):
+            mc[t] = float(env.step_rewards[t]) - gamma * next_return
+            next_return = mc[t]
+        for sample in env.samples:
+            sample["return"] = float(mc[int(sample["ply"])])
 
 
 class Collector:
@@ -238,6 +330,7 @@ class Collector:
             "random": RandomAgent(), "greedy": GreedyAgent(),
             "minimax_d2": MinimaxAgent(2), "minimax_d3": MinimaxAgent(3),
         }
+        self.mix: Optional[dict] = None
         self._next_game_id = 0
         self._next_policy_id = 0
 
@@ -266,22 +359,75 @@ class Collector:
         self._next_game_id += 1
         return self._next_game_id
 
+    def _weighted_choice(self, weights: dict[str, float]) -> str:
+        items = [(k, float(v)) for k, v in weights.items() if float(v) > 0]
+        total = sum(v for _, v in items)
+        if not items or total <= 0:
+            return "random"
+        target = self.rng.random() * total
+        acc = 0.0
+        for name, weight in items:
+            acc += weight
+            if target <= acc:
+                return name
+        return items[-1][0]
+
     def _make_env(self, iteration: int, games_played: int) -> tuple[ChessEnv, dict[str, NetPolicy]]:
         cfg = self.cfg
+        mix = self.mix or {}
         r = self.rng.random()
         alpha = self.profile.alpha_at(games_played, cfg.shaping_decay_games)
         policies: dict[str, NetPolicy] = {"learner": self.learner_policy}
         learner_color = WHITE if self.rng.random() < 0.5 else BLACK
+        baseline_prob = float(mix.get("baseline_prob", cfg.baseline_prob))
+        self_play_prob = float(mix.get("self_play_prob", cfg.self_play_prob))
+        snap_prob = max(0.0, 1.0 - baseline_prob - self_play_prob)
 
-        if r < cfg.baseline_prob:
-            name = "random" if self.rng.random() < 0.5 else "greedy"
+        start_fen = None
+        start_prob = float(mix.get("start_fen_prob", 0.0) or 0.0)
+        start_fens = mix.get("start_fens") or []
+        regular_start_prob = float(mix.get("regular_start_prob", 0.0) or 0.0)
+        if regular_start_prob > 0.0:
+            # Matched tactical-curriculum path: regular full games are paired
+            # (same opening/start position, colours swapped), tactical starts
+            # put the learner on the side to move.
+            if r < regular_start_prob:
+                regular_fens = mix.get("regular_start_fens") or []
+                if regular_fens:
+                    start_fen = regular_fens[(games_played // 2) % len(regular_fens)]
+                if mix.get("regular_color_pairs", True):
+                    learner_color = WHITE if games_played % 2 == 0 else BLACK
+            elif start_fens and r < regular_start_prob + start_prob:
+                weights = mix.get("start_fen_weights")
+                if isinstance(weights, dict) and weights:
+                    start_fen = self._weighted_choice(weights)
+                else:
+                    start_fen = self.rng.choice(start_fens)
+                if mix.get("solver_to_move", False) and start_fen:
+                    probe = chess.Board(start_fen)
+                    learner_color = WHITE if probe.turn == chess.WHITE else BLACK
+        elif start_prob > 0.0 and start_fens and self.rng.random() < start_prob:
+            weights = mix.get("start_fen_weights")
+            if isinstance(weights, dict) and weights:
+                start_fen = self._weighted_choice(weights)
+            else:
+                start_fen = self.rng.choice(start_fens)
+            if mix.get("solver_to_move", False) and start_fen:
+                probe = chess.Board(start_fen)
+                learner_color = WHITE if probe.turn == chess.WHITE else BLACK
+
+        if r < baseline_prob:
+            weights = mix.get("baseline_weights") or {"random": 0.5, "greedy": 0.5}
+            name = self._weighted_choice(weights)
             base_slot = AgentSlot(kind=name, label=name, baseline=name)
             learn_slot = AgentSlot(kind="learner", label="learner", policy_id="learner")
             slots = (learn_slot, base_slot) if learner_color == WHITE else (base_slot, learn_slot)
-        elif self.pool and r < cfg.baseline_prob + (1.0 - cfg.self_play_prob - cfg.baseline_prob):
+        elif self.pool and r < baseline_prob + snap_prob:
             label, policy = self.rng.choice(self.pool)
-            pid = f"pool{self._next_policy_id}"
-            self._next_policy_id += 1
+            # Key the policy by its snapshot label, not per game: all games
+            # using the same frozen opponent can then be batched into one
+            # forward pass instead of running batch-size-1 calls.
+            pid = f"snapshot:{label}"
             policies[pid] = policy
             snap_slot = AgentSlot(kind="snapshot", label=label, policy_id=pid)
             learn_slot = AgentSlot(kind="learner", label="learner", policy_id="learner")
@@ -292,7 +438,13 @@ class Collector:
 
         env = ChessEnv(
             game_id=self._new_game_id(), white=slots[0], black=slots[1],
+            board=chess.Board(start_fen) if start_fen else chess.Board(),
             alpha=alpha, profile=self.profile, max_plies=int(cfg.max_plies or 0),
+            rng=self.rng, start_fen=start_fen,
+            store_trajectory=bool(
+                float(getattr(cfg, "gae_lambda", 0.0) or 0.0) > 0.0
+                or bool(getattr(cfg, "bootstrap_truncation", False))
+            ),
         )
         return env, policies
 
@@ -304,6 +456,7 @@ class Collector:
             "logprobs": np.zeros((0,), dtype=np.float32),
             "values": np.zeros((0,), dtype=np.float32),
             "returns": np.zeros((0,), dtype=np.float32),
+            "advantages": np.zeros((0,), dtype=np.float32),
             "masks": np.zeros((0, ACTION_SIZE // 8), dtype=np.uint8),
         }
 
@@ -393,8 +546,15 @@ class Collector:
                     return self._empty_batch(), [], True
                 done = apply_move_to_env(
                     env, moves_for_env[i], self.profile, cfg.gamma, run_id, iteration, checkpoint_id,
+                    bootstrap_truncation=bool(getattr(cfg, "bootstrap_truncation", False)),
                 )
                 if done:
+                    if env.store_trajectory:
+                        finalize_trajectory_returns(
+                            env, self.learner_policy, cfg.gamma,
+                            float(getattr(cfg, "gae_lambda", 0.0) or 0.0),
+                            bool(getattr(cfg, "bootstrap_truncation", False)),
+                        )
                     finished_games.append(env.record)
                     all_samples.extend(env.samples)
                     completed += 1
@@ -417,6 +577,12 @@ class Collector:
             "returns": np.array([s["return"] for s in all_samples], dtype=np.float32),
             "masks": np.stack([np.frombuffer(s["mask"], dtype=np.uint8) for s in all_samples]),
         }
+        if all("advantage" in s for s in all_samples):
+            samples_out["advantages"] = np.array([s["advantage"] for s in all_samples], dtype=np.float32)
+        elif all("advantage" not in s for s in all_samples):
+            samples_out["advantages"] = np.array([s["return"] - s["value"] for s in all_samples], dtype=np.float32)
+        else:
+            raise RuntimeError("mixed GAE and non-GAE samples in one batch")
         return samples_out, finished_games, False
 
 
@@ -442,15 +608,29 @@ class MatchRunner:
         temperature: float = 0.8,
         epsilon: float = 0.0,
         max_plies: int = 0,
+        seed: int = 12345,
+        opening_fens: Optional[list[Optional[str]]] = None,
         stop_fn: Optional[Callable[[], bool]] = None,
     ) -> Optional[list[dict]]:
         if not specs:
             return []
-        envs: list[Optional[ChessEnv]] = [
-            ChessEnv(game_id=idx, white=white, black=black, alpha=0.0, profile=None, max_plies=max_plies)
-            for idx, (white, black) in enumerate(specs)
-        ]
-        rng = random.Random(12345)
+        envs: list[Optional[ChessEnv]] = []
+        for idx, (white, black) in enumerate(specs):
+            fen = None
+            if opening_fens is not None and idx < len(opening_fens):
+                fen = opening_fens[idx]
+            board = chess.Board(fen) if fen else chess.Board()
+            envs.append(ChessEnv(
+                game_id=idx, white=white, black=black, board=board,
+                alpha=0.0, profile=None, max_plies=max_plies,
+                rng=random.Random((seed + idx * 1000003) & 0x7FFFFFFFFFFFFFFF),
+                start_fen=fen,
+            ))
+        generators: dict[str, torch.Generator] = {}
+        for idx, policy_id in enumerate(sorted(policies)):
+            gen = torch.Generator(device=self.device)
+            gen.manual_seed((seed + idx * 7919) & 0x7FFFFFFFFFFFFFFF)
+            generators[policy_id] = gen
         completed = 0
         records: list[dict] = []
         while completed < len(envs):
@@ -468,22 +648,30 @@ class MatchRunner:
                 if key[0] == "baseline":
                     agent = self.baselines[key[1]]
                     for i, env in group:
-                        moves_for_env[i] = agent.choose(env.board, rng)
+                        moves_for_env[i] = agent.choose(env.board, env.rng or random.Random(seed + i))
                 else:
                     policy = policies[key[1]]
                     states = np.stack([encode_board(env.board) for _, env in group])
                     masks = np.stack([env.mask for _, env in group])
                     actions, _, _ = policy.act_batch(
-                        states, masks, argmax=not stochastic, sample=stochastic, temperature=temperature
+                        states, masks, argmax=not stochastic, sample=stochastic,
+                        temperature=temperature, generator=generators.get(key[1]),
                     )
                     for j, (i, env) in enumerate(group):
-                        if epsilon > 0.0 and rng.random() < epsilon:
-                            moves_for_env[i] = rng.choice(env.legal)
+                        if epsilon > 0.0 and (env.rng or random.Random(seed + i)).random() < epsilon:
+                            moves_for_env[i] = (env.rng or random.Random(seed + i)).choice(env.legal)
                             continue
                         action = int(actions[j])
+                        if not (0 <= action < ACTION_SIZE) or not env.mask[action]:
+                            raise RuntimeError(
+                                f"policy {key[1]!r} chose masked/illegal action {action} in game {env.game_id}"
+                            )
                         move = index_to_action(action)
                         if move not in env.legal:
-                            move = env.legal[0]
+                            raise RuntimeError(
+                                f"policy {key[1]!r} action {action} decoded to non-legal move {move.uci()} "
+                                f"in game {env.game_id}"
+                            )
                         moves_for_env[i] = move
             for i in range(len(envs)):
                 env = envs[i]

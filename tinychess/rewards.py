@@ -97,6 +97,18 @@ PROFILES: dict[str, RewardProfile] = {
         alpha_start=0.3,
         alpha_end=0.03,
     ),
+    "chess_potential": RewardProfile(
+        name="chess_potential",
+        label="Potenzial-Shaping",
+        description="Sieg +1, Niederlage −1, Remis 0. Zusätzlich begrenztes, farbsymmetrisches Potenzial-Shaping: Φ wird vor der Differenz auf ±2,5 begrenzt; keine Boni für einzelne Schach-/Gabel-Motive, Figurensicherheit über legale SEE-Drohungen. α sinkt im Training.",
+        weights={
+            "capture": 0.0, "promotion": 0.0, "check": 0.0, "center": 0.0, "advance": 0.0, "repeat": 0.0,
+            "material": 1.0, "placement": 0.7, "king_safety": 0.6, "mobility": 0.8,
+            "development": 0.6, "pawn_structure": 0.7, "hanging": 0.6, "tactics": 0.0,
+        },
+        alpha_start=0.20,
+        alpha_end=0.02,
+    ),
 }
 
 DEFAULT_PROFILE = "classic"

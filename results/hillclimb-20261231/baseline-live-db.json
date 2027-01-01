@@ -1,0 +1,974 @@
+{
+  "runs": [
+    {
+      "id": "tinychess-classic",
+      "name": "tinychess-classic",
+      "status": "stopped",
+      "reward_profile": "classic",
+      "created_at": 1797875336.2608204,
+      "config": {
+        "run_name": "tinychess-classic",
+        "reward_profile": "classic",
+        "seed": 42,
+        "device": "cuda",
+        "data_dir": "data",
+        "parallel_games": 64,
+        "games_per_iter": 256,
+        "max_iterations": 0,
+        "pool_size": 8,
+        "self_play_prob": 0.25,
+        "baseline_prob": 0.15,
+        "learning_rate": 0.0003,
+        "ppo_epochs": 4,
+        "minibatch_size": 512,
+        "clip_eps": 0.2,
+        "value_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "target_kl": 0.03,
+        "gamma": 1.0,
+        "entropy_start": 0.03,
+        "entropy_end": 0.005,
+        "entropy_decay_games": 50000,
+        "shaping_decay_games": 50000,
+        "eval_every_iters": 8,
+        "eval_games_random": 200,
+        "eval_games_greedy": 200,
+        "eval_games_minimax2": 100,
+        "eval_games_minimax4": 40,
+        "eval_minimax_interval": 24,
+        "checkpoint_every_iters": 4,
+        "milestone_games": [
+          1000,
+          5000,
+          10000,
+          25000,
+          50000,
+          100000,
+          250000,
+          500000,
+          1000000
+        ],
+        "backup_every_hours": 24.0,
+        "channels": 64,
+        "blocks": 3,
+        "reward_overrides": {}
+      },
+      "games": 500,
+      "checkpoints": 2835
+    },
+    {
+      "id": "tinychess-aggressive",
+      "name": "tinychess-aggressive",
+      "status": "stopped",
+      "reward_profile": "aggressive",
+      "created_at": 1797875354.8013227,
+      "config": {
+        "run_name": "tinychess-aggressive",
+        "reward_profile": "aggressive",
+        "seed": 43,
+        "device": "cuda",
+        "data_dir": "data",
+        "parallel_games": 32,
+        "games_per_iter": 128,
+        "max_iterations": 0,
+        "pool_size": 8,
+        "self_play_prob": 0.25,
+        "baseline_prob": 0.15,
+        "learning_rate": 0.0003,
+        "ppo_epochs": 4,
+        "minibatch_size": 512,
+        "clip_eps": 0.2,
+        "value_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "target_kl": 0.04,
+        "gamma": 1.0,
+        "entropy_start": 0.03,
+        "entropy_end": 0.005,
+        "entropy_decay_games": 50000,
+        "shaping_decay_games": 50000,
+        "eval_every_iters": 8,
+        "eval_games_random": 200,
+        "eval_games_greedy": 200,
+        "eval_games_minimax2": 100,
+        "eval_games_minimax4": 40,
+        "eval_minimax_interval": 24,
+        "checkpoint_every_iters": 4,
+        "milestone_games": [
+          1000,
+          5000,
+          10000,
+          25000,
+          50000,
+          100000,
+          250000,
+          500000,
+          1000000
+        ],
+        "backup_every_hours": 24.0,
+        "channels": 64,
+        "blocks": 3,
+        "reward_overrides": {}
+      },
+      "games": 500,
+      "checkpoints": 2824
+    },
+    {
+      "id": "tinychess-winonly",
+      "name": "tinychess-winonly",
+      "status": "stopped",
+      "reward_profile": "win_only",
+      "created_at": 1797875354.8834934,
+      "config": {
+        "run_name": "tinychess-winonly",
+        "reward_profile": "win_only",
+        "seed": 45,
+        "device": "cuda",
+        "data_dir": "data",
+        "parallel_games": 32,
+        "games_per_iter": 128,
+        "max_iterations": 0,
+        "pool_size": 8,
+        "self_play_prob": 0.25,
+        "baseline_prob": 0.15,
+        "learning_rate": 0.0003,
+        "ppo_epochs": 4,
+        "minibatch_size": 512,
+        "clip_eps": 0.2,
+        "value_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "target_kl": 0.04,
+        "gamma": 1.0,
+        "entropy_start": 0.03,
+        "entropy_end": 0.005,
+        "entropy_decay_games": 50000,
+        "shaping_decay_games": 50000,
+        "eval_every_iters": 8,
+        "eval_games_random": 200,
+        "eval_games_greedy": 200,
+        "eval_games_minimax2": 100,
+        "eval_games_minimax4": 40,
+        "eval_minimax_interval": 24,
+        "checkpoint_every_iters": 4,
+        "milestone_games": [
+          1000,
+          5000,
+          10000,
+          25000,
+          50000,
+          100000,
+          250000,
+          500000,
+          1000000
+        ],
+        "backup_every_hours": 24.0,
+        "channels": 64,
+        "blocks": 3,
+        "reward_overrides": {}
+      },
+      "games": 500,
+      "checkpoints": 5448
+    },
+    {
+      "id": "tinychess-positional",
+      "name": "tinychess-positional",
+      "status": "stopped",
+      "reward_profile": "positional",
+      "created_at": 1797875354.9476907,
+      "config": {
+        "run_name": "tinychess-positional",
+        "reward_profile": "positional",
+        "seed": 44,
+        "device": "cuda",
+        "data_dir": "data",
+        "parallel_games": 32,
+        "games_per_iter": 128,
+        "max_iterations": 0,
+        "pool_size": 8,
+        "self_play_prob": 0.25,
+        "baseline_prob": 0.15,
+        "learning_rate": 0.0003,
+        "ppo_epochs": 4,
+        "minibatch_size": 512,
+        "clip_eps": 0.2,
+        "value_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "target_kl": 0.04,
+        "gamma": 1.0,
+        "entropy_start": 0.03,
+        "entropy_end": 0.005,
+        "entropy_decay_games": 50000,
+        "shaping_decay_games": 50000,
+        "eval_every_iters": 8,
+        "eval_games_random": 200,
+        "eval_games_greedy": 200,
+        "eval_games_minimax2": 100,
+        "eval_games_minimax4": 40,
+        "eval_minimax_interval": 24,
+        "checkpoint_every_iters": 4,
+        "milestone_games": [
+          1000,
+          5000,
+          10000,
+          25000,
+          50000,
+          100000,
+          250000,
+          500000,
+          1000000
+        ],
+        "backup_every_hours": 24.0,
+        "channels": 64,
+        "blocks": 3,
+        "reward_overrides": {}
+      },
+      "games": 500,
+      "checkpoints": 4750
+    },
+    {
+      "id": "chess-aggressive",
+      "name": "Schach 8x8 · Aggressiv & Sieg",
+      "status": "stopped",
+      "reward_profile": "chess_aggressive",
+      "created_at": 1797922215.5763874,
+      "config": {
+        "run_name": "Schach 8x8 · Aggressiv & Sieg",
+        "game_type": "chess",
+        "reward_profile": "chess_aggressive",
+        "seed": 46,
+        "device": "cuda",
+        "data_dir": "data",
+        "parallel_games": 32,
+        "games_per_iter": 32,
+        "max_iterations": 0,
+        "max_plies": 200,
+        "pool_size": 8,
+        "self_play_prob": 0.4,
+        "baseline_prob": 0.2,
+        "learning_rate": 0.0004,
+        "ppo_epochs": 3,
+        "minibatch_size": 256,
+        "clip_eps": 0.2,
+        "value_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "target_kl": 0.04,
+        "gamma": 1.0,
+        "entropy_start": 0.08,
+        "entropy_end": 0.01,
+        "entropy_decay_games": 100000,
+        "shaping_decay_games": 100000,
+        "eval_every_iters": 5,
+        "eval_games_random": 20,
+        "eval_games_greedy": 20,
+        "eval_games_minimax2": 4,
+        "eval_games_minimax4": 2,
+        "eval_minimax_interval": 5,
+        "checkpoint_every_iters": 2,
+        "milestone_games": [
+          50,
+          100,
+          250,
+          500,
+          1000,
+          2500,
+          5000,
+          10000,
+          25000,
+          50000,
+          100000,
+          250000,
+          500000,
+          1000000
+        ],
+        "backup_every_hours": 24.0,
+        "channels": 64,
+        "blocks": 4,
+        "reward_overrides": {}
+      },
+      "games": 40256,
+      "checkpoints": 635
+    },
+    {
+      "id": "chess-strategic",
+      "name": "Schach 8x8 · Strategisch & Taktisch",
+      "status": "stopped",
+      "reward_profile": "chess_strategic",
+      "created_at": 1797945433.017083,
+      "config": {
+        "run_name": "Schach 8x8 · Strategisch & Taktisch",
+        "game_type": "chess",
+        "reward_profile": "chess_strategic",
+        "seed": 47,
+        "device": "cuda",
+        "data_dir": "data",
+        "parallel_games": 32,
+        "games_per_iter": 32,
+        "max_iterations": 0,
+        "max_plies": 200,
+        "pool_size": 8,
+        "self_play_prob": 0.3,
+        "baseline_prob": 0.35,
+        "learning_rate": 0.0003,
+        "ppo_epochs": 3,
+        "minibatch_size": 256,
+        "clip_eps": 0.2,
+        "value_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "target_kl": 0.04,
+        "gamma": 1.0,
+        "entropy_start": 0.025,
+        "entropy_end": 0.004,
+        "entropy_decay_games": 80000,
+        "shaping_decay_games": 150000,
+        "eval_every_iters": 10,
+        "eval_games_random": 30,
+        "eval_games_greedy": 30,
+        "eval_games_minimax2": 10,
+        "eval_games_minimax4": 5,
+        "eval_minimax_interval": 10,
+        "human_feedback_enabled": true,
+        "human_feedback_depth": 8,
+        "human_feedback_time_limit": 0.08,
+        "human_feedback_holdout_every": 5,
+        "human_feedback_lr": 0.0008,
+        "human_feedback_steps": 6,
+        "human_feedback_weight": 1.0,
+        "human_feedback_max_positions": 64,
+        "eval_best_margin": 0.005,
+        "eval_best_min_games": 30,
+        "checkpoint_every_iters": 2,
+        "milestone_games": [
+          50,
+          100,
+          250,
+          500,
+          1000,
+          2500,
+          5000,
+          10000,
+          25000,
+          50000,
+          100000,
+          250000,
+          500000,
+          1000000
+        ],
+        "backup_every_hours": 24.0,
+        "channels": 64,
+        "blocks": 4,
+        "init_checkpoint": "data/runs/chess-aggressive/checkpoints/chess-aggressive-it0110-g003520.pt",
+        "reward_overrides": {}
+      },
+      "games": 437088,
+      "checkpoints": 6845
+    }
+  ],
+  "best_checkpoint": [
+    {
+      "id": "chess-strategic-it13120-g419840",
+      "iteration": 13120,
+      "games_played": 419840,
+      "kind": "periodic",
+      "is_best": 1,
+      "path": "/home/bbecker/tini_chess_ai/data/runs/chess-strategic/checkpoints/chess-strategic-it13120-g419840.pt"
+    }
+  ],
+  "latest_checkpoint": {
+    "id": "chess-strategic-it13659-g437088",
+    "iteration": 13659,
+    "games_played": 437088,
+    "kind": "periodic",
+    "is_best": 0,
+    "path": "/home/bbecker/tini_chess_ai/data/runs/chess-strategic/checkpoints/chess-strategic-it13659-g437088.pt"
+  },
+  "games_total": 437088,
+  "terminations": {
+    "checkmate": 94904,
+    "fifty_move": 73,
+    "insufficient": 59073,
+    "ply_cap": 234627,
+    "stalemate": 26688,
+    "threefold": 21723
+  },
+  "result_overall": {
+    "0-1": 54076,
+    "1-0": 40828,
+    "1/2-1/2": 342184
+  },
+  "learner_vs_opponents_training": {
+    "greedy": {
+      "games": 76126,
+      "wins": 3226,
+      "draws": 58577,
+      "losses": 14323,
+      "score": 0.4271
+    },
+    "random": {
+      "games": 76654,
+      "wins": 23983,
+      "draws": 51347,
+      "losses": 1324,
+      "score": 0.6478
+    },
+    "snapshot": {
+      "games": 152958,
+      "wins": 15460,
+      "draws": 124528,
+      "losses": 12970,
+      "score": 0.5081
+    }
+  },
+  "evals_best": [
+    {
+      "opponent": "greedy",
+      "games": 30,
+      "wins": 6,
+      "draws": 21,
+      "losses": 3,
+      "score": 0.55,
+      "elo": 34.86,
+      "ci_low": 0.376611,
+      "ci_high": 0.712037,
+      "by_color": {
+        "white": {
+          "wins": 1,
+          "draws": 14,
+          "losses": 0
+        },
+        "black": {
+          "wins": 5,
+          "draws": 7,
+          "losses": 3
+        }
+      }
+    },
+    {
+      "opponent": "minimax_d2",
+      "games": 10,
+      "wins": 0,
+      "draws": 5,
+      "losses": 5,
+      "score": 0.25,
+      "elo": -190.85,
+      "ci_low": 0.080946,
+      "ci_high": 0.557824,
+      "by_color": {
+        "white": {
+          "wins": 0,
+          "draws": 2,
+          "losses": 3
+        },
+        "black": {
+          "wins": 0,
+          "draws": 3,
+          "losses": 2
+        }
+      }
+    },
+    {
+      "opponent": "minimax_d3",
+      "games": 5,
+      "wins": 0,
+      "draws": 0,
+      "losses": 5,
+      "score": 0.0,
+      "elo": -381.7,
+      "ci_low": 0.0,
+      "ci_high": 0.434491,
+      "by_color": {
+        "white": {
+          "wins": 0,
+          "draws": 0,
+          "losses": 3
+        },
+        "black": {
+          "wins": 0,
+          "draws": 0,
+          "losses": 2
+        }
+      }
+    },
+    {
+      "opponent": "random",
+      "games": 30,
+      "wins": 18,
+      "draws": 11,
+      "losses": 1,
+      "score": 0.783333,
+      "elo": 223.26,
+      "ci_low": 0.608689,
+      "ci_high": 0.893651,
+      "by_color": {
+        "white": {
+          "wins": 7,
+          "draws": 8,
+          "losses": 0
+        },
+        "black": {
+          "wins": 11,
+          "draws": 3,
+          "losses": 1
+        }
+      }
+    }
+  ],
+  "eval_history_milestones": [
+    {
+      "iteration": 1,
+      "evals": [
+        {
+          "opponent": "greedy",
+          "games": 30,
+          "wins": 0,
+          "draws": 20,
+          "losses": 10,
+          "score": 0.333333
+        },
+        {
+          "opponent": "minimax_d2",
+          "games": 10,
+          "wins": 0,
+          "draws": 1,
+          "losses": 9,
+          "score": 0.05
+        },
+        {
+          "opponent": "minimax_d3",
+          "games": 5,
+          "wins": 0,
+          "draws": 0,
+          "losses": 5,
+          "score": 0.0
+        },
+        {
+          "opponent": "random",
+          "games": 30,
+          "wins": 0,
+          "draws": 30,
+          "losses": 0,
+          "score": 0.5
+        }
+      ]
+    },
+    {
+      "iteration": 100,
+      "evals": [
+        {
+          "opponent": "greedy",
+          "games": 30,
+          "wins": 0,
+          "draws": 22,
+          "losses": 8,
+          "score": 0.366667
+        },
+        {
+          "opponent": "minimax_d2",
+          "games": 10,
+          "wins": 0,
+          "draws": 0,
+          "losses": 10,
+          "score": 0.0
+        },
+        {
+          "opponent": "minimax_d3",
+          "games": 5,
+          "wins": 0,
+          "draws": 0,
+          "losses": 5,
+          "score": 0.0
+        },
+        {
+          "opponent": "random",
+          "games": 30,
+          "wins": 3,
+          "draws": 25,
+          "losses": 2,
+          "score": 0.516667
+        }
+      ]
+    },
+    {
+      "iteration": 500,
+      "evals": [
+        {
+          "opponent": "greedy",
+          "games": 30,
+          "wins": 0,
+          "draws": 25,
+          "losses": 5,
+          "score": 0.416667
+        },
+        {
+          "opponent": "minimax_d2",
+          "games": 10,
+          "wins": 0,
+          "draws": 1,
+          "losses": 9,
+          "score": 0.05
+        },
+        {
+          "opponent": "minimax_d3",
+          "games": 5,
+          "wins": 0,
+          "draws": 0,
+          "losses": 5,
+          "score": 0.0
+        },
+        {
+          "opponent": "random",
+          "games": 30,
+          "wins": 2,
+          "draws": 23,
+          "losses": 5,
+          "score": 0.45
+        }
+      ]
+    },
+    {
+      "iteration": 1000,
+      "evals": [
+        {
+          "opponent": "greedy",
+          "games": 30,
+          "wins": 0,
+          "draws": 25,
+          "losses": 5,
+          "score": 0.416667
+        },
+        {
+          "opponent": "minimax_d2",
+          "games": 10,
+          "wins": 0,
+          "draws": 0,
+          "losses": 10,
+          "score": 0.0
+        },
+        {
+          "opponent": "minimax_d3",
+          "games": 5,
+          "wins": 0,
+          "draws": 0,
+          "losses": 5,
+          "score": 0.0
+        },
+        {
+          "opponent": "random",
+          "games": 30,
+          "wins": 5,
+          "draws": 23,
+          "losses": 2,
+          "score": 0.55
+        }
+      ]
+    },
+    {
+      "iteration": 2500,
+      "evals": [
+        {
+          "opponent": "greedy",
+          "games": 30,
+          "wins": 0,
+          "draws": 28,
+          "losses": 2,
+          "score": 0.466667
+        },
+        {
+          "opponent": "minimax_d2",
+          "games": 10,
+          "wins": 0,
+          "draws": 0,
+          "losses": 10,
+          "score": 0.0
+        },
+        {
+          "opponent": "minimax_d3",
+          "games": 5,
+          "wins": 0,
+          "draws": 0,
+          "losses": 5,
+          "score": 0.0
+        },
+        {
+          "opponent": "random",
+          "games": 30,
+          "wins": 14,
+          "draws": 16,
+          "losses": 0,
+          "score": 0.733333
+        }
+      ]
+    },
+    {
+      "iteration": 3850,
+      "evals": [
+        {
+          "opponent": "greedy",
+          "games": 30,
+          "wins": 1,
+          "draws": 23,
+          "losses": 6,
+          "score": 0.416667
+        },
+        {
+          "opponent": "minimax_d2",
+          "games": 10,
+          "wins": 0,
+          "draws": 1,
+          "losses": 9,
+          "score": 0.05
+        },
+        {
+          "opponent": "minimax_d3",
+          "games": 5,
+          "wins": 0,
+          "draws": 0,
+          "losses": 5,
+          "score": 0.0
+        },
+        {
+          "opponent": "random",
+          "games": 30,
+          "wins": 6,
+          "draws": 23,
+          "losses": 1,
+          "score": 0.583333
+        }
+      ]
+    },
+    {
+      "iteration": 10000,
+      "evals": [
+        {
+          "opponent": "greedy",
+          "games": 30,
+          "wins": 3,
+          "draws": 24,
+          "losses": 3,
+          "score": 0.5
+        },
+        {
+          "opponent": "minimax_d2",
+          "games": 10,
+          "wins": 0,
+          "draws": 0,
+          "losses": 10,
+          "score": 0.0
+        },
+        {
+          "opponent": "minimax_d3",
+          "games": 5,
+          "wins": 0,
+          "draws": 0,
+          "losses": 5,
+          "score": 0.0
+        },
+        {
+          "opponent": "random",
+          "games": 30,
+          "wins": 11,
+          "draws": 16,
+          "losses": 3,
+          "score": 0.633333
+        }
+      ]
+    },
+    {
+      "iteration": 13120,
+      "evals": [
+        {
+          "opponent": "greedy",
+          "games": 30,
+          "wins": 6,
+          "draws": 21,
+          "losses": 3,
+          "score": 0.55
+        },
+        {
+          "opponent": "minimax_d2",
+          "games": 10,
+          "wins": 0,
+          "draws": 5,
+          "losses": 5,
+          "score": 0.25
+        },
+        {
+          "opponent": "minimax_d3",
+          "games": 5,
+          "wins": 0,
+          "draws": 0,
+          "losses": 5,
+          "score": 0.0
+        },
+        {
+          "opponent": "random",
+          "games": 30,
+          "wins": 18,
+          "draws": 11,
+          "losses": 1,
+          "score": 0.783333
+        }
+      ]
+    },
+    {
+      "iteration": 13600,
+      "evals": [
+        {
+          "opponent": "greedy",
+          "games": 30,
+          "wins": 7,
+          "draws": 21,
+          "losses": 2,
+          "score": 0.583333
+        },
+        {
+          "opponent": "minimax_d2",
+          "games": 10,
+          "wins": 0,
+          "draws": 0,
+          "losses": 10,
+          "score": 0.0
+        },
+        {
+          "opponent": "minimax_d3",
+          "games": 5,
+          "wins": 0,
+          "draws": 0,
+          "losses": 5,
+          "score": 0.0
+        },
+        {
+          "opponent": "random",
+          "games": 30,
+          "wins": 10,
+          "draws": 20,
+          "losses": 0,
+          "score": 0.666667
+        }
+      ]
+    }
+  ],
+  "metrics_last_200_avg": {
+    "games_per_sec": 7.0811146917605505,
+    "policy_loss": -0.03483805849467314,
+    "value_loss": 0.03405236231476307,
+    "entropy": 1.1249054477963047,
+    "approx_kl": 0.04322804209182097,
+    "clip_frac": 0.16826540420818026,
+    "shaping_alpha": 0.029999999999999975,
+    "reward_mean": -0.06980327695312499,
+    "white_win_rate": 0.03859375,
+    "draw_rate": 0.85046875,
+    "black_win_rate": 0.1109375,
+    "avg_plies": 164.08109375
+  },
+  "human_feedback_updates": [
+    {
+      "id": 1,
+      "run_id": "chess-strategic",
+      "game_id": 10,
+      "iteration": 1,
+      "positions": 18,
+      "train_positions": 14,
+      "holdout_positions": 4,
+      "steps": 5,
+      "loss_before": 3.67656244146158,
+      "loss_after": 1.2235311879893012,
+      "holdout_loss_before": 4.2631378173828125,
+      "holdout_loss_after": 4.860110615575036,
+      "holdout_top1_before": 0.0,
+      "holdout_top1_after": 0.0,
+      "rolled_back": false,
+      "rollback_reason": null
+    },
+    {
+      "id": 2,
+      "run_id": "chess-strategic",
+      "game_id": 11,
+      "iteration": 1,
+      "positions": 16,
+      "train_positions": 13,
+      "holdout_positions": 3,
+      "steps": 5,
+      "loss_before": 4.323103242490551,
+      "loss_after": 1.4112264880755034,
+      "holdout_loss_before": 4.344962745247377,
+      "holdout_loss_after": 4.786461908011368,
+      "holdout_top1_before": 0.0,
+      "holdout_top1_after": 0.3912543022341877,
+      "rolled_back": false,
+      "rollback_reason": null
+    },
+    {
+      "id": 3,
+      "run_id": "chess-strategic",
+      "game_id": 12,
+      "iteration": 1400,
+      "positions": 38,
+      "train_positions": 31,
+      "holdout_positions": 7,
+      "steps": 7,
+      "loss_before": 3.9765969039516267,
+      "loss_after": 0.6432969089166751,
+      "holdout_loss_before": 3.9308755316267736,
+      "holdout_loss_after": 3.4275641178304808,
+      "holdout_top1_before": 0.1742261469264371,
+      "holdout_top1_after": 0.2903769115440618,
+      "rolled_back": false,
+      "rollback_reason": null
+    },
+    {
+      "id": 4,
+      "run_id": "chess-strategic",
+      "game_id": 13,
+      "iteration": 3850,
+      "positions": 25,
+      "train_positions": 20,
+      "holdout_positions": 5,
+      "steps": 6,
+      "loss_before": 8.554020634753558,
+      "loss_after": 1.4236555732371745,
+      "holdout_loss_before": 13.892450125627963,
+      "holdout_loss_after": 8.934658036609619,
+      "holdout_top1_before": 0.0,
+      "holdout_top1_after": 0.0,
+      "rolled_back": false,
+      "rollback_reason": null
+    },
+    {
+      "id": 5,
+      "run_id": "chess-strategic",
+      "game_id": 14,
+      "iteration": 3850,
+      "positions": 36,
+      "train_positions": 29,
+      "holdout_positions": 7,
+      "steps": 7,
+      "loss_before": 5.736871859305137,
+      "loss_after": 1.4279895874051307,
+      "holdout_loss_before": 3.9531327213457788,
+      "holdout_loss_after": 1.6475789523143058,
+      "holdout_top1_before": 0.17073170838080867,
+      "holdout_top1_after": 0.5853658905347008,
+      "rolled_back": false,
+      "rollback_reason": null
+    },
+    {
+      "id": 6,
+      "run_id": "chess-strategic",
+      "game_id": 18,
+      "iteration": 13556,
+      "positions": 31,
+      "train_positions": 25,
+      "holdout_positions": 6,
+      "steps": 7,
+      "loss_before": 5.064663321042131,
+      "loss_after": 2.0215407643475363,
+      "holdout_loss_before": 5.460054312973651,
+      "holdout_loss_after": 4.786991100140325,
+      "holdout_top1_before": 0.0,
+      "holdout_top1_after": 0.051282050792203784,
+      "rolled_back": false,
+      "rollback_reason": null
+    }
+  ],
+  "generated_at": 1798720971.8935273
+}

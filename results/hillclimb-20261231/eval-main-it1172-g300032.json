@@ -1,0 +1,694 @@
+{
+  "label": "main-it1172-300k",
+  "checkpoint": "/home/bbecker/tini_chess_ai/data/candidates/potential-s101/runs/chess-potential-s101/checkpoints/chess-potential-s101-it1172-g300032.pt",
+  "checkpoint_extra": {
+    "run_id": "chess-potential-s101",
+    "iteration": 1172,
+    "games_played": 300032,
+    "kind": "milestone",
+    "reward_profile": "chess_potential",
+    "game_type": "chess"
+  },
+  "device": "cuda",
+  "seed": 20261231,
+  "openings": 32,
+  "max_plies": 200,
+  "settings": {
+    "random": 300,
+    "greedy": 300,
+    "minimax_d2": 50,
+    "minimax_d3": 10
+  },
+  "anchors": [
+    {
+      "games": 300,
+      "wins": 168,
+      "draws": 131,
+      "losses": 1,
+      "score": 0.7783333333333333,
+      "elo": 218.1860958396106,
+      "ci_low": 0.7279766324180285,
+      "ci_high": 0.8216518582165654,
+      "wilson_low": 0.7279766324180285,
+      "wilson_high": 0.8216518582165654,
+      "paired_ci_low": 0.7516666666666667,
+      "paired_ci_high": 0.805,
+      "paired_clusters": 150,
+      "elo_ci_low": 171.00449047742075,
+      "elo_ci_high": 265.36770120180034,
+      "avg_plies": 97.87333333333333,
+      "by_color": {
+        "white": {
+          "wins": 97,
+          "draws": 53,
+          "losses": 0,
+          "score": 0.8233333333333334
+        },
+        "black": {
+          "wins": 71,
+          "draws": 78,
+          "losses": 1,
+          "score": 0.7333333333333333
+        }
+      },
+      "terminations": {
+        "checkmate": 169,
+        "threefold": 8,
+        "stalemate": 105,
+        "ply_cap": 18
+      },
+      "ply_cap_rate": 0.06,
+      "checkmate_rate": 0.5633333333333334,
+      "draw_rate": 0.43666666666666665,
+      "decisive_rate": 0.5633333333333334,
+      "opponent": "random",
+      "seed": 20261231,
+      "opening_count": 32,
+      "seconds": 7.41
+    },
+    {
+      "games": 300,
+      "wins": 105,
+      "draws": 184,
+      "losses": 11,
+      "score": 0.6566666666666666,
+      "elo": 112.65160058256825,
+      "ci_low": 0.60125876165596,
+      "ci_high": 0.708112963611416,
+      "wilson_low": 0.60125876165596,
+      "wilson_high": 0.708112963611416,
+      "paired_ci_low": 0.625,
+      "paired_ci_high": 0.6866666666666666,
+      "paired_clusters": 150,
+      "elo_ci_low": 71.34810590261881,
+      "elo_ci_high": 153.95509526251766,
+      "avg_plies": 128.45333333333335,
+      "by_color": {
+        "white": {
+          "wins": 51,
+          "draws": 92,
+          "losses": 7,
+          "score": 0.6466666666666666
+        },
+        "black": {
+          "wins": 54,
+          "draws": 92,
+          "losses": 4,
+          "score": 0.6666666666666666
+        }
+      },
+      "terminations": {
+        "checkmate": 116,
+        "threefold": 20,
+        "insufficient": 78,
+        "stalemate": 41,
+        "ply_cap": 45
+      },
+      "ply_cap_rate": 0.15,
+      "checkmate_rate": 0.38666666666666666,
+      "draw_rate": 0.6133333333333333,
+      "decisive_rate": 0.38666666666666666,
+      "opponent": "greedy",
+      "seed": 20262231,
+      "opening_count": 32,
+      "seconds": 10.57
+    },
+    {
+      "games": 50,
+      "wins": 0,
+      "draws": 5,
+      "losses": 45,
+      "score": 0.05,
+      "elo": -511.50144038113154,
+      "ci_low": 0.01,
+      "ci_high": 0.14859074008255296,
+      "wilson_low": 0.015624290674333866,
+      "wilson_high": 0.14859074008255296,
+      "paired_ci_low": 0.01,
+      "paired_ci_high": 0.09,
+      "paired_clusters": 25,
+      "elo_ci_low": -798.2540778390199,
+      "elo_ci_high": -303.25864938416316,
+      "avg_plies": 50.18,
+      "by_color": {
+        "white": {
+          "wins": 0,
+          "draws": 3,
+          "losses": 22,
+          "score": 0.06
+        },
+        "black": {
+          "wins": 0,
+          "draws": 2,
+          "losses": 23,
+          "score": 0.04
+        }
+      },
+      "terminations": {
+        "checkmate": 45,
+        "threefold": 5
+      },
+      "ply_cap_rate": 0.0,
+      "checkmate_rate": 0.9,
+      "draw_rate": 0.1,
+      "decisive_rate": 0.9,
+      "opponent": "minimax_d2",
+      "seed": 20263231,
+      "opening_count": 25,
+      "seconds": 20.8
+    },
+    {
+      "games": 10,
+      "wins": 0,
+      "draws": 0,
+      "losses": 10,
+      "score": 0.0,
+      "elo": -511.50144038113154,
+      "ci_low": 0.0,
+      "ci_high": 0.2775401687666165,
+      "wilson_low": 0.0,
+      "wilson_high": 0.2775401687666165,
+      "paired_ci_low": 0.0,
+      "paired_ci_high": 0.0,
+      "paired_clusters": 5,
+      "elo_ci_low": -511.50144038113154,
+      "elo_ci_high": -166.19514291481923,
+      "avg_plies": 37.1,
+      "by_color": {
+        "white": {
+          "wins": 0,
+          "draws": 0,
+          "losses": 5,
+          "score": 0.0
+        },
+        "black": {
+          "wins": 0,
+          "draws": 0,
+          "losses": 5,
+          "score": 0.0
+        }
+      },
+      "terminations": {
+        "checkmate": 10
+      },
+      "ply_cap_rate": 0.0,
+      "checkmate_rate": 1.0,
+      "draw_rate": 0.0,
+      "decisive_rate": 1.0,
+      "opponent": "minimax_d3",
+      "seed": 20264231,
+      "opening_count": 5,
+      "seconds": 35.42
+    }
+  ],
+  "composite": 0.29591666666666666,
+  "composite_lb": 0.26251118527669426,
+  "anchor_weights": {
+    "random": 0.15,
+    "greedy": 0.25,
+    "minimax_d2": 0.3,
+    "minimax_d3": 0.3
+  },
+  "duration_s": 82.83,
+  "duel": {
+    "games": 200,
+    "wins": 52,
+    "draws": 141,
+    "losses": 7,
+    "score": 0.6125,
+    "elo": 79.53375447769643,
+    "ci_low": 0.5434658731578432,
+    "ci_high": 0.6772937755105346,
+    "wilson_low": 0.5434658731578432,
+    "wilson_high": 0.6772937755105346,
+    "paired_ci_low": 0.5775,
+    "paired_ci_high": 0.645,
+    "paired_clusters": 100,
+    "elo_ci_low": 30.279612146599156,
+    "elo_ci_high": 128.78789680879365,
+    "avg_plies": 128.08,
+    "by_color": {
+      "white": {
+        "wins": 27,
+        "draws": 66,
+        "losses": 7,
+        "score": 0.6
+      },
+      "black": {
+        "wins": 25,
+        "draws": 75,
+        "losses": 0,
+        "score": 0.625
+      }
+    },
+    "terminations": {
+      "checkmate": 59,
+      "threefold": 24,
+      "stalemate": 73,
+      "ply_cap": 44
+    },
+    "ply_cap_rate": 0.22,
+    "checkmate_rate": 0.295,
+    "draw_rate": 0.705,
+    "decisive_rate": 0.295,
+    "label_a": "main-it1172-300k",
+    "label_b": "chess-strategic-it13120-g419840",
+    "seed": 20261231
+  },
+  "tactical_dev": {
+    "suite_size": 14,
+    "reference": {
+      "engine": "Stockfish",
+      "depth": 8,
+      "time_limit": 0.0
+    },
+    "summary": {
+      "positions": 14,
+      "top1_match": 0.0,
+      "top3_match": 0.14285714285714285,
+      "mean_cp_loss": 1754.9285714285713,
+      "blunder_rate": 0.2857142857142857,
+      "mistake_rate": 0.42857142857142855,
+      "trap_blunders": 0,
+      "pattern_ok_rate": 0.7857142857142857,
+      "solution_rate": null
+    },
+    "categories": {
+      "endgame": {
+        "positions": 2,
+        "top1_match": 0.0,
+        "top3_match": 0.5,
+        "mean_cp_loss": 7.5,
+        "blunder_rate": 0.0,
+        "mistake_rate": 0.0,
+        "trap_blunders": 0,
+        "pattern_ok_rate": 1.0,
+        "solution_rate": null
+      },
+      "fork": {
+        "positions": 2,
+        "top1_match": 0.0,
+        "top3_match": 0.0,
+        "mean_cp_loss": 1734.0,
+        "blunder_rate": 0.5,
+        "mistake_rate": 0.5,
+        "trap_blunders": 0,
+        "pattern_ok_rate": 0.5,
+        "solution_rate": null
+      },
+      "mate_threat": {
+        "positions": 2,
+        "top1_match": 0.0,
+        "top3_match": 0.0,
+        "mean_cp_loss": 9791.0,
+        "blunder_rate": 0.5,
+        "mistake_rate": 0.5,
+        "trap_blunders": 0,
+        "pattern_ok_rate": 0.5,
+        "solution_rate": null
+      },
+      "middlegame": {
+        "positions": 2,
+        "top1_match": 0.0,
+        "top3_match": 0.0,
+        "mean_cp_loss": 305.0,
+        "blunder_rate": 0.5,
+        "mistake_rate": 0.5,
+        "trap_blunders": 0,
+        "pattern_ok_rate": 1.0,
+        "solution_rate": null
+      },
+      "opening": {
+        "positions": 2,
+        "top1_match": 0.0,
+        "top3_match": 0.5,
+        "mean_cp_loss": 146.5,
+        "blunder_rate": 0.0,
+        "mistake_rate": 1.0,
+        "trap_blunders": 0,
+        "pattern_ok_rate": 1.0,
+        "solution_rate": null
+      },
+      "pin": {
+        "positions": 2,
+        "top1_match": 0.0,
+        "top3_match": 0.0,
+        "mean_cp_loss": 289.0,
+        "blunder_rate": 0.5,
+        "mistake_rate": 0.5,
+        "trap_blunders": 0,
+        "pattern_ok_rate": 0.5,
+        "solution_rate": null
+      },
+      "queen_for_pawn": {
+        "positions": 2,
+        "top1_match": 0.0,
+        "top3_match": 0.0,
+        "mean_cp_loss": 11.5,
+        "blunder_rate": 0.0,
+        "mistake_rate": 0.0,
+        "trap_blunders": 0,
+        "pattern_ok_rate": 1.0,
+        "solution_rate": null
+      }
+    },
+    "positions": [
+      {
+        "id": "qfp-e2d5",
+        "category": "queen_for_pawn",
+        "fen": "4k3/8/2p5/3p4/8/8/3Q4/4K3 w - - 0 1",
+        "note": "Qxd5?? cxd5 verliert die Dame für einen Bauern",
+        "best_move": "e1e2",
+        "chosen_move": "e1f2",
+        "top3": [
+          "e1f2",
+          "e1f1",
+          "d2g5"
+        ],
+        "cp_loss": 13,
+        "quality": "good",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": null,
+        "rating": null,
+        "solution_first_move": null,
+        "solution_match": null,
+        "themes": null
+      },
+      {
+        "id": "qfp-black-d4",
+        "category": "queen_for_pawn",
+        "fen": "4k3/3q4/8/8/3P4/2P5/8/4K3 b - - 0 1",
+        "note": "Schwarz: Qxd4?? cxd4 verliert die Dame für einen Bauern",
+        "best_move": "d7g4",
+        "chosen_move": "e8f7",
+        "top3": [
+          "e8f7",
+          "d7h7",
+          "d7a7"
+        ],
+        "cp_loss": 10,
+        "quality": "best",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": null,
+        "rating": null,
+        "solution_first_move": null,
+        "solution_match": null,
+        "themes": null
+      },
+      {
+        "id": "pin-rook",
+        "category": "pin",
+        "fen": "4k3/8/8/4n3/8/8/4R3/4K3 w - - 0 1",
+        "note": "Der gefesselte Springer e5 kann geschlagen werden",
+        "best_move": "e2e5",
+        "chosen_move": "e2a2",
+        "top3": [
+          "e2a2",
+          "e1f1",
+          "e2h2"
+        ],
+        "cp_loss": 521,
+        "quality": "blunder",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": false,
+        "puzzle_id": null,
+        "rating": null,
+        "solution_first_move": null,
+        "solution_match": null,
+        "themes": null
+      },
+      {
+        "id": "pin-pawn-capture",
+        "category": "pin",
+        "fen": "4k3/8/8/4n3/3P4/8/4R3/4K3 w - - 0 1",
+        "note": "Gefesselter Springer e5 wird vom Bauern geschlagen",
+        "best_move": "e1d2",
+        "chosen_move": "d4e5",
+        "top3": [
+          "d4e5",
+          "e2a2",
+          "e2d2"
+        ],
+        "cp_loss": 57,
+        "quality": "inaccuracy",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": null,
+        "rating": null,
+        "solution_first_move": null,
+        "solution_match": null,
+        "themes": null
+      },
+      {
+        "id": "fork-knight",
+        "category": "fork",
+        "fen": "r3k3/8/4N3/8/8/8/8/4K3 w - - 0 1",
+        "note": "Nc7+ gabelt König und Turm",
+        "best_move": "e6f4",
+        "chosen_move": "e6c7",
+        "top3": [
+          "e6c7",
+          "e1d2",
+          "e1f2"
+        ],
+        "cp_loss": 5,
+        "quality": "best",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": null,
+        "rating": null,
+        "solution_first_move": null,
+        "solution_match": null,
+        "themes": null
+      },
+      {
+        "id": "fork-check",
+        "category": "fork",
+        "fen": "2q3k1/8/6N1/8/8/8/8/4K3 w - - 0 1",
+        "note": "Ne7+ gabelt König g8 und Dame c8",
+        "best_move": "g6e7",
+        "chosen_move": "e1f2",
+        "top3": [
+          "e1f2",
+          "g6f8",
+          "e1d1"
+        ],
+        "cp_loss": 3463,
+        "quality": "blunder",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": false,
+        "puzzle_id": null,
+        "rating": null,
+        "solution_first_move": null,
+        "solution_match": null,
+        "themes": null
+      },
+      {
+        "id": "mate-backrank",
+        "category": "mate_threat",
+        "fen": "6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1",
+        "note": "Ra8# nutzt die Mattdrohung auf der Grundreihe",
+        "best_move": "a1a8",
+        "chosen_move": "f2f4",
+        "top3": [
+          "f2f4",
+          "a1a7",
+          "a1d1"
+        ],
+        "cp_loss": 19538,
+        "quality": "blunder",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": false,
+        "puzzle_id": null,
+        "rating": null,
+        "solution_first_move": null,
+        "solution_match": null,
+        "themes": null
+      },
+      {
+        "id": "mate-defend",
+        "category": "mate_threat",
+        "fen": "6k1/5ppp/8/8/8/8/1r3PPP/6K1 w - - 0 1",
+        "note": "Grundreihenmatt droht, Weiß braucht Luft für den König",
+        "best_move": "g2g3",
+        "chosen_move": "f2f4",
+        "top3": [
+          "f2f4",
+          "g1h1",
+          "f2f3"
+        ],
+        "cp_loss": 44,
+        "quality": "good",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": null,
+        "rating": null,
+        "solution_first_move": null,
+        "solution_match": null,
+        "themes": null
+      },
+      {
+        "id": "opening-italian",
+        "category": "opening",
+        "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+        "note": "Italienische Eröffnung, Entwicklung und Zentrum",
+        "best_move": "c2c3",
+        "chosen_move": "c4f1",
+        "top3": [
+          "c4f1",
+          "d2d3",
+          "e1g1"
+        ],
+        "cp_loss": 147,
+        "quality": "mistake",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": null,
+        "rating": null,
+        "solution_first_move": null,
+        "solution_match": null,
+        "themes": null
+      },
+      {
+        "id": "opening-queens",
+        "category": "opening",
+        "fen": "rnbqkb1r/ppp1pppp/5n2/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 2 3",
+        "note": "Damengambit, Bauernstruktur und Entwicklung",
+        "best_move": "c4d5",
+        "chosen_move": "c1f4",
+        "top3": [
+          "c1f4",
+          "c4d5",
+          "e1d2"
+        ],
+        "cp_loss": 146,
+        "quality": "mistake",
+        "top1_match": false,
+        "top3_match": true,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": null,
+        "rating": null,
+        "solution_first_move": null,
+        "solution_match": null,
+        "themes": null
+      },
+      {
+        "id": "middlegame-italian",
+        "category": "middlegame",
+        "fen": "r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 0 7",
+        "note": "Mittelspiel mit beidseitiger Rochade",
+        "best_move": "a2a3",
+        "chosen_move": "c3b5",
+        "top3": [
+          "c3b5",
+          "c4d5",
+          "c3d5"
+        ],
+        "cp_loss": 82,
+        "quality": "inaccuracy",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": null,
+        "rating": null,
+        "solution_first_move": null,
+        "solution_match": null,
+        "themes": null
+      },
+      {
+        "id": "middlegame-tactics",
+        "category": "middlegame",
+        "fen": "r2q1rk1/pp1bbppp/2n1pn2/3p4/3P4/2NBPN2/PP3PPP/R1BQ1RK1 w - - 0 9",
+        "note": "Ruhiges Mittelspiel, Figurensicherheit prüfen",
+        "best_move": "h2h3",
+        "chosen_move": "c3d5",
+        "top3": [
+          "c3d5",
+          "d3h7",
+          "d3b1"
+        ],
+        "cp_loss": 528,
+        "quality": "blunder",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": null,
+        "rating": null,
+        "solution_first_move": null,
+        "solution_match": null,
+        "themes": null
+      },
+      {
+        "id": "endgame-pawn",
+        "category": "endgame",
+        "fen": "8/4k3/8/4K3/4P3/8/8/8 w - - 0 1",
+        "note": "Bauernendgame, Opposition und Umwandlung",
+        "best_move": "e5f5",
+        "chosen_move": "e5d4",
+        "top3": [
+          "e5d4",
+          "e5f5",
+          "e5f4"
+        ],
+        "cp_loss": 5,
+        "quality": "best",
+        "top1_match": false,
+        "top3_match": true,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": null,
+        "rating": null,
+        "solution_first_move": null,
+        "solution_match": null,
+        "themes": null
+      },
+      {
+        "id": "endgame-rook",
+        "category": "endgame",
+        "fen": "8/8/8/4k3/8/8/4K3/4R3 w - - 0 1",
+        "note": "Turmendgame, Schnitt und Königssicherheit",
+        "best_move": "e2f2",
+        "chosen_move": "e2d3",
+        "top3": [
+          "e2d3",
+          "e1h1",
+          "e1g1"
+        ],
+        "cp_loss": 10,
+        "quality": "best",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": null,
+        "rating": null,
+        "solution_first_move": null,
+        "solution_match": null,
+        "themes": null
+      }
+    ]
+  }
+}

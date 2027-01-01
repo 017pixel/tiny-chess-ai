@@ -1,0 +1,2703 @@
+{
+  "label": "main-it2230-570880",
+  "checkpoint": "/home/bbecker/tini_chess_ai/data/candidates/potential-s101/runs/chess-potential-s101/checkpoints/chess-potential-s101-it2230-g570880.pt",
+  "checkpoint_extra": {
+    "run_id": "chess-potential-s101",
+    "iteration": 2230,
+    "games_played": 570880,
+    "kind": "periodic",
+    "reward_profile": "chess_potential",
+    "game_type": "chess"
+  },
+  "device": "cuda",
+  "seed": 20261231,
+  "openings": 32,
+  "max_plies": 200,
+  "settings": {
+    "random": 300,
+    "greedy": 300,
+    "minimax_d2": 50,
+    "minimax_d3": 10
+  },
+  "anchors": [
+    {
+      "games": 300,
+      "wins": 198,
+      "draws": 101,
+      "losses": 1,
+      "score": 0.8283333333333334,
+      "elo": 273.40766561126406,
+      "ci_low": 0.7815781587319668,
+      "ci_high": 0.8667859889028535,
+      "wilson_low": 0.7815781587319668,
+      "wilson_high": 0.8667859889028535,
+      "paired_ci_low": 0.8,
+      "paired_ci_high": 0.855,
+      "paired_clusters": 150,
+      "elo_ci_low": 221.4705402613097,
+      "elo_ci_high": 325.3447909612182,
+      "avg_plies": 92.99333333333334,
+      "by_color": {
+        "white": {
+          "wins": 112,
+          "draws": 37,
+          "losses": 1,
+          "score": 0.87
+        },
+        "black": {
+          "wins": 86,
+          "draws": 64,
+          "losses": 0,
+          "score": 0.7866666666666666
+        }
+      },
+      "terminations": {
+        "checkmate": 199,
+        "stalemate": 92,
+        "threefold": 5,
+        "ply_cap": 4
+      },
+      "ply_cap_rate": 0.013333333333333334,
+      "checkmate_rate": 0.6633333333333333,
+      "draw_rate": 0.33666666666666667,
+      "decisive_rate": 0.6633333333333333,
+      "opponent": "random",
+      "seed": 20261231,
+      "opening_count": 32,
+      "seconds": 4.64
+    },
+    {
+      "games": 300,
+      "wins": 187,
+      "draws": 106,
+      "losses": 7,
+      "score": 0.8,
+      "elo": 240.82399653118495,
+      "ci_low": 0.7510701139033206,
+      "ci_high": 0.8413438280980382,
+      "wilson_low": 0.7510701139033206,
+      "wilson_high": 0.8413438280980382,
+      "paired_ci_low": 0.7716666666666666,
+      "paired_ci_high": 0.8283333333333334,
+      "paired_clusters": 150,
+      "elo_ci_low": 191.841376306624,
+      "elo_ci_high": 289.8066167557462,
+      "avg_plies": 105.94,
+      "by_color": {
+        "white": {
+          "wins": 88,
+          "draws": 57,
+          "losses": 5,
+          "score": 0.7766666666666666
+        },
+        "black": {
+          "wins": 99,
+          "draws": 49,
+          "losses": 2,
+          "score": 0.8233333333333334
+        }
+      },
+      "terminations": {
+        "checkmate": 194,
+        "threefold": 10,
+        "stalemate": 53,
+        "insufficient": 32,
+        "fifty_move": 3,
+        "ply_cap": 8
+      },
+      "ply_cap_rate": 0.02666666666666667,
+      "checkmate_rate": 0.6466666666666666,
+      "draw_rate": 0.35333333333333333,
+      "decisive_rate": 0.6466666666666666,
+      "opponent": "greedy",
+      "seed": 20262231,
+      "opening_count": 32,
+      "seconds": 6.05
+    },
+    {
+      "games": 50,
+      "wins": 0,
+      "draws": 4,
+      "losses": 46,
+      "score": 0.04,
+      "elo": -552.0844966846423,
+      "ci_low": 0.01,
+      "ci_high": 0.13460337877954667,
+      "wilson_low": 0.011038652660826577,
+      "wilson_high": 0.13460337877954667,
+      "paired_ci_low": 0.01,
+      "paired_ci_high": 0.08,
+      "paired_clusters": 25,
+      "elo_ci_low": -798.2540778390199,
+      "elo_ci_high": -323.2636934682515,
+      "avg_plies": 64.54,
+      "by_color": {
+        "white": {
+          "wins": 0,
+          "draws": 3,
+          "losses": 22,
+          "score": 0.06
+        },
+        "black": {
+          "wins": 0,
+          "draws": 1,
+          "losses": 24,
+          "score": 0.02
+        }
+      },
+      "terminations": {
+        "checkmate": 46,
+        "threefold": 3,
+        "ply_cap": 1
+      },
+      "ply_cap_rate": 0.02,
+      "checkmate_rate": 0.92,
+      "draw_rate": 0.08,
+      "decisive_rate": 0.92,
+      "opponent": "minimax_d2",
+      "seed": 20263231,
+      "opening_count": 25,
+      "seconds": 23.42
+    },
+    {
+      "games": 10,
+      "wins": 0,
+      "draws": 0,
+      "losses": 10,
+      "score": 0.0,
+      "elo": -511.50144038113154,
+      "ci_low": 0.0,
+      "ci_high": 0.2775401687666165,
+      "wilson_low": 0.0,
+      "wilson_high": 0.2775401687666165,
+      "paired_ci_low": 0.0,
+      "paired_ci_high": 0.0,
+      "paired_clusters": 5,
+      "elo_ci_low": -511.50144038113154,
+      "elo_ci_high": -166.19514291481923,
+      "avg_plies": 30.7,
+      "by_color": {
+        "white": {
+          "wins": 0,
+          "draws": 0,
+          "losses": 5,
+          "score": 0.0
+        },
+        "black": {
+          "wins": 0,
+          "draws": 0,
+          "losses": 5,
+          "score": 0.0
+        }
+      },
+      "terminations": {
+        "checkmate": 10
+      },
+      "ply_cap_rate": 0.0,
+      "checkmate_rate": 1.0,
+      "draw_rate": 0.0,
+      "decisive_rate": 1.0,
+      "opponent": "minimax_d3",
+      "seed": 20264231,
+      "opening_count": 5,
+      "seconds": 30.89
+    }
+  ],
+  "composite": 0.33625000000000005,
+  "composite_lb": 0.30800425228562517,
+  "anchor_weights": {
+    "random": 0.15,
+    "greedy": 0.25,
+    "minimax_d2": 0.3,
+    "minimax_d3": 0.3
+  },
+  "duration_s": 70.95,
+  "duel": {
+    "games": 200,
+    "wins": 106,
+    "draws": 85,
+    "losses": 9,
+    "score": 0.7425,
+    "elo": 183.96768984481614,
+    "ci_low": 0.6777291386363091,
+    "ci_high": 0.7981305484933054,
+    "wilson_low": 0.6777291386363091,
+    "wilson_high": 0.7981305484933054,
+    "paired_ci_low": 0.7,
+    "paired_ci_high": 0.7825,
+    "paired_clusters": 100,
+    "elo_ci_low": 129.13404738660626,
+    "elo_ci_high": 238.80133230302607,
+    "avg_plies": 107.72,
+    "by_color": {
+      "white": {
+        "wins": 64,
+        "draws": 27,
+        "losses": 9,
+        "score": 0.775
+      },
+      "black": {
+        "wins": 42,
+        "draws": 58,
+        "losses": 0,
+        "score": 0.71
+      }
+    },
+    "terminations": {
+      "checkmate": 115,
+      "threefold": 9,
+      "stalemate": 70,
+      "ply_cap": 6
+    },
+    "ply_cap_rate": 0.03,
+    "checkmate_rate": 0.575,
+    "draw_rate": 0.425,
+    "decisive_rate": 0.575,
+    "label_a": "main-it2230-570880",
+    "label_b": "chess-strategic-it13120-g419840",
+    "seed": 20261231
+  },
+  "tactical_dev": {
+    "suite_size": 14,
+    "reference": {
+      "engine": "Stockfish",
+      "depth": 8,
+      "time_limit": 0.0
+    },
+    "summary": {
+      "positions": 14,
+      "top1_match": 0.14285714285714285,
+      "top3_match": 0.2857142857142857,
+      "mean_cp_loss": 3164.9285714285716,
+      "blunder_rate": 0.35714285714285715,
+      "mistake_rate": 0.5,
+      "trap_blunders": 0,
+      "pattern_ok_rate": 0.7857142857142857,
+      "solution_rate": null
+    },
+    "categories": {
+      "endgame": {
+        "positions": 2,
+        "top1_match": 0.5,
+        "top3_match": 0.5,
+        "mean_cp_loss": 184.0,
+        "blunder_rate": 0.0,
+        "mistake_rate": 0.0,
+        "trap_blunders": 0,
+        "pattern_ok_rate": 1.0,
+        "solution_rate": null
+      },
+      "fork": {
+        "positions": 2,
+        "top1_match": 0.0,
+        "top3_match": 0.0,
+        "mean_cp_loss": 1735.0,
+        "blunder_rate": 0.5,
+        "mistake_rate": 0.5,
+        "trap_blunders": 0,
+        "pattern_ok_rate": 0.5,
+        "solution_rate": null
+      },
+      "mate_threat": {
+        "positions": 2,
+        "top1_match": 0.0,
+        "top3_match": 0.5,
+        "mean_cp_loss": 19524.5,
+        "blunder_rate": 1.0,
+        "mistake_rate": 1.0,
+        "trap_blunders": 0,
+        "pattern_ok_rate": 0.5,
+        "solution_rate": null
+      },
+      "middlegame": {
+        "positions": 2,
+        "top1_match": 0.0,
+        "top3_match": 0.0,
+        "mean_cp_loss": 334.5,
+        "blunder_rate": 0.5,
+        "mistake_rate": 1.0,
+        "trap_blunders": 0,
+        "pattern_ok_rate": 1.0,
+        "solution_rate": null
+      },
+      "opening": {
+        "positions": 2,
+        "top1_match": 0.5,
+        "top3_match": 0.5,
+        "mean_cp_loss": 100.0,
+        "blunder_rate": 0.0,
+        "mistake_rate": 0.5,
+        "trap_blunders": 0,
+        "pattern_ok_rate": 1.0,
+        "solution_rate": null
+      },
+      "pin": {
+        "positions": 2,
+        "top1_match": 0.0,
+        "top3_match": 0.0,
+        "mean_cp_loss": 265.0,
+        "blunder_rate": 0.5,
+        "mistake_rate": 0.5,
+        "trap_blunders": 0,
+        "pattern_ok_rate": 0.5,
+        "solution_rate": null
+      },
+      "queen_for_pawn": {
+        "positions": 2,
+        "top1_match": 0.0,
+        "top3_match": 0.5,
+        "mean_cp_loss": 11.5,
+        "blunder_rate": 0.0,
+        "mistake_rate": 0.0,
+        "trap_blunders": 0,
+        "pattern_ok_rate": 1.0,
+        "solution_rate": null
+      }
+    },
+    "positions": [
+      {
+        "id": "qfp-e2d5",
+        "category": "queen_for_pawn",
+        "fen": "4k3/8/2p5/3p4/8/8/3Q4/4K3 w - - 0 1",
+        "note": "Qxd5?? cxd5 verliert die Dame für einen Bauern",
+        "best_move": "e1e2",
+        "chosen_move": "e1f2",
+        "top3": [
+          "e1f2",
+          "e1e2",
+          "e1f1"
+        ],
+        "cp_loss": 13,
+        "quality": "good",
+        "top1_match": false,
+        "top3_match": true,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": null,
+        "rating": null,
+        "solution_first_move": null,
+        "solution_match": null,
+        "themes": null
+      },
+      {
+        "id": "qfp-black-d4",
+        "category": "queen_for_pawn",
+        "fen": "4k3/3q4/8/8/3P4/2P5/8/4K3 b - - 0 1",
+        "note": "Schwarz: Qxd4?? cxd4 verliert die Dame für einen Bauern",
+        "best_move": "d7g4",
+        "chosen_move": "e8f7",
+        "top3": [
+          "e8f7",
+          "d7h7",
+          "d7a7"
+        ],
+        "cp_loss": 10,
+        "quality": "best",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": null,
+        "rating": null,
+        "solution_first_move": null,
+        "solution_match": null,
+        "themes": null
+      },
+      {
+        "id": "pin-rook",
+        "category": "pin",
+        "fen": "4k3/8/8/4n3/8/8/4R3/4K3 w - - 0 1",
+        "note": "Der gefesselte Springer e5 kann geschlagen werden",
+        "best_move": "e2e5",
+        "chosen_move": "e2f2",
+        "top3": [
+          "e2f2",
+          "e1f2",
+          "e2a2"
+        ],
+        "cp_loss": 530,
+        "quality": "blunder",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": false,
+        "puzzle_id": null,
+        "rating": null,
+        "solution_first_move": null,
+        "solution_match": null,
+        "themes": null
+      },
+      {
+        "id": "pin-pawn-capture",
+        "category": "pin",
+        "fen": "4k3/8/8/4n3/3P4/8/4R3/4K3 w - - 0 1",
+        "note": "Gefesselter Springer e5 wird vom Bauern geschlagen",
+        "best_move": "e1d2",
+        "chosen_move": "d4e5",
+        "top3": [
+          "d4e5",
+          "e2a2",
+          "e2f2"
+        ],
+        "cp_loss": 0,
+        "quality": "best",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": null,
+        "rating": null,
+        "solution_first_move": null,
+        "solution_match": null,
+        "themes": null
+      },
+      {
+        "id": "fork-knight",
+        "category": "fork",
+        "fen": "r3k3/8/4N3/8/8/8/8/4K3 w - - 0 1",
+        "note": "Nc7+ gabelt König und Turm",
+        "best_move": "e1e2",
+        "chosen_move": "e6c7",
+        "top3": [
+          "e6c7",
+          "e1f2",
+          "e6f8"
+        ],
+        "cp_loss": 6,
+        "quality": "best",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": null,
+        "rating": null,
+        "solution_first_move": null,
+        "solution_match": null,
+        "themes": null
+      },
+      {
+        "id": "fork-check",
+        "category": "fork",
+        "fen": "2q3k1/8/6N1/8/8/8/8/4K3 w - - 0 1",
+        "note": "Ne7+ gabelt König g8 und Dame c8",
+        "best_move": "g6e7",
+        "chosen_move": "e1f2",
+        "top3": [
+          "e1f2",
+          "g6h4",
+          "e1d2"
+        ],
+        "cp_loss": 3464,
+        "quality": "blunder",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": false,
+        "puzzle_id": null,
+        "rating": null,
+        "solution_first_move": null,
+        "solution_match": null,
+        "themes": null
+      },
+      {
+        "id": "mate-backrank",
+        "category": "mate_threat",
+        "fen": "6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1",
+        "note": "Ra8# nutzt die Mattdrohung auf der Grundreihe",
+        "best_move": "a1a8",
+        "chosen_move": "g1h1",
+        "top3": [
+          "g1h1",
+          "a1c1",
+          "g1f1"
+        ],
+        "cp_loss": 19520,
+        "quality": "blunder",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": false,
+        "puzzle_id": null,
+        "rating": null,
+        "solution_first_move": null,
+        "solution_match": null,
+        "themes": null
+      },
+      {
+        "id": "mate-defend",
+        "category": "mate_threat",
+        "fen": "6k1/5ppp/8/8/8/8/1r3PPP/6K1 w - - 0 1",
+        "note": "Grundreihenmatt droht, Weiß braucht Luft für den König",
+        "best_move": "h2h3",
+        "chosen_move": "g1h1",
+        "top3": [
+          "g1h1",
+          "h2h3",
+          "f2f4"
+        ],
+        "cp_loss": 19529,
+        "quality": "blunder",
+        "top1_match": false,
+        "top3_match": true,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": null,
+        "rating": null,
+        "solution_first_move": null,
+        "solution_match": null,
+        "themes": null
+      },
+      {
+        "id": "opening-italian",
+        "category": "opening",
+        "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+        "note": "Italienische Eröffnung, Entwicklung und Zentrum",
+        "best_move": "c2c3",
+        "chosen_move": "c4f1",
+        "top3": [
+          "c4f1",
+          "c4d3",
+          "c4d5"
+        ],
+        "cp_loss": 200,
+        "quality": "mistake",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": null,
+        "rating": null,
+        "solution_first_move": null,
+        "solution_match": null,
+        "themes": null
+      },
+      {
+        "id": "opening-queens",
+        "category": "opening",
+        "fen": "rnbqkb1r/ppp1pppp/5n2/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 2 3",
+        "note": "Damengambit, Bauernstruktur und Entwicklung",
+        "best_move": "c4d5",
+        "chosen_move": "c4d5",
+        "top3": [
+          "c4d5",
+          "g1f3",
+          "e2e3"
+        ],
+        "cp_loss": 0,
+        "quality": "best",
+        "top1_match": true,
+        "top3_match": true,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": null,
+        "rating": null,
+        "solution_first_move": null,
+        "solution_match": null,
+        "themes": null
+      },
+      {
+        "id": "middlegame-italian",
+        "category": "middlegame",
+        "fen": "r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 0 7",
+        "note": "Mittelspiel mit beidseitiger Rochade",
+        "best_move": "c1g5",
+        "chosen_move": "c4d5",
+        "top3": [
+          "c4d5",
+          "c3b5",
+          "f3d2"
+        ],
+        "cp_loss": 153,
+        "quality": "mistake",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": null,
+        "rating": null,
+        "solution_first_move": null,
+        "solution_match": null,
+        "themes": null
+      },
+      {
+        "id": "middlegame-tactics",
+        "category": "middlegame",
+        "fen": "r2q1rk1/pp1bbppp/2n1pn2/3p4/3P4/2NBPN2/PP3PPP/R1BQ1RK1 w - - 0 9",
+        "note": "Ruhiges Mittelspiel, Figurensicherheit prüfen",
+        "best_move": "f3e5",
+        "chosen_move": "c3d5",
+        "top3": [
+          "c3d5",
+          "d3h7",
+          "c3b5"
+        ],
+        "cp_loss": 516,
+        "quality": "blunder",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": null,
+        "rating": null,
+        "solution_first_move": null,
+        "solution_match": null,
+        "themes": null
+      },
+      {
+        "id": "endgame-pawn",
+        "category": "endgame",
+        "fen": "8/4k3/8/4K3/4P3/8/8/8 w - - 0 1",
+        "note": "Bauernendgame, Opposition und Umwandlung",
+        "best_move": "e5f5",
+        "chosen_move": "e5f5",
+        "top3": [
+          "e5f5",
+          "e5d5",
+          "e5d4"
+        ],
+        "cp_loss": 342,
+        "quality": "best",
+        "top1_match": true,
+        "top3_match": true,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": null,
+        "rating": null,
+        "solution_first_move": null,
+        "solution_match": null,
+        "themes": null
+      },
+      {
+        "id": "endgame-rook",
+        "category": "endgame",
+        "fen": "8/8/8/4k3/8/8/4K3/4R3 w - - 0 1",
+        "note": "Turmendgame, Schnitt und Königssicherheit",
+        "best_move": "e1g1",
+        "chosen_move": "e1h1",
+        "top3": [
+          "e1h1",
+          "e2f2",
+          "e1a1"
+        ],
+        "cp_loss": 26,
+        "quality": "good",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": null,
+        "rating": null,
+        "solution_first_move": null,
+        "solution_match": null,
+        "themes": null
+      }
+    ]
+  },
+  "tactical_holdout": {
+    "suite_size": 64,
+    "reference": {
+      "engine": "Stockfish",
+      "depth": 8,
+      "time_limit": 0.0
+    },
+    "summary": {
+      "positions": 64,
+      "top1_match": 0.109375,
+      "top3_match": 0.1875,
+      "mean_cp_loss": 6803.796875,
+      "blunder_rate": 0.84375,
+      "mistake_rate": 0.84375,
+      "trap_blunders": 0,
+      "pattern_ok_rate": 1.0,
+      "solution_rate": 0.15625
+    },
+    "categories": {
+      "endgame": {
+        "positions": 8,
+        "top1_match": 0.125,
+        "top3_match": 0.375,
+        "mean_cp_loss": 2970.0,
+        "blunder_rate": 0.875,
+        "mistake_rate": 0.875,
+        "trap_blunders": 0,
+        "pattern_ok_rate": 1.0,
+        "solution_rate": 0.125
+      },
+      "fork": {
+        "positions": 8,
+        "top1_match": 0.25,
+        "top3_match": 0.25,
+        "mean_cp_loss": 509.75,
+        "blunder_rate": 0.625,
+        "mistake_rate": 0.625,
+        "trap_blunders": 0,
+        "pattern_ok_rate": 1.0,
+        "solution_rate": 0.375
+      },
+      "hanging_piece": {
+        "positions": 8,
+        "top1_match": 0.375,
+        "top3_match": 0.5,
+        "mean_cp_loss": 283.75,
+        "blunder_rate": 0.375,
+        "mistake_rate": 0.375,
+        "trap_blunders": 0,
+        "pattern_ok_rate": 1.0,
+        "solution_rate": 0.625
+      },
+      "mate_in_1": {
+        "positions": 8,
+        "top1_match": 0.125,
+        "top3_match": 0.125,
+        "mean_cp_loss": 22715.125,
+        "blunder_rate": 0.875,
+        "mistake_rate": 0.875,
+        "trap_blunders": 0,
+        "pattern_ok_rate": 1.0,
+        "solution_rate": 0.125
+      },
+      "mate_in_2": {
+        "positions": 8,
+        "top1_match": 0.0,
+        "top3_match": 0.125,
+        "mean_cp_loss": 20666.0,
+        "blunder_rate": 1.0,
+        "mistake_rate": 1.0,
+        "trap_blunders": 0,
+        "pattern_ok_rate": 1.0,
+        "solution_rate": 0.0
+      },
+      "opening": {
+        "positions": 8,
+        "top1_match": 0.0,
+        "top3_match": 0.125,
+        "mean_cp_loss": 763.0,
+        "blunder_rate": 1.0,
+        "mistake_rate": 1.0,
+        "trap_blunders": 0,
+        "pattern_ok_rate": 1.0,
+        "solution_rate": 0.0
+      },
+      "pin": {
+        "positions": 8,
+        "top1_match": 0.0,
+        "top3_match": 0.0,
+        "mean_cp_loss": 3309.75,
+        "blunder_rate": 1.0,
+        "mistake_rate": 1.0,
+        "trap_blunders": 0,
+        "pattern_ok_rate": 1.0,
+        "solution_rate": 0.0
+      },
+      "sacrifice": {
+        "positions": 8,
+        "top1_match": 0.0,
+        "top3_match": 0.0,
+        "mean_cp_loss": 3213.0,
+        "blunder_rate": 1.0,
+        "mistake_rate": 1.0,
+        "trap_blunders": 0,
+        "pattern_ok_rate": 1.0,
+        "solution_rate": 0.0
+      }
+    },
+    "positions": [
+      {
+        "id": "lichess-001cr",
+        "category": "mate_in_1",
+        "fen": "8/3B2pp/p5k1/6P1/1ppp1K2/8/1P6/8 w - - 0 39",
+        "note": "Lichess-Rätsel 001cr, Rating 1559, Themen: bishopEndgame, endgame, mate, mateIn1, oneMove",
+        "best_move": "d7e8",
+        "chosen_move": "f4e5",
+        "top3": [
+          "f4e5",
+          "f4e4",
+          "d7e6"
+        ],
+        "cp_loss": 20276,
+        "quality": "blunder",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": "001cr",
+        "rating": 1559,
+        "solution_first_move": "d7e8",
+        "solution_match": false,
+        "themes": [
+          "bishopEndgame",
+          "endgame",
+          "mate",
+          "mateIn1",
+          "oneMove"
+        ]
+      },
+      {
+        "id": "lichess-002HE",
+        "category": "mate_in_1",
+        "fen": "1qr2rk1/1p1p1ppp/pB2p1n1/7n/2P1P3/1Q2NP1P/PP2BKPb/3R1R2 b - - 2 20",
+        "note": "Lichess-Rätsel 002HE, Rating 1134, Themen: master, mate, mateIn1, middlegame, oneMove",
+        "best_move": "b8g3",
+        "chosen_move": "g6e7",
+        "top3": [
+          "g6e7",
+          "h5f6",
+          "h2g3"
+        ],
+        "cp_loss": 19895,
+        "quality": "blunder",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": "002HE",
+        "rating": 1134,
+        "solution_first_move": "b8g3",
+        "solution_match": false,
+        "themes": [
+          "master",
+          "mate",
+          "mateIn1",
+          "middlegame",
+          "oneMove"
+        ]
+      },
+      {
+        "id": "lichess-002Q2",
+        "category": "mate_in_1",
+        "fen": "7k/p4R1p/3p3B/2pN1n2/2PbB1b1/3P2P1/P3r3/5R1K b - - 0 28",
+        "note": "Lichess-Rätsel 002Q2, Rating 868, Themen: cornerMate, mate, mateIn1, middlegame, oneMove",
+        "best_move": "f5g3",
+        "chosen_move": "d4e3",
+        "top3": [
+          "d4e3",
+          "d4a1",
+          "f5g7"
+        ],
+        "cp_loss": 40000,
+        "quality": "blunder",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": "002Q2",
+        "rating": 868,
+        "solution_first_move": "f5g3",
+        "solution_match": false,
+        "themes": [
+          "cornerMate",
+          "mate",
+          "mateIn1",
+          "middlegame",
+          "oneMove"
+        ]
+      },
+      {
+        "id": "lichess-003AX",
+        "category": "mate_in_1",
+        "fen": "2r2rk1/5ppp/bq2p3/p2pP1N1/Pb1p2P1/1P2P2P/2QN4/2R1K2R w K - 0 19",
+        "note": "Lichess-Rätsel 003AX, Rating 1033, Themen: kingsideAttack, mate, mateIn1, middlegame, oneMove",
+        "best_move": "c2h7",
+        "chosen_move": "e3d4",
+        "top3": [
+          "e3d4",
+          "c2c8",
+          "c2c7"
+        ],
+        "cp_loss": 20789,
+        "quality": "blunder",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": "003AX",
+        "rating": 1033,
+        "solution_first_move": "c2h7",
+        "solution_match": false,
+        "themes": [
+          "kingsideAttack",
+          "mate",
+          "mateIn1",
+          "middlegame",
+          "oneMove"
+        ]
+      },
+      {
+        "id": "lichess-003IX",
+        "category": "mate_in_1",
+        "fen": "8/3pk3/R7/1R2PK1p/2PPn1r1/8/8/8 b - - 0 43",
+        "note": "Lichess-Rätsel 003IX, Rating 1706, Themen: endgame, mate, mateIn1, oneMove",
+        "best_move": "e4g3",
+        "chosen_move": "h5h4",
+        "top3": [
+          "h5h4",
+          "g4g1",
+          "g4f4"
+        ],
+        "cp_loss": 20605,
+        "quality": "blunder",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": "003IX",
+        "rating": 1706,
+        "solution_first_move": "e4g3",
+        "solution_match": false,
+        "themes": [
+          "endgame",
+          "mate",
+          "mateIn1",
+          "oneMove"
+        ]
+      },
+      {
+        "id": "lichess-004JD",
+        "category": "mate_in_1",
+        "fen": "3r4/R7/2p5/p1P2p2/1p4k1/nP2K3/P3NP2/8 b - - 4 41",
+        "note": "Lichess-Rätsel 004JD, Rating 1306, Themen: cornerMate, endgame, mate, mateIn1, oneMove",
+        "best_move": "a3c2",
+        "chosen_move": "a3b1",
+        "top3": [
+          "a3b1",
+          "d8d7",
+          "d8d2"
+        ],
+        "cp_loss": 20156,
+        "quality": "blunder",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": "004JD",
+        "rating": 1306,
+        "solution_first_move": "a3c2",
+        "solution_match": false,
+        "themes": [
+          "cornerMate",
+          "endgame",
+          "mate",
+          "mateIn1",
+          "oneMove"
+        ]
+      },
+      {
+        "id": "lichess-0082f",
+        "category": "mate_in_1",
+        "fen": "r4rk1/2q2ppp/3pp3/4Pb1N/1p6/1p4Q1/PPP3PP/1K1RR3 w - - 0 22",
+        "note": "Lichess-Rätsel 0082f, Rating 900, Themen: kingsideAttack, mate, mateIn1, middlegame, oneMove",
+        "best_move": "g3g7",
+        "chosen_move": "a2b3",
+        "top3": [
+          "a2b3",
+          "h5g7",
+          "g3d3"
+        ],
+        "cp_loss": 40000,
+        "quality": "blunder",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": "0082f",
+        "rating": 900,
+        "solution_first_move": "g3g7",
+        "solution_match": false,
+        "themes": [
+          "kingsideAttack",
+          "mate",
+          "mateIn1",
+          "middlegame",
+          "oneMove"
+        ]
+      },
+      {
+        "id": "lichess-008rw",
+        "category": "mate_in_1",
+        "fen": "rn2kb1r/pp2pp1p/2p2np1/4q3/8/2N4Q/PPPPBPPP/R1B1K2R w KQkq - 0 9",
+        "note": "Lichess-Rätsel 008rw, Rating 852, Themen: mate, mateIn1, oneMove, opening",
+        "best_move": "h3c8",
+        "chosen_move": "h3c8",
+        "top3": [
+          "h3c8",
+          "h3h7",
+          "h3d7"
+        ],
+        "cp_loss": 0,
+        "quality": "best",
+        "top1_match": true,
+        "top3_match": true,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": "008rw",
+        "rating": 852,
+        "solution_first_move": "h3c8",
+        "solution_match": true,
+        "themes": [
+          "mate",
+          "mateIn1",
+          "oneMove",
+          "opening"
+        ]
+      },
+      {
+        "id": "lichess-000Zo",
+        "category": "mate_in_2",
+        "fen": "4r3/1k6/pp3P2/1b5p/3R1p2/P1R2P2/1P4PP/6K1 b - - 0 35",
+        "note": "Lichess-Rätsel 000Zo, Rating 1350, Themen: endgame, mate, mateIn2, operaMate, short",
+        "best_move": "e8e1",
+        "chosen_move": "b5c4",
+        "top3": [
+          "b5c4",
+          "e8e6",
+          "e8g8"
+        ],
+        "cp_loss": 20581,
+        "quality": "blunder",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": "000Zo",
+        "rating": 1350,
+        "solution_first_move": "e8e1",
+        "solution_match": false,
+        "themes": [
+          "endgame",
+          "mate",
+          "mateIn2",
+          "operaMate",
+          "short"
+        ]
+      },
+      {
+        "id": "lichess-000hf",
+        "category": "mate_in_2",
+        "fen": "r1bq3r/pp1nbkp1/2p1p2p/8/2BP4/1PN3P1/P3QP1P/3R1RK1 w - - 0 20",
+        "note": "Lichess-Rätsel 000hf, Rating 1386, Themen: mate, mateIn2, middlegame, short",
+        "best_move": "e2e6",
+        "chosen_move": "e2b2",
+        "top3": [
+          "e2b2",
+          "g1h1",
+          "e2f3"
+        ],
+        "cp_loss": 20350,
+        "quality": "blunder",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": "000hf",
+        "rating": 1386,
+        "solution_first_move": "e2e6",
+        "solution_match": false,
+        "themes": [
+          "mate",
+          "mateIn2",
+          "middlegame",
+          "short"
+        ]
+      },
+      {
+        "id": "lichess-005Bm",
+        "category": "mate_in_2",
+        "fen": "4rk2/p4q2/1p3Q1b/8/1p5N/2P1p3/P3P3/2K5 w - - 1 44",
+        "note": "Lichess-Rätsel 005Bm, Rating 1284, Themen: endgame, mate, mateIn2, pin, short",
+        "best_move": "h4g6",
+        "chosen_move": "h4f5",
+        "top3": [
+          "h4f5",
+          "c3b4",
+          "f6b6"
+        ],
+        "cp_loss": 20735,
+        "quality": "blunder",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": "005Bm",
+        "rating": 1284,
+        "solution_first_move": "h4g6",
+        "solution_match": false,
+        "themes": [
+          "endgame",
+          "mate",
+          "mateIn2",
+          "pin",
+          "short"
+        ]
+      },
+      {
+        "id": "lichess-005nD",
+        "category": "mate_in_2",
+        "fen": "3rk2r/2qn2p1/p1Q1p3/3n3p/8/8/PP4PP/5R1K w k - 0 24",
+        "note": "Lichess-Rätsel 005nD, Rating 1089, Themen: fork, mate, mateIn2, middlegame, short",
+        "best_move": "c6e6",
+        "chosen_move": "c6c7",
+        "top3": [
+          "c6c7",
+          "c6c1",
+          "c6c3"
+        ],
+        "cp_loss": 20897,
+        "quality": "blunder",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": "005nD",
+        "rating": 1089,
+        "solution_first_move": "c6e6",
+        "solution_match": false,
+        "themes": [
+          "fork",
+          "mate",
+          "mateIn2",
+          "middlegame",
+          "short"
+        ]
+      },
+      {
+        "id": "lichess-006HV",
+        "category": "mate_in_2",
+        "fen": "1r6/5k2/2Q1pNp1/p5Pp/1p2P2P/2P4R/KP3P2/3q4 b - - 0 31",
+        "note": "Lichess-Rätsel 006HV, Rating 1132, Themen: endgame, mate, mateIn2, short",
+        "best_move": "b4b3",
+        "chosen_move": "a5a4",
+        "top3": [
+          "a5a4",
+          "b4b3",
+          "d1h1"
+        ],
+        "cp_loss": 20934,
+        "quality": "blunder",
+        "top1_match": false,
+        "top3_match": true,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": "006HV",
+        "rating": 1132,
+        "solution_first_move": "b4b3",
+        "solution_match": false,
+        "themes": [
+          "endgame",
+          "mate",
+          "mateIn2",
+          "short"
+        ]
+      },
+      {
+        "id": "lichess-006pe",
+        "category": "mate_in_2",
+        "fen": "r4r2/2q1Nb2/5Qpk/2n4p/pp5P/8/1PP2PP1/2KR3R w - - 0 29",
+        "note": "Lichess-Rätsel 006pe, Rating 1612, Themen: master, mate, mateIn2, middlegame, pin, short",
+        "best_move": "e7f5",
+        "chosen_move": "f6f7",
+        "top3": [
+          "f6f7",
+          "f6a6",
+          "e7c8"
+        ],
+        "cp_loss": 20656,
+        "quality": "blunder",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": "006pe",
+        "rating": 1612,
+        "solution_first_move": "e7f5",
+        "solution_match": false,
+        "themes": [
+          "master",
+          "mate",
+          "mateIn2",
+          "middlegame",
+          "pin",
+          "short"
+        ]
+      },
+      {
+        "id": "lichess-007ku",
+        "category": "mate_in_2",
+        "fen": "r1bq3Q/1np3p1/p5k1/1p1Pp3/1Pn2BP1/2b2P2/P3K3/R4N2 w - - 0 36",
+        "note": "Lichess-Rätsel 007ku, Rating 1681, Themen: mate, mateIn2, middlegame, short",
+        "best_move": "h8h5",
+        "chosen_move": "f4e5",
+        "top3": [
+          "f4e5",
+          "f4c1",
+          "h8g8"
+        ],
+        "cp_loss": 20897,
+        "quality": "blunder",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": "007ku",
+        "rating": 1681,
+        "solution_first_move": "h8h5",
+        "solution_match": false,
+        "themes": [
+          "mate",
+          "mateIn2",
+          "middlegame",
+          "short"
+        ]
+      },
+      {
+        "id": "lichess-009BH",
+        "category": "mate_in_2",
+        "fen": "3r3k/6p1/4Q3/4B3/1p3P2/4PKP1/3q4/8 w - - 18 52",
+        "note": "Lichess-Rätsel 009BH, Rating 1400, Themen: endgame, mate, mateIn2, pin, short",
+        "best_move": "e6h6",
+        "chosen_move": "e5b2",
+        "top3": [
+          "e5b2",
+          "e5a1",
+          "e6e8"
+        ],
+        "cp_loss": 20278,
+        "quality": "blunder",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": "009BH",
+        "rating": 1400,
+        "solution_first_move": "e6h6",
+        "solution_match": false,
+        "themes": [
+          "endgame",
+          "mate",
+          "mateIn2",
+          "pin",
+          "short"
+        ]
+      },
+      {
+        "id": "lichess-000Pw",
+        "category": "fork",
+        "fen": "6k1/5p1p/4p3/4q3/3n4/2Q3P1/PP1N1P1P/6K1 b - - 3 37",
+        "note": "Lichess-Rätsel 000Pw, Rating 1540, Themen: crushing, endgame, fork, short",
+        "best_move": "d4e2",
+        "chosen_move": "d4c6",
+        "top3": [
+          "d4c6",
+          "e5a5",
+          "d4f5"
+        ],
+        "cp_loss": 970,
+        "quality": "blunder",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": "000Pw",
+        "rating": 1540,
+        "solution_first_move": "d4e2",
+        "solution_match": false,
+        "themes": [
+          "crushing",
+          "endgame",
+          "fork",
+          "short"
+        ]
+      },
+      {
+        "id": "lichess-0017R",
+        "category": "fork",
+        "fen": "r2qk2r/pp2ppbp/1n1p2p1/3P4/2n5/2NBBP1P/PP3P2/R2QK2R w KQkq - 0 13",
+        "note": "Lichess-Rätsel 0017R, Rating 1652, Themen: advantage, fork, long, middlegame",
+        "best_move": "d3c4",
+        "chosen_move": "d3c4",
+        "top3": [
+          "d3c4",
+          "d3e4",
+          "e1e2"
+        ],
+        "cp_loss": 67,
+        "quality": "best",
+        "top1_match": true,
+        "top3_match": true,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": "0017R",
+        "rating": 1652,
+        "solution_first_move": "d3c4",
+        "solution_match": true,
+        "themes": [
+          "advantage",
+          "fork",
+          "long",
+          "middlegame"
+        ]
+      },
+      {
+        "id": "lichess-001wr",
+        "category": "fork",
+        "fen": "r4rk1/p3ppbp/Pp1q1np1/3PpbB1/2B5/2N2P2/1PPQ2PP/3RR1K1 b - - 0 18",
+        "note": "Lichess-Rätsel 001wr, Rating 1033, Themen: advantage, fork, master, masterVsMaster, middlegame, short",
+        "best_move": "d6c5",
+        "chosen_move": "d6d8",
+        "top3": [
+          "d6d8",
+          "a8d8",
+          "d6e6"
+        ],
+        "cp_loss": 531,
+        "quality": "blunder",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": "001wr",
+        "rating": 1033,
+        "solution_first_move": "d6c5",
+        "solution_match": false,
+        "themes": [
+          "advantage",
+          "fork",
+          "master",
+          "masterVsMaster",
+          "middlegame",
+          "short"
+        ]
+      },
+      {
+        "id": "lichess-003jb",
+        "category": "fork",
+        "fen": "r3kb1r/p4ppp/b3p3/2pq4/3Q4/4BN2/PPP2PPP/R3K2R w KQkq - 0 12",
+        "note": "Lichess-Rätsel 003jb, Rating 1067, Themen: crushing, fork, master, middlegame, short",
+        "best_move": "d4a4",
+        "chosen_move": "d4c5",
+        "top3": [
+          "d4c5",
+          "d4f4",
+          "d4h4"
+        ],
+        "cp_loss": 1272,
+        "quality": "blunder",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": "003jb",
+        "rating": 1067,
+        "solution_first_move": "d4a4",
+        "solution_match": false,
+        "themes": [
+          "crushing",
+          "fork",
+          "master",
+          "middlegame",
+          "short"
+        ]
+      },
+      {
+        "id": "lichess-003o0",
+        "category": "fork",
+        "fen": "r1bqk2r/pp1nbppp/3p4/1B1p4/3P1B2/5N2/PPP2PPP/R2QK2R b KQkq - 3 9",
+        "note": "Lichess-Rätsel 003o0, Rating 1026, Themen: advantage, fork, master, opening, short",
+        "best_move": "d8a5",
+        "chosen_move": "f7f5",
+        "top3": [
+          "f7f5",
+          "f7f6",
+          "e8g8"
+        ],
+        "cp_loss": 530,
+        "quality": "blunder",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": "003o0",
+        "rating": 1026,
+        "solution_first_move": "d8a5",
+        "solution_match": false,
+        "themes": [
+          "advantage",
+          "fork",
+          "master",
+          "opening",
+          "short"
+        ]
+      },
+      {
+        "id": "lichess-003r5",
+        "category": "fork",
+        "fen": "r2qr1k1/ppp2ppp/4P3/8/1nP2Q2/2N2N1P/PP3KP1/R4R2 b - - 0 15",
+        "note": "Lichess-Rätsel 003r5, Rating 1068, Themen: crushing, fork, middlegame, short",
+        "best_move": "b4d3",
+        "chosen_move": "f7e6",
+        "top3": [
+          "f7e6",
+          "b4c2",
+          "e8e6"
+        ],
+        "cp_loss": 628,
+        "quality": "blunder",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": "003r5",
+        "rating": 1068,
+        "solution_first_move": "b4d3",
+        "solution_match": false,
+        "themes": [
+          "crushing",
+          "fork",
+          "middlegame",
+          "short"
+        ]
+      },
+      {
+        "id": "lichess-0050w",
+        "category": "fork",
+        "fen": "5rk1/1p2p2p/p2p4/2pPb2R/2P1P3/1P1BKPrR/8/8 w - - 5 31",
+        "note": "Lichess-Rätsel 0050w, Rating 1104, Themen: crushing, endgame, fork, long",
+        "best_move": "h3g3",
+        "chosen_move": "h3g3",
+        "top3": [
+          "h3g3",
+          "d3f1",
+          "h5e5"
+        ],
+        "cp_loss": 80,
+        "quality": "best",
+        "top1_match": true,
+        "top3_match": true,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": "0050w",
+        "rating": 1104,
+        "solution_first_move": "h3g3",
+        "solution_match": true,
+        "themes": [
+          "crushing",
+          "endgame",
+          "fork",
+          "long"
+        ]
+      },
+      {
+        "id": "lichess-005HG",
+        "category": "fork",
+        "fen": "r2q1rk1/p1p2pp1/3bbn1p/4N3/8/1P4P1/PBQPPP1P/RN2K2R b KQ - 2 12",
+        "note": "Lichess-Rätsel 005HG, Rating 1778, Themen: advantage, clearance, fork, long, opening",
+        "best_move": "f8e8",
+        "chosen_move": "d6e5",
+        "top3": [
+          "d6e5",
+          "f6h7",
+          "f6d7"
+        ],
+        "cp_loss": 0,
+        "quality": "best",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": "005HG",
+        "rating": 1778,
+        "solution_first_move": "d6e5",
+        "solution_match": true,
+        "themes": [
+          "advantage",
+          "clearance",
+          "fork",
+          "long",
+          "opening"
+        ]
+      },
+      {
+        "id": "lichess-001xl",
+        "category": "pin",
+        "fen": "8/4R3/p4kpp/3B4/5q2/8/5P1P/6K1 w - - 6 41",
+        "note": "Lichess-Rätsel 001xl, Rating 1163, Themen: advantage, endgame, master, masterVsMaster, short, skewer, superGM",
+        "best_move": "e7f7",
+        "chosen_move": "d5b7",
+        "top3": [
+          "d5b7",
+          "d5a8",
+          "d5e4"
+        ],
+        "cp_loss": 732,
+        "quality": "blunder",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": "001xl",
+        "rating": 1163,
+        "solution_first_move": "e7f7",
+        "solution_match": false,
+        "themes": [
+          "advantage",
+          "endgame",
+          "master",
+          "masterVsMaster",
+          "short",
+          "skewer",
+          "superGM"
+        ]
+      },
+      {
+        "id": "lichess-0039T",
+        "category": "pin",
+        "fen": "1r5r/p3kp2/4p2p/4P3/R4Pp1/6P1/P1P4P/4K2R b K - 2 25",
+        "note": "Lichess-Rätsel 0039T, Rating 1092, Themen: crushing, defensiveMove, endgame, long, rookEndgame, skewer",
+        "best_move": "b8b1",
+        "chosen_move": "f7f6",
+        "top3": [
+          "f7f6",
+          "h8d8",
+          "b8b7"
+        ],
+        "cp_loss": 636,
+        "quality": "blunder",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": "0039T",
+        "rating": 1092,
+        "solution_first_move": "b8b1",
+        "solution_match": false,
+        "themes": [
+          "crushing",
+          "defensiveMove",
+          "endgame",
+          "long",
+          "rookEndgame",
+          "skewer"
+        ]
+      },
+      {
+        "id": "lichess-003S3",
+        "category": "pin",
+        "fen": "1r3k1r/pNqnppb1/6pn/2p3Np/7P/2P2Q2/PP3PP1/R1B1K2R w KQ - 3 16",
+        "note": "Lichess-Rätsel 003S3, Rating 1319, Themen: advantage, middlegame, pin, short",
+        "best_move": "g5e6",
+        "chosen_move": "e1e2",
+        "top3": [
+          "e1e2",
+          "b7a5",
+          "f3d1"
+        ],
+        "cp_loss": 1135,
+        "quality": "blunder",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": "003S3",
+        "rating": 1319,
+        "solution_first_move": "g5e6",
+        "solution_match": false,
+        "themes": [
+          "advantage",
+          "middlegame",
+          "pin",
+          "short"
+        ]
+      },
+      {
+        "id": "lichess-003eP",
+        "category": "pin",
+        "fen": "6k1/r1b1q3/2p3p1/2Pp4/1P2p1n1/2B1P3/NQ6/2K4R w - - 2 37",
+        "note": "Lichess-Rätsel 003eP, Rating 1184, Themen: crushing, exposedKing, long, middlegame, skewer",
+        "best_move": "h1h8",
+        "chosen_move": "h1d1",
+        "top3": [
+          "h1d1",
+          "c3e1",
+          "c3h8"
+        ],
+        "cp_loss": 580,
+        "quality": "blunder",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": "003eP",
+        "rating": 1184,
+        "solution_first_move": "h1h8",
+        "solution_match": false,
+        "themes": [
+          "crushing",
+          "exposedKing",
+          "long",
+          "middlegame",
+          "skewer"
+        ]
+      },
+      {
+        "id": "lichess-004mT",
+        "category": "pin",
+        "fen": "5Q2/8/1bk1p1p1/5p2/3p4/5qPK/7P/8 w - - 2 52",
+        "note": "Lichess-Rätsel 004mT, Rating 1354, Themen: advantage, endgame, short, skewer",
+        "best_move": "f8a8",
+        "chosen_move": "f8g7",
+        "top3": [
+          "f8g7",
+          "f8e8",
+          "f8e7"
+        ],
+        "cp_loss": 20413,
+        "quality": "blunder",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": "004mT",
+        "rating": 1354,
+        "solution_first_move": "f8a8",
+        "solution_match": false,
+        "themes": [
+          "advantage",
+          "endgame",
+          "short",
+          "skewer"
+        ]
+      },
+      {
+        "id": "lichess-007tv",
+        "category": "pin",
+        "fen": "r3k1nr/1pp2ppp/1pnp4/4p1q1/2B1P3/3P1Q1P/PPP2PP1/R4RK1 w kq - 0 12",
+        "note": "Lichess-Rätsel 007tv, Rating 1128, Themen: advantage, attackingF2F7, long, middlegame, skewer",
+        "best_move": "f3f7",
+        "chosen_move": "f3d1",
+        "top3": [
+          "f3d1",
+          "f3g4",
+          "g1h1"
+        ],
+        "cp_loss": 790,
+        "quality": "blunder",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": "007tv",
+        "rating": 1128,
+        "solution_first_move": "f3f7",
+        "solution_match": false,
+        "themes": [
+          "advantage",
+          "attackingF2F7",
+          "long",
+          "middlegame",
+          "skewer"
+        ]
+      },
+      {
+        "id": "lichess-00AB1",
+        "category": "pin",
+        "fen": "8/7Q/3p1kp1/1p6/2b5/2q4P/5PPK/8 w - - 0 37",
+        "note": "Lichess-Rätsel 00AB1, Rating 1129, Themen: crushing, endgame, short, skewer",
+        "best_move": "h7h8",
+        "chosen_move": "h7d7",
+        "top3": [
+          "h7d7",
+          "h7b7",
+          "h7g7"
+        ],
+        "cp_loss": 1021,
+        "quality": "blunder",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": "00AB1",
+        "rating": 1129,
+        "solution_first_move": "h7h8",
+        "solution_match": false,
+        "themes": [
+          "crushing",
+          "endgame",
+          "short",
+          "skewer"
+        ]
+      },
+      {
+        "id": "lichess-00ICz",
+        "category": "pin",
+        "fen": "2k3r1/1p1q3p/1p2p3/1NbpQr2/P1p2P2/6P1/6KP/R4R2 w - - 1 32",
+        "note": "Lichess-Rätsel 00ICz, Rating 1181, Themen: crushing, long, middlegame, skewer",
+        "best_move": "b5a7",
+        "chosen_move": "e5e6",
+        "top3": [
+          "e5e6",
+          "e5f5",
+          "e5e1"
+        ],
+        "cp_loss": 1171,
+        "quality": "blunder",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": "00ICz",
+        "rating": 1181,
+        "solution_first_move": "b5a7",
+        "solution_match": false,
+        "themes": [
+          "crushing",
+          "long",
+          "middlegame",
+          "skewer"
+        ]
+      },
+      {
+        "id": "lichess-000lC",
+        "category": "hanging_piece",
+        "fen": "3r3r/pQNk1ppp/1qnR1n2/1B6/8/8/PPP3PP/5R1K b - - 0 19",
+        "note": "Lichess-Rätsel 000lC, Rating 1304, Themen: advantage, hangingPiece, middlegame, short",
+        "best_move": "d7d6",
+        "chosen_move": "d7d6",
+        "top3": [
+          "d7d6",
+          "d7e7"
+        ],
+        "cp_loss": 184,
+        "quality": "best",
+        "top1_match": true,
+        "top3_match": true,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": "000lC",
+        "rating": 1304,
+        "solution_first_move": "d7d6",
+        "solution_match": true,
+        "themes": [
+          "advantage",
+          "hangingPiece",
+          "middlegame",
+          "short"
+        ]
+      },
+      {
+        "id": "lichess-002bK",
+        "category": "hanging_piece",
+        "fen": "8/7p/4k3/pb1p1pPB/1n1P3P/N1p1P3/4K3/8 w - - 2 43",
+        "note": "Lichess-Rätsel 002bK, Rating 1068, Themen: advantage, endgame, hangingPiece, short",
+        "best_move": "a3b5",
+        "chosen_move": "a3b5",
+        "top3": [
+          "a3b5",
+          "e2f3",
+          "e2f2"
+        ],
+        "cp_loss": 0,
+        "quality": "best",
+        "top1_match": true,
+        "top3_match": true,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": "002bK",
+        "rating": 1068,
+        "solution_first_move": "a3b5",
+        "solution_match": true,
+        "themes": [
+          "advantage",
+          "endgame",
+          "hangingPiece",
+          "short"
+        ]
+      },
+      {
+        "id": "lichess-00Cqg",
+        "category": "hanging_piece",
+        "fen": "3r2k1/pp4bp/4qpp1/3Pp3/8/4Q2P/4B1P1/2rR3K w - - 0 27",
+        "note": "Lichess-Rätsel 00Cqg, Rating 1633, Themen: advantage, defensiveMove, hangingPiece, long, middlegame",
+        "best_move": "d1c1",
+        "chosen_move": "d5e6",
+        "top3": [
+          "d5e6",
+          "d1c1",
+          "d1g1"
+        ],
+        "cp_loss": 0,
+        "quality": "best",
+        "top1_match": false,
+        "top3_match": true,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": "00Cqg",
+        "rating": 1633,
+        "solution_first_move": "d5e6",
+        "solution_match": true,
+        "themes": [
+          "advantage",
+          "defensiveMove",
+          "hangingPiece",
+          "long",
+          "middlegame"
+        ]
+      },
+      {
+        "id": "lichess-00IF1",
+        "category": "hanging_piece",
+        "fen": "1k6/p1p5/P2p4/3P4/1PK2r1p/4P3/8/4B3 w - - 0 58",
+        "note": "Lichess-Rätsel 00IF1, Rating 1284, Themen: crushing, defensiveMove, endgame, hangingPiece, short",
+        "best_move": "e3f4",
+        "chosen_move": "e3f4",
+        "top3": [
+          "e3f4",
+          "c4d3",
+          "e3e4"
+        ],
+        "cp_loss": 0,
+        "quality": "best",
+        "top1_match": true,
+        "top3_match": true,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": "00IF1",
+        "rating": 1284,
+        "solution_first_move": "e3f4",
+        "solution_match": true,
+        "themes": [
+          "crushing",
+          "defensiveMove",
+          "endgame",
+          "hangingPiece",
+          "short"
+        ]
+      },
+      {
+        "id": "lichess-00InW",
+        "category": "hanging_piece",
+        "fen": "8/2p5/pp1p4/3P1N2/PPP1Pp2/5n1p/5K1k/8 w - - 0 47",
+        "note": "Lichess-Rätsel 00InW, Rating 1455, Themen: crushing, defensiveMove, endgame, hangingPiece, knightEndgame, long",
+        "best_move": "b4b5",
+        "chosen_move": "f2f3",
+        "top3": [
+          "f2f3",
+          "f5h6",
+          "f5g3"
+        ],
+        "cp_loss": 56,
+        "quality": "inaccuracy",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": "00InW",
+        "rating": 1455,
+        "solution_first_move": "f2f3",
+        "solution_match": true,
+        "themes": [
+          "crushing",
+          "defensiveMove",
+          "endgame",
+          "hangingPiece",
+          "knightEndgame",
+          "long"
+        ]
+      },
+      {
+        "id": "lichess-00WzS",
+        "category": "hanging_piece",
+        "fen": "r2qk2r/2pn1p1n/pp1p2Bp/3Pp1b1/PPP1P3/2N1B3/3N2PP/R2Q1RK1 b kq - 0 17",
+        "note": "Lichess-Rätsel 00WzS, Rating 1451, Themen: advantage, hangingPiece, intermezzo, middlegame, short",
+        "best_move": "g5e3",
+        "chosen_move": "f7g6",
+        "top3": [
+          "f7g6",
+          "g5e7",
+          "h7f8"
+        ],
+        "cp_loss": 308,
+        "quality": "blunder",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": "00WzS",
+        "rating": 1451,
+        "solution_first_move": "g5e3",
+        "solution_match": false,
+        "themes": [
+          "advantage",
+          "hangingPiece",
+          "intermezzo",
+          "middlegame",
+          "short"
+        ]
+      },
+      {
+        "id": "lichess-00hbV",
+        "category": "hanging_piece",
+        "fen": "8/pk1r2R1/1p2b3/8/2P2N2/1P6/1K6/8 w - - 22 61",
+        "note": "Lichess-Rätsel 00hbV, Rating 1043, Themen: crushing, endgame, hangingPiece, master, short",
+        "best_move": "f4e6",
+        "chosen_move": "f4e2",
+        "top3": [
+          "f4e2",
+          "b2a2",
+          "b2c3"
+        ],
+        "cp_loss": 907,
+        "quality": "blunder",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": "00hbV",
+        "rating": 1043,
+        "solution_first_move": "f4e6",
+        "solution_match": false,
+        "themes": [
+          "crushing",
+          "endgame",
+          "hangingPiece",
+          "master",
+          "short"
+        ]
+      },
+      {
+        "id": "lichess-00hxr",
+        "category": "hanging_piece",
+        "fen": "r4rk1/pp3pBp/4p3/3p2qB/Q1p5/2PbP3/PP1N1P1P/R3K2R b KQ - 0 15",
+        "note": "Lichess-Rätsel 00hxr, Rating 1720, Themen: advantage, hangingPiece, long, middlegame",
+        "best_move": "g5h5",
+        "chosen_move": "g5e7",
+        "top3": [
+          "g5e7",
+          "g8g7",
+          "d3f1"
+        ],
+        "cp_loss": 815,
+        "quality": "blunder",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": "00hxr",
+        "rating": 1720,
+        "solution_first_move": "g5h5",
+        "solution_match": false,
+        "themes": [
+          "advantage",
+          "hangingPiece",
+          "long",
+          "middlegame"
+        ]
+      },
+      {
+        "id": "lichess-001XA",
+        "category": "sacrifice",
+        "fen": "2r2rk1/pbq1bppp/8/8/2p1N3/P1Bn2P1/2Q2PBP/1R3RK1 w - - 4 24",
+        "note": "Lichess-Rätsel 001XA, Rating 1774, Themen: crushing, discoveredAttack, long, master, middlegame, sacrifice",
+        "best_move": "b1b7",
+        "chosen_move": "c2d3",
+        "top3": [
+          "c2d3",
+          "c3d4",
+          "c3e1"
+        ],
+        "cp_loss": 1000,
+        "quality": "blunder",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": "001XA",
+        "rating": 1774,
+        "solution_first_move": "b1b7",
+        "solution_match": false,
+        "themes": [
+          "crushing",
+          "discoveredAttack",
+          "long",
+          "master",
+          "middlegame",
+          "sacrifice"
+        ]
+      },
+      {
+        "id": "lichess-001h8",
+        "category": "sacrifice",
+        "fen": "2r3k1/2r4p/4p1p1/1p1q1pP1/p2P1P1Q/P6R/4bB2/2R3K1 w - - 6 35",
+        "note": "Lichess-Rätsel 001h8, Rating 1683, Themen: crushing, deflection, kingsideAttack, long, middlegame, sacrifice",
+        "best_move": "h4h7",
+        "chosen_move": "h3h1",
+        "top3": [
+          "h3h1",
+          "c1d1",
+          "h3d3"
+        ],
+        "cp_loss": 867,
+        "quality": "blunder",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": "001h8",
+        "rating": 1683,
+        "solution_first_move": "h4h7",
+        "solution_match": false,
+        "themes": [
+          "crushing",
+          "deflection",
+          "kingsideAttack",
+          "long",
+          "middlegame",
+          "sacrifice"
+        ]
+      },
+      {
+        "id": "lichess-004LZ",
+        "category": "sacrifice",
+        "fen": "8/7R/5p2/p7/7P/2p5/3k2N1/1K6 b - - 0 48",
+        "note": "Lichess-Rätsel 004LZ, Rating 1215, Themen: advancedPawn, crushing, defensiveMove, deflection, endgame, long, promotion",
+        "best_move": "c3c2",
+        "chosen_move": "f6f5",
+        "top3": [
+          "f6f5",
+          "a5a4",
+          "d2d3"
+        ],
+        "cp_loss": 1092,
+        "quality": "blunder",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": "004LZ",
+        "rating": 1215,
+        "solution_first_move": "c3c2",
+        "solution_match": false,
+        "themes": [
+          "advancedPawn",
+          "crushing",
+          "defensiveMove",
+          "deflection",
+          "endgame",
+          "long",
+          "promotion"
+        ]
+      },
+      {
+        "id": "lichess-004Ud",
+        "category": "sacrifice",
+        "fen": "r1bqk2r/p3nppp/3p4/1pp5/4P3/4Q3/PPP2PPP/2KR1B1R w kq - 0 12",
+        "note": "Lichess-Rätsel 004Ud, Rating 1526, Themen: advantage, interference, long, middlegame",
+        "best_move": "f1b5",
+        "chosen_move": "e3e1",
+        "top3": [
+          "e3e1",
+          "h2h3",
+          "e3b3"
+        ],
+        "cp_loss": 379,
+        "quality": "blunder",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": "004Ud",
+        "rating": 1526,
+        "solution_first_move": "f1b5",
+        "solution_match": false,
+        "themes": [
+          "advantage",
+          "interference",
+          "long",
+          "middlegame"
+        ]
+      },
+      {
+        "id": "lichess-0068B",
+        "category": "sacrifice",
+        "fen": "r1q3k1/3nbppp/pp2p3/4B3/8/2N2Q2/PPPR1PPP/6K1 w - - 1 19",
+        "note": "Lichess-Rätsel 0068B, Rating 1430, Themen: crushing, deflection, middlegame, short",
+        "best_move": "d2d7",
+        "chosen_move": "e5c7",
+        "top3": [
+          "e5c7",
+          "f3d1",
+          "f3a8"
+        ],
+        "cp_loss": 533,
+        "quality": "blunder",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": "0068B",
+        "rating": 1430,
+        "solution_first_move": "d2d7",
+        "solution_match": false,
+        "themes": [
+          "crushing",
+          "deflection",
+          "middlegame",
+          "short"
+        ]
+      },
+      {
+        "id": "lichess-006E1",
+        "category": "sacrifice",
+        "fen": "5rk1/R4pp1/1p5p/3Q4/1PPp2q1/3P2P1/5P2/4K3 b - - 0 34",
+        "note": "Lichess-Rätsel 006E1, Rating 1509, Themen: crushing, deflection, endgame, veryLong",
+        "best_move": "f8e8",
+        "chosen_move": "g4d1",
+        "top3": [
+          "g4d1",
+          "g4d7",
+          "g4c8"
+        ],
+        "cp_loss": 583,
+        "quality": "blunder",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": "006E1",
+        "rating": 1509,
+        "solution_first_move": "f8e8",
+        "solution_match": false,
+        "themes": [
+          "crushing",
+          "deflection",
+          "endgame",
+          "veryLong"
+        ]
+      },
+      {
+        "id": "lichess-00DkJ",
+        "category": "sacrifice",
+        "fen": "3r1bnr/2p2ppp/2bk4/R7/5P2/2N5/4N1PP/1R4K1 w - - 4 22",
+        "note": "Lichess-Rätsel 00DkJ, Rating 1480, Themen: crushing, deflection, exposedKing, long, middlegame",
+        "best_move": "b1d1",
+        "chosen_move": "a5a1",
+        "top3": [
+          "a5a1",
+          "g1f1",
+          "a5a7"
+        ],
+        "cp_loss": 825,
+        "quality": "blunder",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": "00DkJ",
+        "rating": 1480,
+        "solution_first_move": "b1d1",
+        "solution_match": false,
+        "themes": [
+          "crushing",
+          "deflection",
+          "exposedKing",
+          "long",
+          "middlegame"
+        ]
+      },
+      {
+        "id": "lichess-00F6y",
+        "category": "sacrifice",
+        "fen": "2k3r1/pppb1prp/1q6/8/Q7/2P1R1P1/P4P1P/4R1K1 w - - 4 24",
+        "note": "Lichess-Rätsel 00F6y, Rating 937, Themen: long, mate, mateIn3, middlegame, queensideAttack, sacrifice",
+        "best_move": "e3e8",
+        "chosen_move": "a4d1",
+        "top3": [
+          "a4d1",
+          "e1b1",
+          "e1a1"
+        ],
+        "cp_loss": 20425,
+        "quality": "blunder",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": "00F6y",
+        "rating": 937,
+        "solution_first_move": "e3e8",
+        "solution_match": false,
+        "themes": [
+          "long",
+          "mate",
+          "mateIn3",
+          "middlegame",
+          "queensideAttack",
+          "sacrifice"
+        ]
+      },
+      {
+        "id": "lichess-0000D",
+        "category": "endgame",
+        "fen": "5rk1/1p3ppp/pq1Q1b2/8/8/1P3N2/P4PPP/3R2K1 b - - 3 27",
+        "note": "Lichess-Rätsel 0000D, Rating 1460, Themen: advantage, endgame, short",
+        "best_move": "f8d8",
+        "chosen_move": "f6h4",
+        "top3": [
+          "f6h4",
+          "b6d8",
+          "b6c6"
+        ],
+        "cp_loss": 1113,
+        "quality": "blunder",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": "0000D",
+        "rating": 1460,
+        "solution_first_move": "f8d8",
+        "solution_match": false,
+        "themes": [
+          "advantage",
+          "endgame",
+          "short"
+        ]
+      },
+      {
+        "id": "lichess-0008Q",
+        "category": "endgame",
+        "fen": "8/5R2/1p2P3/p4r2/P6p/1P3Pk1/4K3/8 b - - 2 64",
+        "note": "Lichess-Rätsel 0008Q, Rating 1393, Themen: advantage, endgame, rookEndgame, short",
+        "best_move": "f5e5",
+        "chosen_move": "f5c5",
+        "top3": [
+          "f5c5",
+          "f5b5",
+          "f5f7"
+        ],
+        "cp_loss": 375,
+        "quality": "blunder",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": "0008Q",
+        "rating": 1393,
+        "solution_first_move": "f5e5",
+        "solution_match": false,
+        "themes": [
+          "advantage",
+          "endgame",
+          "rookEndgame",
+          "short"
+        ]
+      },
+      {
+        "id": "lichess-000Sa",
+        "category": "endgame",
+        "fen": "2Q2bk1/5p1p/p5p1/2p3P1/4B3/7P/qPr2P2/2K4R w - - 0 33",
+        "note": "Lichess-Rätsel 000Sa, Rating 1563, Themen: advantage, endgame, short",
+        "best_move": "e4c2",
+        "chosen_move": "c1c2",
+        "top3": [
+          "c1c2",
+          "e4c2",
+          "c1d1"
+        ],
+        "cp_loss": 332,
+        "quality": "blunder",
+        "top1_match": false,
+        "top3_match": true,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": "000Sa",
+        "rating": 1563,
+        "solution_first_move": "e4c2",
+        "solution_match": false,
+        "themes": [
+          "advantage",
+          "endgame",
+          "short"
+        ]
+      },
+      {
+        "id": "lichess-001wR",
+        "category": "endgame",
+        "fen": "6nr/p4p1p/k1p5/1p6/1QN5/2P1P3/4KPqP/8 w - - 0 27",
+        "note": "Lichess-Rätsel 001wR, Rating 1163, Themen: endgame, long, mate, mateIn3",
+        "best_move": "b4a5",
+        "chosen_move": "b4f8",
+        "top3": [
+          "b4f8",
+          "b4b1",
+          "b4b3"
+        ],
+        "cp_loss": 20589,
+        "quality": "blunder",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": "001wR",
+        "rating": 1163,
+        "solution_first_move": "b4a5",
+        "solution_match": false,
+        "themes": [
+          "endgame",
+          "long",
+          "mate",
+          "mateIn3"
+        ]
+      },
+      {
+        "id": "lichess-002Uy",
+        "category": "endgame",
+        "fen": "8/8/1p6/k7/P7/1KR4r/8/8 b - - 27 64",
+        "note": "Lichess-Rätsel 002Uy, Rating 1666, Themen: crushing, defensiveMove, endgame, long, rookEndgame",
+        "best_move": "h3c3",
+        "chosen_move": "h3h1",
+        "top3": [
+          "h3h1",
+          "h3c3",
+          "h3g3"
+        ],
+        "cp_loss": 482,
+        "quality": "blunder",
+        "top1_match": false,
+        "top3_match": true,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": "002Uy",
+        "rating": 1666,
+        "solution_first_move": "h3c3",
+        "solution_match": false,
+        "themes": [
+          "crushing",
+          "defensiveMove",
+          "endgame",
+          "long",
+          "rookEndgame"
+        ]
+      },
+      {
+        "id": "lichess-003UW",
+        "category": "endgame",
+        "fen": "8/6pk/7p/2pq4/3p4/5PP1/P3QK1P/8 w - - 2 41",
+        "note": "Lichess-Rätsel 003UW, Rating 1519, Themen: advantage, endgame, queenEndgame, short",
+        "best_move": "e2e4",
+        "chosen_move": "e2c2",
+        "top3": [
+          "e2c2",
+          "e2b2",
+          "a2a3"
+        ],
+        "cp_loss": 323,
+        "quality": "blunder",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": "003UW",
+        "rating": 1519,
+        "solution_first_move": "e2e4",
+        "solution_match": false,
+        "themes": [
+          "advantage",
+          "endgame",
+          "queenEndgame",
+          "short"
+        ]
+      },
+      {
+        "id": "lichess-0040n",
+        "category": "endgame",
+        "fen": "r7/p2k1pp1/p1p1pn2/3p4/3P4/P3PQp1/1PP2P1R/2K5 b - - 0 20",
+        "note": "Lichess-Rätsel 0040n, Rating 1331, Themen: advancedPawn, advantage, endgame, short",
+        "best_move": "g3h2",
+        "chosen_move": "g3h2",
+        "top3": [
+          "g3h2",
+          "g3f2",
+          "f6g4"
+        ],
+        "cp_loss": 0,
+        "quality": "best",
+        "top1_match": true,
+        "top3_match": true,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": "0040n",
+        "rating": 1331,
+        "solution_first_move": "g3h2",
+        "solution_match": true,
+        "themes": [
+          "advancedPawn",
+          "advantage",
+          "endgame",
+          "short"
+        ]
+      },
+      {
+        "id": "lichess-0048h",
+        "category": "endgame",
+        "fen": "4r3/p5k1/2R4p/2Pp4/1P1pr1P1/P6P/8/3R3K b - - 0 35",
+        "note": "Lichess-Rätsel 0048h, Rating 1175, Themen: crushing, endgame, exposedKing, long, rookEndgame",
+        "best_move": "e4e1",
+        "chosen_move": "e4g4",
+        "top3": [
+          "e4g4",
+          "e4e2",
+          "e8a8"
+        ],
+        "cp_loss": 546,
+        "quality": "blunder",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": "0048h",
+        "rating": 1175,
+        "solution_first_move": "e4e1",
+        "solution_match": false,
+        "themes": [
+          "crushing",
+          "endgame",
+          "exposedKing",
+          "long",
+          "rookEndgame"
+        ]
+      },
+      {
+        "id": "lichess-009FP",
+        "category": "opening",
+        "fen": "r1b1k1nr/ppp2pbp/3p1qp1/4p3/2BnP3/N2P2QP/PPP2PP1/R1B1K2R w KQkq - 0 10",
+        "note": "Lichess-Rätsel 009FP, Rating 1313, Themen: advantage, opening, short, trappedPiece",
+        "best_move": "c1g5",
+        "chosen_move": "g3e3",
+        "top3": [
+          "g3e3",
+          "g3f3",
+          "c4f7"
+        ],
+        "cp_loss": 792,
+        "quality": "blunder",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": "009FP",
+        "rating": 1313,
+        "solution_first_move": "c1g5",
+        "solution_match": false,
+        "themes": [
+          "advantage",
+          "opening",
+          "short",
+          "trappedPiece"
+        ]
+      },
+      {
+        "id": "lichess-009Sz",
+        "category": "opening",
+        "fen": "r2qkb1r/pp4pp/4ppb1/3pN2B/3nnP2/2N5/PPP3PP/R1B1QRK1 w kq - 2 12",
+        "note": "Lichess-Rätsel 009Sz, Rating 1725, Themen: advantage, opening, short",
+        "best_move": "e5g6",
+        "chosen_move": "h5g6",
+        "top3": [
+          "h5g6",
+          "e5g6",
+          "h5d1"
+        ],
+        "cp_loss": 343,
+        "quality": "blunder",
+        "top1_match": false,
+        "top3_match": true,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": "009Sz",
+        "rating": 1725,
+        "solution_first_move": "e5g6",
+        "solution_match": false,
+        "themes": [
+          "advantage",
+          "opening",
+          "short"
+        ]
+      },
+      {
+        "id": "lichess-00Bul",
+        "category": "opening",
+        "fen": "rnbqk2r/pp3ppp/5n2/4N3/2p5/2P5/P1PPQPPP/R1B1K2R w KQkq - 0 9",
+        "note": "Lichess-Rätsel 00Bul, Rating 1191, Themen: advantage, discoveredAttack, discoveredCheck, opening, short",
+        "best_move": "e5c6",
+        "chosen_move": "e5d7",
+        "top3": [
+          "e5d7",
+          "e5f3",
+          "h2h3"
+        ],
+        "cp_loss": 852,
+        "quality": "blunder",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": "00Bul",
+        "rating": 1191,
+        "solution_first_move": "e5c6",
+        "solution_match": false,
+        "themes": [
+          "advantage",
+          "discoveredAttack",
+          "discoveredCheck",
+          "opening",
+          "short"
+        ]
+      },
+      {
+        "id": "lichess-00Htd",
+        "category": "opening",
+        "fen": "rnbqk2r/1p3ppp/p4b2/2PQ4/8/2N2N2/PP2PPPP/R3KB1R b KQkq - 0 9",
+        "note": "Lichess-Rätsel 00Htd, Rating 943, Themen: crushing, intermezzo, opening, short",
+        "best_move": "f6c3",
+        "chosen_move": "f6h4",
+        "top3": [
+          "f6h4",
+          "e8g8",
+          "d8d5"
+        ],
+        "cp_loss": 946,
+        "quality": "blunder",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": "00Htd",
+        "rating": 943,
+        "solution_first_move": "f6c3",
+        "solution_match": false,
+        "themes": [
+          "crushing",
+          "intermezzo",
+          "opening",
+          "short"
+        ]
+      },
+      {
+        "id": "lichess-00JYV",
+        "category": "opening",
+        "fen": "r2q1rk1/p1p1bppp/2pp2b1/4p3/4n1PN/2NP3P/PPP2PK1/R1BQ1R2 w - - 0 12",
+        "note": "Lichess-Rätsel 00JYV, Rating 1648, Themen: advantage, kingsideAttack, long, opening",
+        "best_move": "h4g6",
+        "chosen_move": "d3e4",
+        "top3": [
+          "d3e4",
+          "c3e4",
+          "c3b1"
+        ],
+        "cp_loss": 544,
+        "quality": "blunder",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": "00JYV",
+        "rating": 1648,
+        "solution_first_move": "h4g6",
+        "solution_match": false,
+        "themes": [
+          "advantage",
+          "kingsideAttack",
+          "long",
+          "opening"
+        ]
+      },
+      {
+        "id": "lichess-00R0l",
+        "category": "opening",
+        "fen": "rnbqkb1r/pp3p1p/6pn/P1ppp3/8/3P1P2/1PP1P1P1/RNBQKBNR w KQkq - 0 8",
+        "note": "Lichess-Rätsel 00R0l, Rating 1254, Themen: advantage, opening, short",
+        "best_move": "c1h6",
+        "chosen_move": "e1f2",
+        "top3": [
+          "e1f2",
+          "e2e3",
+          "c1d2"
+        ],
+        "cp_loss": 376,
+        "quality": "blunder",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": "00R0l",
+        "rating": 1254,
+        "solution_first_move": "c1h6",
+        "solution_match": false,
+        "themes": [
+          "advantage",
+          "opening",
+          "short"
+        ]
+      },
+      {
+        "id": "lichess-00SyL",
+        "category": "opening",
+        "fen": "1rb2rk1/4bppp/p1n1p3/1pq1P3/7N/P5P1/1PQ2PBP/R1B2RK1 w - - 2 16",
+        "note": "Lichess-Rätsel 00SyL, Rating 1182, Themen: capturingDefender, crushing, opening, short",
+        "best_move": "c2c5",
+        "chosen_move": "a3a4",
+        "top3": [
+          "a3a4",
+          "g2c6",
+          "h4f3"
+        ],
+        "cp_loss": 1136,
+        "quality": "blunder",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": "00SyL",
+        "rating": 1182,
+        "solution_first_move": "c2c5",
+        "solution_match": false,
+        "themes": [
+          "capturingDefender",
+          "crushing",
+          "opening",
+          "short"
+        ]
+      },
+      {
+        "id": "lichess-00d1o",
+        "category": "opening",
+        "fen": "r2qk1nr/pbpp1pbp/1p2p1p1/3Pn1B1/2P1P3/3B1N2/PP3PPP/RN1Q1RK1 b kq - 1 8",
+        "note": "Lichess-Rätsel 00d1o, Rating 996, Themen: crushing, kingsideAttack, opening, short",
+        "best_move": "e5f3",
+        "chosen_move": "e5g4",
+        "top3": [
+          "e5g4",
+          "g8e7",
+          "d8g5"
+        ],
+        "cp_loss": 1115,
+        "quality": "blunder",
+        "top1_match": false,
+        "top3_match": false,
+        "trap_blunder": false,
+        "pattern_ok": true,
+        "puzzle_id": "00d1o",
+        "rating": 996,
+        "solution_first_move": "e5f3",
+        "solution_match": false,
+        "themes": [
+          "crushing",
+          "kingsideAttack",
+          "opening",
+          "short"
+        ]
+      }
+    ],
+    "source": "Lichess puzzle database (CC0 1.0), snapshot 2026-12, 64 positions",
+    "note": "final holdout only; never used for training or selection"
+  }
+}

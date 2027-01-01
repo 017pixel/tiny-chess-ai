@@ -183,6 +183,15 @@ def run_feedback_update(
     batch = build_batch(positions)
     train, holdout = prepare_split(batch)
     normalize_weights(train)
+    # Stronger out-of-game holdout: held-out positions from *other* human
+    # games in the same run (never trained on).  This measures generalisation
+    # beyond the current game instead of only a within-game split.
+    external_batch = build_batch([
+        p for p in db.get_human_positions(run_id, holdout=True)
+        if int(p.get("game_id", -1)) != game_id and int(p.get("game_id", -1)) >= 0
+    ])
+    for pos in external_batch:
+        pos["weight"] = 1.0
     if not train:
         summary = {"skipped": True, "reason": "no legal verified training positions"}
         db.update_human_game(game_id, status="done", training={"skipped": True, "reason": summary["reason"]})
@@ -197,6 +206,7 @@ def run_feedback_update(
 
     before_train = evaluate_positions(model, train, device)
     before_hold = evaluate_positions(model, holdout, device) if holdout else {"nll": None, "top1": None, "top3": None, "mean_prob": None}
+    before_external = evaluate_positions(model, external_batch, device) if external_batch else {"nll": None, "top1": None, "top3": None, "mean_prob": None}
     snapshot = {k: v.detach().clone() for k, v in model.state_dict().items()}
 
     optimizer = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=1e-4)
@@ -220,26 +230,32 @@ def run_feedback_update(
 
     after_train = evaluate_positions(model, train, device)
     after_hold = evaluate_positions(model, holdout, device) if holdout else {"nll": None, "top1": None, "top3": None, "mean_prob": None}
+    after_external = evaluate_positions(model, external_batch, device) if external_batch else {"nll": None, "top1": None, "top3": None, "mean_prob": None}
 
     improved_train = after_train["nll"] is not None and before_train["nll"] is not None and (
         after_train["nll"] <= before_train["nll"] + 1e-6
     )
-    # Holdout guard: once a game provides at least three held-out moves, reject
-    # an update that clearly hurts those unseen positions.  Tiny games without
-    # enough holdout rows still report the measured holdout values honestly.
+    # Holdout guards: within-game holdout and (when enough data exists) a
+    # separate held-out set from other games.  Both are stricter than before.
     holdout_guard_failed = False
     if len(holdout) >= 3 and before_hold.get("nll") is not None and after_hold.get("nll") is not None:
-        allowed = before_hold["nll"] * 1.20 + 0.05
+        allowed = before_hold["nll"] * 1.15 + 0.03
         if after_hold["nll"] > allowed:
             holdout_guard_failed = True
+    external_guard_failed = False
+    if len(external_batch) >= 4 and before_external.get("nll") is not None and after_external.get("nll") is not None:
+        allowed_ext = before_external["nll"] * 1.05 + 0.02
+        if after_external["nll"] > allowed_ext:
+            external_guard_failed = True
     # Safety rollback: never keep an update that makes training positions or
-    # the held-out controls clearly worse.
+    # either held-out control clearly worse.
     rolled_back = False
-    if not improved_train or holdout_guard_failed:
+    if not improved_train or holdout_guard_failed or external_guard_failed:
         model.load_state_dict(snapshot)
         model.eval()
         after_train = before_train
         after_hold = before_hold
+        after_external = before_external
         rolled_back = True
     else:
         # Mark trained positions (only non-holdout rows actually used).
@@ -254,9 +270,16 @@ def run_feedback_update(
         "requested_steps": steps,
         "rolled_back": rolled_back,
         "rollback_reason": (
+            "external_holdout_regression" if external_guard_failed else
             "holdout_regression" if holdout_guard_failed else
             "train_regression" if not improved_train else None
         ),
+        "external_holdout_positions": len(external_batch),
+        "external_holdout_loss_before": before_external.get("nll"),
+        "external_holdout_loss_after": after_external.get("nll"),
+        "external_holdout_top1_before": before_external.get("top1"),
+        "external_holdout_top1_after": after_external.get("top1"),
+        "external_guard_failed": external_guard_failed,
         "quality_counts": {
             q: sum(1 for p in train if p["quality"] == q)
             for q in sorted({p["quality"] for p in train})
@@ -306,9 +329,15 @@ def run_feedback_update(
         "holdout_top1_before": before_hold["top1"],
         "holdout_top1_after": after_hold["top1"],
         "rolled_back": rolled_back,
-        "rollback_reason": "holdout_regression" if holdout_guard_failed else (
-            "train_regression" if not improved_train else None
+        "rollback_reason": "external_holdout_regression" if external_guard_failed else (
+            "holdout_regression" if holdout_guard_failed else (
+                "train_regression" if not improved_train else None
+            )
         ),
+        "external_holdout_positions": len(external_batch),
+        "external_holdout_loss_before": before_external.get("nll"),
+        "external_holdout_loss_after": after_external.get("nll"),
+        "external_guard_failed": external_guard_failed,
         "detail": detail,
     }
     db.update_human_game(game_id, status="done", training={"update": update_summary})

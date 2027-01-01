@@ -1,0 +1,18 @@
+[Unit]
+Description=Tiny Chess Trainer (Schach 8x8, Potenzial & Curriculum, verifizierter Kandidat)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/bbecker/tini_chess_ai
+Environment=PYTHONUNBUFFERED=1
+Environment=TINYCHESS_DATA_DIR=/home/bbecker/tini_chess_ai/data
+ExecStart=/usr/bin/python3 -m tinychess.cli train --config configs/chess_potential_live.json --run-id chess-potential-s101
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+KillSignal=SIGTERM
+KillMode=mixed
+
+[Install]
+WantedBy=default.target

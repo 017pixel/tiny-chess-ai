@@ -16,7 +16,11 @@ def _piece_value(piece_type: int) -> float:
 
 
 def evaluate_board(board: chess.Board) -> float:
-    """Static evaluation from White's perspective (positive = good for White)."""
+    """Static evaluation from the side-to-move perspective (negamax convention).
+
+    Positive values are good for the side whose turn it is; the material
+    difference is computed from White's view and negated for Black to move.
+    """
     if board.is_checkmate():
         return -100000.0 if board.turn == chess.WHITE else 100000.0
     if board.is_stalemate() or board.is_insufficient_material():
